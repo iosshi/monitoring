@@ -1,0 +1,55 @@
+{
+  "run_id": "20261213T104158Z-kt4-live-holdout-r2-48fae65a",
+  "case_id": "h21",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "c20dcb72d366a8b7",
+  "instrumentation": "otel_sdk",
+  "trace_id": "5c777136f5a54ee08cd21d7dd6b6c9bd",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "c9d1ad1b308cef57",
+      "name": "fetch",
+      "parent_span_id": "c20dcb72d366a8b7",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.041999854147434235,
+      "duration_ms": 0.03620004281401634,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "c9fb00db7441f21981dc3fa77f874068adc99e052ff9e59f21249cc8effcf098"
+      },
+      "outputs": {
+        "characters": 37,
+        "html_sha256": "308d73c99d121ae447c02336731aae9b0bed8627f2218f0da739aefdbab46a5f"
+      }
+    },
+    {
+      "span_id": "9935cc78125044f8",
+      "name": "validate",
+      "parent_span_id": "c20dcb72d366a8b7",
+      "kind": "operation",
+      "status": "error",
+      "offset_ms": 0.12429989874362946,
+      "duration_ms": 0.15810015611350536,
+      "inputs": {},
+      "outputs": {
+        "valid": false,
+        "reason": "JavaScript content required: enable javascript",
+        "error_type": "RuntimeError"
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:47:10.445251+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 0.3153998404741287,
+  "outcome": "error",
+  "escalated": true,
+  "error_type": "RuntimeError",
+  "fixture_sha256": "7c2ce282b4b7ad017cd205bab7325bc0f27a4af4a9e96926d9bdd0f4ba52f348"
+}

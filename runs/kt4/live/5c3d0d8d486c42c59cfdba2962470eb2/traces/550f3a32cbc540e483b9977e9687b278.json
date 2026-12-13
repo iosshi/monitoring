@@ -1,0 +1,235 @@
+{
+  "run_id": "20261213T132642Z-kt4-live-holdout-r3-8fdbbbf7",
+  "case_id": "h07",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 3,
+  "schema_version": 1,
+  "root_span_id": "5c1f0ef8763379f8",
+  "instrumentation": "otel_sdk",
+  "trace_id": "550f3a32cbc540e483b9977e9687b278",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "5b5940b31068d70a",
+      "name": "fetch",
+      "parent_span_id": "5c1f0ef8763379f8",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.07239985279738903,
+      "duration_ms": 0.04920014180243015,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "34041d6c0011266eedf07dbfa310bf0c125324baa866c276f4dbd5f94d0c868b"
+      },
+      "outputs": {
+        "characters": 648,
+        "html_sha256": "94fd11e8f15441fc7395624e4adfe796462e060424e077a38d120f586cf531c1"
+      }
+    },
+    {
+      "span_id": "8b59f30bcf3c6269",
+      "name": "validate",
+      "parent_span_id": "5c1f0ef8763379f8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.16799988225102425,
+      "duration_ms": 0.7490001153200865,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "62cc1eedfd1aeca3",
+      "name": "parse",
+      "parent_span_id": "5c1f0ef8763379f8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.9556999430060387,
+      "duration_ms": 0.6450999062508345,
+      "inputs": {},
+      "outputs": {
+        "characters": 247,
+        "text_sha256": "52faceb9bdc0bee655fc09dcefe07ced198ce716485ffe4b3b3fe8de47725934",
+        "excerpt": "Кофемолка Янтарь Кофемолка Янтарь Информация об этом артикуле из действующего каталога мастерской. Цена 8900 RUB Наличие Нет на складе Доставка Самовывоз завтра Гарантия Гарантия 12 месяцев Оплата Оплата картой Скидка Без скидки Новости мастерской"
+      }
+    },
+    {
+      "span_id": "768b3cf4e6afd1bc",
+      "name": "sqlite.read",
+      "parent_span_id": "5c1f0ef8763379f8",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.639499794691801,
+      "duration_ms": 0.06510014645755291,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "e583a33ac9ecb16aa9df0af23bd371e10570c7fdf42b9a487d08220f8298db18",
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h07",
+          "product_name": "Кофемолка Янтарь",
+          "price": "8900",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "61f4eccacbf249b6",
+      "name": "request.build",
+      "parent_span_id": "5c1f0ef8763379f8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.7394998576492071,
+      "duration_ms": 0.08919998072087765,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "c29abd7dd01db35051d416b5ce278da7d5c521be42e9b03028feecfd1d288bc6",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "aa59ab1f817dcf8a",
+      "name": "context.check",
+      "parent_span_id": "5c1f0ef8763379f8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 229.82179978862405,
+      "duration_ms": 0.057800207287073135,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5533,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9677,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "c54a3521573e371a",
+      "name": "llm.attempt",
+      "parent_span_id": "5c1f0ef8763379f8",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 232.19479992985725,
+      "duration_ms": 1948.3316999394447,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "3903b57285b04dd86438dd9e299518d929d2418eaf7d8ddf86cc46e60d7d50a2",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1225,
+        "cached_tokens": 768,
+        "completion_tokens": 631,
+        "cost_usd": 0.00072938,
+        "pricing_basis": "usage_breakdown",
+        "ttft_ms": 1947.6685000117868,
+        "content_sha256": "f2a739616847f9affc84b73cb869eadaa053c087c0347f96922e93b1a278fcfb"
+      }
+    },
+    {
+      "span_id": "282d0a6533e92139",
+      "name": "response.validate",
+      "parent_span_id": "5c1f0ef8763379f8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2180.6041998788714,
+      "duration_ms": 0.09360001422464848,
+      "inputs": {
+        "content_sha256": "f2a739616847f9affc84b73cb869eadaa053c087c0347f96922e93b1a278fcfb"
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "availability"
+        ]
+      }
+    },
+    {
+      "span_id": "102b76119d085005",
+      "name": "decision",
+      "parent_span_id": "5c1f0ef8763379f8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2180.7512999512255,
+      "duration_ms": 0.05679996684193611,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "availability"
+        ],
+        "changes": [
+          {
+            "field": "availability",
+            "old_value": "В наличии",
+            "new_value": "Нет на складе",
+            "explanation": "Наличие изменилось с 'В наличии' на 'Нет на складе', что считается значимым согласно критерию"
+          }
+        ],
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h07",
+          "product_name": "Кофемолка Янтарь",
+          "price": "8900",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "Нет на складе",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "4d31d8e7659e9866",
+      "name": "sqlite.write",
+      "parent_span_id": "5c1f0ef8763379f8",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 2180.8528997935355,
+      "duration_ms": 0.028700102120637894,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T13:28:41.664298+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 2180.906199850142,
+  "outcome": "significant",
+  "escalated": false,
+  "fixture_sha256": "e11e816f5db40f28291f80c7b5034f924af744454447824cdc977f4caf87ca0a"
+}

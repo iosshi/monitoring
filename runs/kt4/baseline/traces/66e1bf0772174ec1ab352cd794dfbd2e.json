@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182857Z-kt4-regression-r1-02c51c33",
+  "case_id": "49",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "7d9e0fdcf5034fe3",
+  "trace_id": "66e1bf0772174ec1ab352cd794dfbd2e",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "465263c44d8440a2",
+      "name": "html.diff",
+      "parent_span_id": "7d9e0fdcf5034fe3",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.00700005330145359,
+      "duration_ms": 0.031800009310245514,
+      "inputs": {
+        "previous_sha256": "a16b3a8e0832a76b8e67e87db0134224842692e8758f87266b74dbcdbd5a4df4",
+        "current_sha256": "a129877504b290b85851e894c1c865b705120c8042f9ac9d14744b07c8d70494",
+        "first_difference": 90,
+        "previous_excerpt": "tle></head><body><main><div>Кэшбэк 5%</div></main><section>Справочная карточка содержит сведения об ",
+        "current_excerpt": "tle></head><body><main><div>Кэшбэк 2%</div></main><section>Справочная карточка содержит сведения об "
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:57.955622+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.04169996827840805,
+  "outcome": "significant",
+  "escalated": false
+}

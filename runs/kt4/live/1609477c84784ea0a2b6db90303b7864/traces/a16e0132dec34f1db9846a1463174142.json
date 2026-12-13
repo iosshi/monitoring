@@ -1,0 +1,42 @@
+{
+  "run_id": "20261213T124337Z-kt4-live-regression-r1-f0fcb2c1",
+  "case_id": "52",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "b496bd0378568119",
+  "instrumentation": "otel_sdk",
+  "trace_id": "a16e0132dec34f1db9846a1463174142",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "1ed03f1e16df13eb",
+      "name": "html.diff",
+      "parent_span_id": "b496bd0378568119",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.004899920895695686,
+      "duration_ms": 0.05000014789402485,
+      "inputs": {
+        "previous_sha256": "2574351360d17fef6376d4be90f119b925f75e7b3053d46d348de6f5c2ed8c37",
+        "current_sha256": "da93cabd4dfe511180f6c44465fcb0cbdd38d037193263f908e06c3c91c6f02b",
+        "first_difference": 83,
+        "previous_excerpt": " 52</title></head><body><main><div>Товар</div></main><section>Справочная карточка содержит сведения ",
+        "current_excerpt": " 52</title></head><body><main><div>Рекламный баннер</div><div>Товар</div></main><section>Справочная "
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-13T12:43:37.842023+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.09510014206171036,
+  "outcome": "significant",
+  "escalated": false
+}

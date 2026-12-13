@@ -1,0 +1,42 @@
+{
+  "run_id": "20261213T104158Z-kt4-live-holdout-r2-48fae65a",
+  "case_id": "h23",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "687fb0702dc43a94",
+  "instrumentation": "otel_sdk",
+  "trace_id": "2f8182b0f3e8460198166aab0f4c82a7",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "b7bbdcde466047df",
+      "name": "html.diff",
+      "parent_span_id": "687fb0702dc43a94",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.0068999361246824265,
+      "duration_ms": 0.07500010542571545,
+      "inputs": {
+        "previous_sha256": "b95f90efca99cb9fc46167e4a7fcccce71e7d04e542ce36820f21bcdfdeb3483",
+        "current_sha256": "781a3305fb7fd86cb37a40e1572d4bb14d25d3796144ae0a51de2e1788db113a",
+        "first_difference": 230,
+        "previous_excerpt": "th>Цена</th><td data-field=\"price\">1000 RUB</td></tr><tr><th>Наличие</th><td data-field=\"availabilit",
+        "current_excerpt": "th>Цена</th><td data-field=\"price\">960 RUB</td></tr><tr><th>Наличие</th><td data-field=\"availability"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:41:58.400472+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.12690015137195587,
+  "outcome": "significant",
+  "escalated": false
+}

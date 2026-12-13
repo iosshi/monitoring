@@ -1,0 +1,224 @@
+{
+  "run_id": "20261213T132642Z-kt4-live-holdout-r3-8fdbbbf7",
+  "case_id": "h13",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 3,
+  "schema_version": 1,
+  "root_span_id": "f41205dd7e922707",
+  "instrumentation": "otel_sdk",
+  "trace_id": "9c59eef350784f93953bf2c946fac72a",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "1be8777487eaa522",
+      "name": "fetch",
+      "parent_span_id": "f41205dd7e922707",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.07159984670579433,
+      "duration_ms": 0.04810001701116562,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "63eb26b74fcfcd8c8e75e0ee631742c306da4c1784d3a8d3278a3b96747e7c8b"
+      },
+      "outputs": {
+        "characters": 653,
+        "html_sha256": "b6e0b09ee270a8090d35a75607e970c47fda7a333ee7e132b5c9f53947dca07e"
+      }
+    },
+    {
+      "span_id": "3926becc67c1c94a",
+      "name": "validate",
+      "parent_span_id": "f41205dd7e922707",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.1642999704927206,
+      "duration_ms": 0.7342000026255846,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "7e9ac0f80a9ddedc",
+      "name": "parse",
+      "parent_span_id": "f41205dd7e922707",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.9344997815787792,
+      "duration_ms": 0.6410002242773771,
+      "inputs": {},
+      "outputs": {
+        "characters": 252,
+        "text_sha256": "839338c60bd6904987b71bb653138a450e1a70c717279465ece893ca87025a29",
+        "excerpt": "Набор пастели Лазурь Набор пастели Лазурь Информация об этом артикуле из действующего каталога мастерской. Цена 1600 RUB Наличие В наличии Доставка Самовывоз завтра Гарантия Гарантия 12 месяцев Оплата Оплата картой Скидка Без скидки Вышел новый каталог"
+      }
+    },
+    {
+      "span_id": "a5640cba57e1162d",
+      "name": "sqlite.read",
+      "parent_span_id": "f41205dd7e922707",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.6130998264998198,
+      "duration_ms": 0.07620011456310749,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "9f54962fe7fcd00dfa30e98b6befc4d26cb5d6b27acc8c387f0f364c05e08f2a",
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h13",
+          "product_name": "Набор пастели Лазурь",
+          "price": "1600",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "ffd6790e1752deee",
+      "name": "request.build",
+      "parent_span_id": "f41205dd7e922707",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.7283998895436525,
+      "duration_ms": 0.0950999092310667,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "fc5ae3935a345de510be9f7871c3c2522de20031c3e6d3d61f2837758381106f",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "f621537324458a3b",
+      "name": "context.check",
+      "parent_span_id": "f41205dd7e922707",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 232.1070998441428,
+      "duration_ms": 0.057900091633200645,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5562,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9706,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "3be2bbd782a60292",
+      "name": "llm.attempt",
+      "parent_span_id": "f41205dd7e922707",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 234.49919978156686,
+      "duration_ms": 2554.396300110966,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "52a3e66ab1b603cbd4ca0444c6f6acf4affcef4036fc022b5d24c4afb1c87164",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1230,
+        "cached_tokens": 768,
+        "completion_tokens": 584,
+        "cost_usd": 0.00069766,
+        "pricing_basis": "usage_breakdown",
+        "ttft_ms": 2553.7627001758665,
+        "content_sha256": "f37b30c922e040996b4f7b7cba4e7c419c451b3e128e4231d03d46249e4c708e"
+      }
+    },
+    {
+      "span_id": "85e21a5672357170",
+      "name": "response.validate",
+      "parent_span_id": "f41205dd7e922707",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2788.9684999827296,
+      "duration_ms": 0.09029987268149853,
+      "inputs": {
+        "content_sha256": "f37b30c922e040996b4f7b7cba4e7c419c451b3e128e4231d03d46249e4c708e"
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": []
+      }
+    },
+    {
+      "span_id": "4a463139c93819c7",
+      "name": "decision",
+      "parent_span_id": "f41205dd7e922707",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2789.1107997857034,
+      "duration_ms": 0.054200179874897,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": [],
+        "changes": [],
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h13",
+          "product_name": "Набор пастели Лазурь",
+          "price": "1600",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "80494aafd26036ec",
+      "name": "sqlite.write",
+      "parent_span_id": "f41205dd7e922707",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 2789.202799787745,
+      "duration_ms": 0.027800211682915688,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T13:30:25.288643+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 2789.254499832168,
+  "outcome": "insignificant",
+  "escalated": false,
+  "fixture_sha256": "e20d429109fa7958e64c9a04cc9e08c6b90bd9d005c1874175712b8d9c78ddb5"
+}

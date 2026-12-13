@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182857Z-kt4-regression-r1-02c51c33",
+  "case_id": "16",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "eed417da1adc4a09",
+  "trace_id": "6d9def09d5e147c297221a176c2583fe",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "2ea5bfd841ae495e",
+      "name": "html.diff",
+      "parent_span_id": "eed417da1adc4a09",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.011400086805224419,
+      "duration_ms": 0.044999876990914345,
+      "inputs": {
+        "previous_sha256": "b09859e95aa579d2eba9b561692cfb0dc6b3434bf371e16aa82dde14f8ae4d84",
+        "current_sha256": "7f7ac1cc13da366efeb3009ac4267a3e5201b6b29af1c0f2f12f7b132ee8d398",
+        "first_difference": 79,
+        "previous_excerpt": "овар 16</title></head><body><main><script type='ld+json'>{'price':1190}</script></main><section>Спра",
+        "current_excerpt": "овар 16</title></head><body><main><div>Цена: 990 руб.</div></main><section>Справочная карточка содер"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:57.910494+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.060999998822808266,
+  "outcome": "significant",
+  "escalated": false
+}

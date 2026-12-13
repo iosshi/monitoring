@@ -1,0 +1,42 @@
+{
+  "run_id": "20261213T124337Z-kt4-live-regression-r1-f0fcb2c1",
+  "case_id": "71",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "4ef6eee19c4bb21e",
+  "instrumentation": "otel_sdk",
+  "trace_id": "a89b96f98f2b40b4a50bbe0b5ff29b3b",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "ef049958771c523a",
+      "name": "html.diff",
+      "parent_span_id": "4ef6eee19c4bb21e",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.005600042641162872,
+      "duration_ms": 0.04369998350739479,
+      "inputs": {
+        "previous_sha256": "7edc827d1709d94b9b24951c70c70c0c528e9149de0aa1a0da9ec752b53ee5c3",
+        "current_sha256": "7e9253a8e3a34487db1233c79843ddab5726b17f61a7e06b4545ab07f4bdf477",
+        "first_difference": 0,
+        "previous_excerpt": "<!doctype html><html><head><title>Тестовый товар 71</title></head",
+        "current_excerpt": "[Ошибка 502 Bad Gateway]"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-13T12:43:37.863230+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.08979998528957367,
+  "outcome": "significant",
+  "escalated": false
+}

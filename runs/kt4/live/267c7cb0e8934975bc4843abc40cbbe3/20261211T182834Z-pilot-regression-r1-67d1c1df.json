@@ -1,0 +1,173 @@
+{
+  "metadata": {
+    "harness_version": "2.0.0",
+    "eval_file": "kt4_regression.jsonl",
+    "eval_sha256": "97bc0db59eb228052a6a2baec115c89d061c8e677d3564e80aed9ec0866364f5",
+    "model": "openai/gpt-oss-120b",
+    "system_prompt_sha256": "4282f8f03d1a2419d4b1a40b858838a901224751c518874c9386d67cb196be83",
+    "temperature": 0,
+    "seed": null,
+    "run_id": "20261211T182834Z-pilot-regression-r1-67d1c1df",
+    "split": "regression",
+    "repeat": 1,
+    "label": "pilot",
+    "started_at": "2026-12-11T18:28:34.920767+00:00",
+    "case_ids": [
+      "01",
+      "13"
+    ],
+    "mode": "live",
+    "dependencies": {
+      "scikit-learn": "1.7.2",
+      "pydantic": "2.14.3",
+      "openai": "3.42.1",
+      "beautifulsoup4": "4.14.2"
+    },
+    "request_interval_seconds": 0.0,
+    "wall_seconds": 1.059764500008896
+  },
+  "baseline": {
+    "metrics": {
+      "change_detection": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "true_positive": 1,
+        "false_positive": 1,
+        "false_negative": 0,
+        "true_negative": 0
+      },
+      "significance_classification": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "true_positive": 1,
+        "false_positive": 1,
+        "false_negative": 0,
+        "true_negative": 0
+      },
+      "status_accuracy": 0.5,
+      "field_exact_match_rate": null
+    },
+    "run": {
+      "examples": 2,
+      "elapsed_seconds": 0.002466300269588828,
+      "model_calls": 0,
+      "known_cost_usd": 0.0
+    },
+    "examples": [
+      {
+        "id": "01",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "f5f14e9260644b98bc2d869550b44b5c",
+        "elapsed_seconds": 0.0012712001334875822,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (-7.7%)",
+        "previous_sha256": "6168da14bc5103bf0217a982b28b6990a8ee3c3b610a5f047d4ee416eef15bc0",
+        "current_sha256": "4666737d05c060de1c95b9d1bccc7e687586f551569239ecc710869004ac6971",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "13",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "628a51e3d27f4f058a21967345d481a6",
+        "elapsed_seconds": 0.0011951001361012459,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна",
+        "previous_sha256": "138f74b1fe51cd43b1a6dd2e798a18a804a224d067f8b05a1beabd9db8ab10b5",
+        "current_sha256": "bab9bdaeb2c7374416c0968eaf121c6af0922d43a5f98ca05e107e89fc401fcd",
+        "field_exact_match": null,
+        "status_correct": false
+      }
+    ]
+  },
+  "system": {
+    "metrics": {
+      "change_detection": {
+        "precision": null,
+        "recall": 0.0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 1,
+        "true_negative": 1
+      },
+      "significance_classification": {
+        "precision": null,
+        "recall": 0.0,
+        "true_positive": 0,
+        "false_positive": 0,
+        "false_negative": 1,
+        "true_negative": 1
+      },
+      "status_accuracy": 0.5,
+      "field_exact_match_rate": 0.5
+    },
+    "run": {
+      "examples": 2,
+      "elapsed_seconds": 1.0310271999333054,
+      "model_calls": 1,
+      "known_cost_usd": null
+    },
+    "examples": [
+      {
+        "id": "01",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "error",
+        "fields": [],
+        "error": "ModuleNotFoundError",
+        "model_calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": null,
+        "elapsed_seconds": 1.0287903000134975,
+        "trace_id": "02de32db94f4412a9b94a4c2b894f216",
+        "source_expected": "significant",
+        "note": "значимое изменение цены (-7.7%)",
+        "previous_sha256": "6168da14bc5103bf0217a982b28b6990a8ee3c3b610a5f047d4ee416eef15bc0",
+        "current_sha256": "4666737d05c060de1c95b9d1bccc7e687586f551569239ecc710869004ac6971",
+        "field_exact_match": false,
+        "status_correct": false
+      },
+      {
+        "id": "13",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "error",
+        "fields": [],
+        "error": "RuntimeError",
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0,
+        "elapsed_seconds": 0.002236899919807911,
+        "trace_id": "808ac34822a8479a967d8f07ba30e200",
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна",
+        "previous_sha256": "138f74b1fe51cd43b1a6dd2e798a18a804a224d067f8b05a1beabd9db8ab10b5",
+        "current_sha256": "bab9bdaeb2c7374416c0968eaf121c6af0922d43a5f98ca05e107e89fc401fcd",
+        "field_exact_match": true,
+        "status_correct": true
+      }
+    ]
+  }
+}

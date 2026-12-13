@@ -1,0 +1,37 @@
+{
+  "trace_id": "a4d7343052fb4235bfb224c701d32886",
+  "attempts": [],
+  "url": "https://shop-l.ru/tovar/71",
+  "product_description": "Тестовый товар 71",
+  "significance_criteria": [
+    "Изменение цены на 5% и более считается значимым",
+    "Изменение наличия и условий продажи считается значимым"
+  ],
+  "persist": false,
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "previous_snapshot": {
+    "source_url": "https://shop-l.ru/tovar/71",
+    "product_name": "Тестовый товар 71",
+    "price": "1990",
+    "currency": "RUB",
+    "discount": null,
+    "availability": null,
+    "delivery_conditions": null,
+    "payment_conditions": null,
+    "warranty_conditions": null
+  },
+  "html": "[Ошибка 502 Bad Gateway]",
+  "error_type": "RuntimeError",
+  "final_snapshot": {
+    "source_url": "https://shop-l.ru/tovar/71",
+    "product_name": "Тестовый товар 71",
+    "price": "1990",
+    "currency": "RUB",
+    "discount": null,
+    "availability": null,
+    "delivery_conditions": null,
+    "payment_conditions": null,
+    "warranty_conditions": null
+  }
+}

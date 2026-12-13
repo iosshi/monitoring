@@ -1,0 +1,42 @@
+{
+  "run_id": "20261213T130652Z-kt4-live-regression-r3-10143ef3",
+  "case_id": "07",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 3,
+  "schema_version": 1,
+  "root_span_id": "452f31472c95aa44",
+  "instrumentation": "otel_sdk",
+  "trace_id": "2bcf3b9e979d47969e0dbc1c99c6c5c7",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "61fe4c6bdc281566",
+      "name": "html.diff",
+      "parent_span_id": "452f31472c95aa44",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.005699926987290382,
+      "duration_ms": 0.05270005203783512,
+      "inputs": {
+        "previous_sha256": "5962c70318d589658a2c77c48f0a00f092cf6c2433717130528a18cadd4fccbc",
+        "current_sha256": "f15efb2fff1e80f62c6aa135d5fe7d769434a681a1b64545ac03526d1b29139d",
+        "first_difference": 91,
+        "previous_excerpt": "le></head><body><main><div>Возврат 14 дней</div></main><section>Справочная карточка содержит сведени",
+        "current_excerpt": "le></head><body><main><div>Возврат 7 дней</div></main><section>Справочная карточка содержит сведения"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-13T13:06:52.470356+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.09809993207454681,
+  "outcome": "significant",
+  "escalated": false
+}

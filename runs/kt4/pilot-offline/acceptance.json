@@ -1,0 +1,48 @@
+{
+  "profile": "synthetic_stream_adapter_offline",
+  "provider_requests": 0,
+  "examples": [
+    {
+      "case_id": "success",
+      "replay": {
+        "trace_id": "a621213482f14d97b4f4e2b801939380",
+        "status": "initialized",
+        "fields": [],
+        "state_matches": true,
+        "fields_match": true,
+        "status_matches": true,
+        "error_matches": true,
+        "attempts_match": true,
+        "passed": true
+      },
+      "model_attempts": 1,
+      "duration_ms": 14.228099957108498,
+      "usage": {
+        "prompt_tokens": 100,
+        "cached_tokens": 40,
+        "completion_tokens": 20,
+        "cost_usd": 4.0799999999999996e-05,
+        "pricing_basis": "usage_breakdown",
+        "ttft_ms": 0.012999866157770157,
+        "content_sha256": "c4b0f34a1180441778f017a83c894671abdc7e1033532d0fb5fa132aa20724f0"
+      }
+    },
+    {
+      "case_id": "fetch_error",
+      "replay": {
+        "trace_id": "d4224d44648b4961901804adaf2eb847",
+        "status": "error",
+        "fields": [],
+        "state_matches": true,
+        "fields_match": true,
+        "status_matches": true,
+        "error_matches": true,
+        "attempts_match": true,
+        "passed": true
+      },
+      "model_attempts": 0,
+      "duration_ms": 0.05989987403154373,
+      "usage": {}
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "run_id": "20261213T130652Z-kt4-live-regression-r3-10143ef3",
+  "case_id": "45",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 3,
+  "schema_version": 1,
+  "root_span_id": "d7e7283e4b8316bf",
+  "instrumentation": "otel_sdk",
+  "trace_id": "159be2da3ba347afa10e3aa2958e4355",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "7a0e2905f9c0f836",
+      "name": "html.diff",
+      "parent_span_id": "d7e7283e4b8316bf",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.005499925464391708,
+      "duration_ms": 0.052900053560733795,
+      "inputs": {
+        "previous_sha256": "2ca62da8ab313d50cb4a388358240af88e02f732b8a1ca18a05fe727235e8c63",
+        "current_sha256": "d24eed7eb5d53bcd02a5161227601c77f11b933796be900f3efbd3fa70d08c0c",
+        "first_difference": 83,
+        "previous_excerpt": " 45</title></head><body><main><div>Оплата при получении</div></main><section>Справочная карточка сод",
+        "current_excerpt": " 45</title></head><body><main><div>Только предоплата</div></main><section>Справочная карточка содерж"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-13T13:06:52.518248+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.09749992750585079,
+  "outcome": "significant",
+  "escalated": false
+}

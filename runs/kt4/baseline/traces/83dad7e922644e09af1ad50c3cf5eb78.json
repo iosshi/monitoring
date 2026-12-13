@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182858Z-kt4-regression-r2-0f3ef4c8",
+  "case_id": "77",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "02a3081e117546b9",
+  "trace_id": "83dad7e922644e09af1ad50c3cf5eb78",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "b23339829d924a9b",
+      "name": "html.diff",
+      "parent_span_id": "02a3081e117546b9",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.011200085282325745,
+      "duration_ms": 0.035400036722421646,
+      "inputs": {
+        "previous_sha256": "b9d966dc4bcb576cfb5e80e8593f2ae6cdaf28b1bc250c77bd0a78c2d01bf191",
+        "current_sha256": "95140a3e538cf7b628b8ba4cd67a17df7b6d246b1cfe56e50869d925debb3e0c",
+        "first_difference": 0,
+        "previous_excerpt": "<!doctype html><html><head><title>Тестовый товар 77</title></head",
+        "current_excerpt": "[Cloudflare JS Challenge]"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:58.112338+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.05100015550851822,
+  "outcome": "significant",
+  "escalated": false
+}

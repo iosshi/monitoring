@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182857Z-kt4-regression-r1-02c51c33",
+  "case_id": "47",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "3696950953a94d7d",
+  "trace_id": "be4c9b1bffd54d8c92a013e967e42a4b",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "61fd57832d994010",
+      "name": "html.diff",
+      "parent_span_id": "3696950953a94d7d",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.009600073099136353,
+      "duration_ms": 0.032499898225069046,
+      "inputs": {
+        "previous_sha256": "51332882368dd2d04d4bda54be56e9d2aa1309997c1b284d807bcb63f9b45f55",
+        "current_sha256": "3fe55e76e13725faa52c60896dad3989959668893401fdacbd2161d39970a5c8",
+        "first_difference": 83,
+        "previous_excerpt": " 47</title></head><body><main><div>Бесплатный возврат</div></main><section>Справочная карточка содер",
+        "current_excerpt": " 47</title></head><body><main><div>Возврат платный 300 руб.</div></main><section>Справочная карточка"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:57.953040+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.04520011134445667,
+  "outcome": "significant",
+  "escalated": false
+}

@@ -1,0 +1,235 @@
+{
+  "run_id": "20261213T104158Z-kt4-live-holdout-r2-48fae65a",
+  "case_id": "h09",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "8b04e95573ea2fb4",
+  "instrumentation": "otel_sdk",
+  "trace_id": "cd004fbfc20b4e60bfe918963887b6c0",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "2964fcee86808f01",
+      "name": "fetch",
+      "parent_span_id": "8b04e95573ea2fb4",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.05470006726682186,
+      "duration_ms": 0.045900000259280205,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "333673ea2c362e9a465adb7217721a8de41e55c27a2111120f66f353f21d4004"
+      },
+      "outputs": {
+        "characters": 640,
+        "html_sha256": "2795fe28594b47aa82239ed3b18dc552afc8ca34824b567ae024a8cdc6099ba8"
+      }
+    },
+    {
+      "span_id": "ea4d6adc09a3176e",
+      "name": "validate",
+      "parent_span_id": "8b04e95573ea2fb4",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.1439000479876995,
+      "duration_ms": 0.7545999251306057,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "b0f8fa55da25aa31",
+      "name": "parse",
+      "parent_span_id": "8b04e95573ea2fb4",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.9311998728662729,
+      "duration_ms": 0.6093999836593866,
+      "inputs": {},
+      "outputs": {
+        "characters": 245,
+        "text_sha256": "1e9c36d7986ac190275318611c06639f909018494ab91a1e65df2d5f2f01eeea",
+        "excerpt": "Микрофон Волна Микрофон Волна Информация об этом артикуле из действующего каталога мастерской. Цена: 4100 RUB Наличие: В наличии Доставка: Самовывоз завтра Гарантия: Гарантия 36 месяцев Оплата: Оплата картой Скидка: Без скидки Новости мастерской"
+      }
+    },
+    {
+      "span_id": "febf082d51a0ffb2",
+      "name": "sqlite.read",
+      "parent_span_id": "8b04e95573ea2fb4",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.5765000134706497,
+      "duration_ms": 0.06180000491440296,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "2c93a8b0dbae8b9a0cae8a590f5115cb23bd4b8b32af03daa51c805b21b94318",
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h09",
+          "product_name": "Микрофон Волна",
+          "price": "4100",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "4a26070358d3e426",
+      "name": "request.build",
+      "parent_span_id": "8b04e95573ea2fb4",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.6729000490158796,
+      "duration_ms": 0.12620002962648869,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "582c24496085c50819f46a8a1206dc31c48bb2b31e1cca48fcfcfcd296a4b0ee",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "454c0718aa90d634",
+      "name": "context.check",
+      "parent_span_id": "8b04e95573ea2fb4",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 238.68619999848306,
+      "duration_ms": 0.05479995161294937,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5512,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9656,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "14c0648d15bf2aa7",
+      "name": "llm.attempt",
+      "parent_span_id": "8b04e95573ea2fb4",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 241.07789993286133,
+      "duration_ms": 1799.5319000910968,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "b2b5b3d062c3fdac2a5796d9a2d2c43abd44dca76a711b21e965c0241c74fd00",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1219,
+        "cached_tokens": 768,
+        "completion_tokens": 661,
+        "cost_usd": 0.0007487,
+        "pricing_basis": "usage_breakdown",
+        "ttft_ms": 1798.824300058186,
+        "content_sha256": "7018691b563262b68eb8dcb408f79d2e8249d7ccb493bab57692b7dca49e5f1c"
+      }
+    },
+    {
+      "span_id": "a43db1a1db8b96b7",
+      "name": "response.validate",
+      "parent_span_id": "8b04e95573ea2fb4",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2040.692700073123,
+      "duration_ms": 0.09559979662299156,
+      "inputs": {
+        "content_sha256": "7018691b563262b68eb8dcb408f79d2e8249d7ccb493bab57692b7dca49e5f1c"
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "warranty_conditions"
+        ]
+      }
+    },
+    {
+      "span_id": "8413635635ec1204",
+      "name": "decision",
+      "parent_span_id": "8b04e95573ea2fb4",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2040.8433000557125,
+      "duration_ms": 0.057999975979328156,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "warranty_conditions"
+        ],
+        "changes": [
+          {
+            "field": "warranty_conditions",
+            "old_value": "Гарантия 12 месяцев",
+            "new_value": "Гарантия 36 месяцев",
+            "explanation": "Срок гарантии увеличился с 12 до 36 месяцев, что относится к условиям продажи и считается значимым изменением согласно критерию."
+          }
+        ],
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h09",
+          "product_name": "Микрофон Волна",
+          "price": "4100",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 36 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "342141b892f897da",
+      "name": "sqlite.write",
+      "parent_span_id": "8b04e95573ea2fb4",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 2040.9422998782247,
+      "duration_ms": 0.02759997732937336,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:44:33.850982+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 2040.9951999317855,
+  "outcome": "significant",
+  "escalated": false,
+  "fixture_sha256": "8fcf69b25578084a181fd0db162351a785edea1b7e59439825685027446164f0"
+}

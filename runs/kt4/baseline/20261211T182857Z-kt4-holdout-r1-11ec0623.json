@@ -1,0 +1,588 @@
+{
+  "metadata": {
+    "harness_version": "2.0.0",
+    "eval_file": "kt4_holdout.jsonl",
+    "eval_sha256": "7d50d8c51d684da4076237a4dc870bd06b1828edc97ed97dd8a250229c3db407",
+    "model": "openai/gpt-oss-120b",
+    "system_prompt_sha256": "4282f8f03d1a2419d4b1a40b858838a901224751c518874c9386d67cb196be83",
+    "temperature": 0,
+    "seed": null,
+    "run_id": "20261211T182857Z-kt4-holdout-r1-11ec0623",
+    "split": "holdout",
+    "repeat": 1,
+    "label": "kt4",
+    "started_at": "2026-12-11T18:28:57.877970+00:00",
+    "case_ids": [
+      "h01",
+      "h02",
+      "h03",
+      "h04",
+      "h05",
+      "h06",
+      "h07",
+      "h08",
+      "h09",
+      "h10",
+      "h11",
+      "h12",
+      "h13",
+      "h14",
+      "h15",
+      "h16",
+      "h17",
+      "h18",
+      "h19",
+      "h20",
+      "h21",
+      "h22",
+      "h23",
+      "h24"
+    ],
+    "mode": "baseline_only",
+    "dependencies": {
+      "scikit-learn": "1.7.2",
+      "pydantic": "2.14.3",
+      "openai": "3.42.1",
+      "beautifulsoup4": "4.14.2"
+    },
+    "request_interval_seconds": 0.0,
+    "wall_seconds": 0.04891600017435849
+  },
+  "baseline": {
+    "metrics": {
+      "change_detection": {
+        "precision": 0.6086956521739131,
+        "recall": 1.0,
+        "true_positive": 14,
+        "false_positive": 9,
+        "false_negative": 0,
+        "true_negative": 1
+      },
+      "significance_classification": {
+        "precision": 0.4782608695652174,
+        "recall": 1.0,
+        "true_positive": 11,
+        "false_positive": 12,
+        "false_negative": 0,
+        "true_negative": 1
+      },
+      "status_accuracy": 0.5,
+      "field_exact_match_rate": null
+    },
+    "run": {
+      "examples": 24,
+      "elapsed_seconds": 0.03460999997332692,
+      "model_calls": 0,
+      "known_cost_usd": 0.0
+    },
+    "examples": [
+      {
+        "id": "h01",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "a278370f8e794ae3a8c42b21745a12ce",
+        "elapsed_seconds": 0.0016079000197350979,
+        "source_expected": "insignificant",
+        "note": "price",
+        "previous_sha256": "4ef69021592a5a0ca72f401afc0a74513553983d1fbe14641bd5e4c35e4a2442",
+        "current_sha256": "cc167a68e80e671f3f160e0fd9bfe41dbfa66aace8c29c3c70acda1ca4253242",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "h02",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "ef3ade71ccbe4a9fa9d4659700c27a8e",
+        "elapsed_seconds": 0.001418599858880043,
+        "source_expected": "significant",
+        "note": "price",
+        "previous_sha256": "4968b9319c5e2467aec3c563578d6dd44d12b5dd5e68fe72dc51acba4208242b",
+        "current_sha256": "b617b95137733f3790cce80a0c3a9c93f4f4b1758e78a624c7bde8bbcf8c1ea2",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "h03",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "598027394b0e48158897dfcd7d02702e",
+        "elapsed_seconds": 0.0014172999653965235,
+        "source_expected": "significant",
+        "note": "price",
+        "previous_sha256": "9820570a2020f65044d7a0a59a05964367f6f82cb53e48a4346393b7defc80c3",
+        "current_sha256": "b31f375b7a7da7f2a09e0b9225953509e0cc01a7c020d9eab13f741089e76ebe",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "h04",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "894836fa14764b109da8362ff19caa66",
+        "elapsed_seconds": 0.0018486001063138247,
+        "source_expected": "insignificant",
+        "note": "price",
+        "previous_sha256": "3ac2f8cde8fcdab5812a3bcbe71050e3a1859e5a8f590074e0740ed99f1290f8",
+        "current_sha256": "073216d52a92dc61cc902a05a0fae84001304a3855c8bbbd906d1b637891359e",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "h05",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "958054bda5a74ae0b7452126eda9ae55",
+        "elapsed_seconds": 0.0014293999411165714,
+        "source_expected": "significant",
+        "note": "price",
+        "previous_sha256": "bf3b1dce7e25308bf21464068c06aec738271ca06f01e0da184fbf08c59db8a8",
+        "current_sha256": "5972adea49f4941e8aaa8e387ae29217906ba1c71cd70e878f0bef93beebb93a",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "h06",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "e416c8edba1449f887170ba0887bf9ec",
+        "elapsed_seconds": 0.0013978001661598682,
+        "source_expected": "significant",
+        "note": "price",
+        "previous_sha256": "85cda9c94893220c60e31078beab56a8ab4e23778bccecf8fd2f33cf9a137328",
+        "current_sha256": "1c0c359a3e0c01e8075e74d0a8612d09a4528926464c43a1bd23ed0fdf5a4a3c",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "h07",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "b95f78ab3c294152bb03974e7bde8310",
+        "elapsed_seconds": 0.0016731000505387783,
+        "source_expected": "significant",
+        "note": "availability",
+        "previous_sha256": "2aee84029e7931e79935fb2d059c435cf70cf1df764d72f86ec87006d544d166",
+        "current_sha256": "94fd11e8f15441fc7395624e4adfe796462e060424e077a38d120f586cf531c1",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "h08",
+        "expected_status": "significant",
+        "expected_fields": [
+          "delivery_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "99eaafb411eb4290be8ad87b57c20292",
+        "elapsed_seconds": 0.001993000041693449,
+        "source_expected": "significant",
+        "note": "delivery_conditions",
+        "previous_sha256": "faf78cae572013955a8069eae1736506e01d15843081a45b087eaefd9889871d",
+        "current_sha256": "609145758739824bc4b021cecd33c8b4504be35ee37766a4095a7ef37364534c",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "h09",
+        "expected_status": "significant",
+        "expected_fields": [
+          "warranty_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "5f9c6b222c554eafa45ec31077e55149",
+        "elapsed_seconds": 0.001357200089842081,
+        "source_expected": "significant",
+        "note": "warranty_conditions",
+        "previous_sha256": "3a8f52f0c53833ac400623b0a4fd78d1eb153926323ca899a401df2e48b23fe4",
+        "current_sha256": "2795fe28594b47aa82239ed3b18dc552afc8ca34824b567ae024a8cdc6099ba8",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "h10",
+        "expected_status": "significant",
+        "expected_fields": [
+          "payment_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "9a370450b1224e128cfdf5952ec92d1c",
+        "elapsed_seconds": 0.0015889001078903675,
+        "source_expected": "significant",
+        "note": "payment_conditions",
+        "previous_sha256": "4de51d291c6792006ad088f3718ea4805ebc540f96a9631ed33ac4d662c9eb09",
+        "current_sha256": "0338cf7a3dbba3f0e551d8bb6a55053523674b44c716024a81e02519ec8d900c",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "h11",
+        "expected_status": "significant",
+        "expected_fields": [
+          "discount"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "48b19130d00a4ceeb0bc3189bd553efe",
+        "elapsed_seconds": 0.001338600181043148,
+        "source_expected": "significant",
+        "note": "discount",
+        "previous_sha256": "b70dc98036b11cf972b782c0b0388f597ffc9980ae3e24616554d0b5663daa1d",
+        "current_sha256": "317acc7d8896d2c57837a1a3beeb766057f1f5d85f2e49bf9d3e5e0ea5761b06",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "h12",
+        "expected_status": "significant",
+        "expected_fields": [
+          "delivery_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "fc6168fc8540418e84910f763eda95c4",
+        "elapsed_seconds": 0.0014882998075336218,
+        "source_expected": "significant",
+        "note": "delivery_conditions",
+        "previous_sha256": "aa2769f54199f78318e5a30f290082e8333007717fb2b28cb890c1d93355f5ee",
+        "current_sha256": "41dbd134e2ca0ac69e1d9660098025e9bf75241228895da5b213912538fac70d",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "h13",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "c29080b49dcf40c6859462e91995feb7",
+        "elapsed_seconds": 0.0017281998880207539,
+        "source_expected": "insignificant",
+        "note": "banner",
+        "previous_sha256": "21dcd8a58750d5ba12fecbaa11bb4276546f18431d8498603f2843c1cffc716d",
+        "current_sha256": "b6e0b09ee270a8090d35a75607e970c47fda7a333ee7e132b5c9f53947dca07e",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "h14",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "095c86b99b4c44c885d7ed13a285d74f",
+        "elapsed_seconds": 0.0013419000897556543,
+        "source_expected": "insignificant",
+        "note": "banner",
+        "previous_sha256": "5e2e28302b0674bff588fb1d2c12c56fb4c8a9d88fbbf1664469d43c81613d6b",
+        "current_sha256": "2b324e182f1f5703524dd6fc9448d33442f7d430f129ca064511158876eefee8",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "h15",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "639565764b3a45f7be8da159a0ead589",
+        "elapsed_seconds": 0.0012477999553084373,
+        "source_expected": "insignificant",
+        "note": "banner",
+        "previous_sha256": "724c85f926f52d548529df78d547f6afaadc0dfbaf9d192b74e16246f2bc11db",
+        "current_sha256": "73faac6f65afd41feb908ba514cf7e6a71ebee5af342cb23ac259d33eaccc43a",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "h16",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "812298dfc71b4d65b096f875fdd9ae55",
+        "elapsed_seconds": 0.001211599912494421,
+        "source_expected": "insignificant",
+        "note": "class",
+        "previous_sha256": "c026b0613b4a636b5d86049892b066bbb0bec915ea37d9144c01e98fcc2bf101",
+        "current_sha256": "0f1273e715c4e5b6aca6ee0cbc56c170191aa7449bd6b8c1acd050765162b39f",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "h17",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "5ba6d0f2ceed4ba09aa27128c17b6dac",
+        "elapsed_seconds": 0.0015137000009417534,
+        "source_expected": "insignificant",
+        "note": "class",
+        "previous_sha256": "7aa5cce5a48d62f4b9a3ccc434c7df5211ef4d41da768212ceb06ea86b905663",
+        "current_sha256": "a4747a61544364d95db176a6e653d2db35e46448bd9a5ee9e4d75ffa781e1a0e",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "h18",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "e81679d844df4d20ac7f625b9fae9b49",
+        "elapsed_seconds": 0.0013313000090420246,
+        "source_expected": "insignificant",
+        "note": "unchanged",
+        "previous_sha256": "7dcfd3374cce18c24db26e8cb7591b3e2b7eba3fe5f60350840245c870644c08",
+        "current_sha256": "7dcfd3374cce18c24db26e8cb7591b3e2b7eba3fe5f60350840245c870644c08",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "h19",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "1917eafbb16f4d65ac65520e0e1c1cd4",
+        "elapsed_seconds": 0.0013695999514311552,
+        "source_expected": "error",
+        "note": "invalid",
+        "previous_sha256": "8a2b546715878fd9adbb7b3770af370402ba44d848306e09fab54e50d225fa66",
+        "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "h20",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "c1d0614741074e9cb3860903c6b14886",
+        "elapsed_seconds": 0.0012852998916059732,
+        "source_expected": "error",
+        "note": "invalid",
+        "previous_sha256": "896be6452cfa5b396e4a381dcefd2c407a11f1793f93a6a48829b890b31b6ccf",
+        "current_sha256": "1bcda5f996cde6771200766c53d1fa9672f9e0e044b43b40b2c398b5e7b90cb7",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "h21",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "7aa8e3e61d72477f8f2ca7a97d0ddebb",
+        "elapsed_seconds": 0.0012030999641865492,
+        "source_expected": "error",
+        "note": "invalid",
+        "previous_sha256": "0fc104ac8bd1294ecbff5dd78b40b21e230a6ccb12edf4eb99db1c7c05e22e5b",
+        "current_sha256": "308d73c99d121ae447c02336731aae9b0bed8627f2218f0da739aefdbab46a5f",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "h22",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "b9b9a1457940400e82d447190137b248",
+        "elapsed_seconds": 0.0013240000698715448,
+        "source_expected": "error",
+        "note": "invalid",
+        "previous_sha256": "4adae6fce75c441fcd22d44ecc0ec7be69a2a49d3b9555871ff4e52d130184f3",
+        "current_sha256": "91ae6bbe13131fbc66563219b524207d1a35ae6522019755ffd9750baddf3669",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "h23",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "a92dbbceccab499c9021ab9f574838ec",
+        "elapsed_seconds": 0.0013917000032961369,
+        "source_expected": "insignificant",
+        "note": "price",
+        "previous_sha256": "b95f90efca99cb9fc46167e4a7fcccce71e7d04e542ce36820f21bcdfdeb3483",
+        "current_sha256": "781a3305fb7fd86cb37a40e1572d4bb14d25d3796144ae0a51de2e1788db113a",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "h24",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "80a6d9ad2ecf411a966da4dc6eb65ad1",
+        "elapsed_seconds": 0.0011030999012291431,
+        "source_expected": "significant",
+        "note": "price",
+        "previous_sha256": "5505714604e06c679ce6b395a0bb838b6638a6be64aa5471f1cbdd9c7e715fd8",
+        "current_sha256": "e44e69fdf8e4e18419582658d894562e635da1ce48402d7322d55319fa33e48e",
+        "field_exact_match": null,
+        "status_correct": true
+      }
+    ]
+  },
+  "system": null
+}

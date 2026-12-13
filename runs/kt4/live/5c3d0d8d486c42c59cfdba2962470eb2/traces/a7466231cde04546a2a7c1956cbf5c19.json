@@ -1,0 +1,42 @@
+{
+  "run_id": "20261212T164357Z-kt4-live-regression-r1-a7af22ca",
+  "case_id": "76",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "170b0d161da441ef",
+  "instrumentation": "otel_sdk",
+  "trace_id": "a7466231cde04546a2a7c1956cbf5c19",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "f2c4c7bda8c86276",
+      "name": "html.diff",
+      "parent_span_id": "170b0d161da441ef",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.009599840268492699,
+      "duration_ms": 0.17860019579529762,
+      "inputs": {
+        "previous_sha256": "c26c9d4d6916739002d5ad0bfe6c55c536d602c654b43461097dda9651fb141e",
+        "current_sha256": "d9609a0eeaea63a91b73be16d963aad5005a9e3dfbc5dd3f155b60e823002278",
+        "first_difference": 89,
+        "previous_excerpt": "itle></head><body><main><div>Цена: 1500 руб.</div></main><section>Справочная карточка содержит сведе",
+        "current_excerpt": "itle></head><body><main><div>Цена: $15</div></main><section>Справочная карточка содержит сведения об"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-12T16:43:57.977325+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.23669982329010963,
+  "outcome": "significant",
+  "escalated": false
+}

@@ -1,11 +1,4 @@
-"""Convert the KT2 CSV fixtures into the frozen JSONL format used by harness.py.
-
-The supplied CSV has each data row wrapped and quote-escaped as a single outer
-field. This converter repairs that export shape, validates all 80 rows, keeps
-the original HTML for baseline comparison, and wraps non-error fragments in a
-neutral page shell so the production page validator sees realistic page size.
-No URL is fetched.
-"""
+"""Create identical KT4 input pages for both evaluated methods from the KT2 archive."""
 from __future__ import annotations
 
 import argparse
@@ -20,7 +13,7 @@ from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_SOURCE = ROOT / "tests" / "eval" / "kt2_original.csv"
-DEFAULT_OUTPUT = ROOT / "tests" / "eval" / "kt2_frozen.jsonl"
+DEFAULT_OUTPUT = ROOT / "tests" / "eval" / "kt4_regression.jsonl"
 HEADERS = ["pair_id", "url", "before_html", "after_html", "expected", "note"]
 LABELS = {"significant": "significant", "noise": "insignificant", "error": "error"}
 
@@ -144,11 +137,12 @@ def _expected_fields(record: dict[str, str]) -> list[str]:
     return sorted(set(fields))
 
 
-def _page_shell(fragment: str, pair_id: str) -> str:
-    # Synthetic source rows contain snippets, not complete pages. Neutral copy
-    # makes ordinary examples pass the same minimum-content validator as live
-    # pages; error examples remain raw so the production validator rejects them.
-    filler = ("Описание тестового товара. Проверка цены, наличия и условий продажи. " * 3)
+def prepare_page(fragment: str, pair_id: str) -> str:
+    # HTML snippets get the same neutral catalog shell on either side. Empty
+    # responses and plain-text transport stubs are preserved verbatim.
+    if not BeautifulSoup(fragment, "html.parser").find():
+        return fragment
+    filler = ("Справочная карточка содержит сведения об артикуле из каталога. " * 3)
     return (f"<!doctype html><html><head><title>Тестовый товар {pair_id}</title></head>"
             f"<body><main>{fragment}</main><section>{filler}</section></body></html>")
 
@@ -161,9 +155,8 @@ def convert(records: list[dict[str, str]]) -> tuple[list[dict[str, Any]], Counte
         url = record["url"].strip()
         if not url.startswith(("http://", "https://")):
             url = "https://" + url
-        current_html = record["after_html"]
-        if expected != "error":
-            current_html = _page_shell(current_html, record["pair_id"])
+        previous_html = prepare_page(record["before_html"], record["pair_id"])
+        current_html = prepare_page(record["after_html"], record["pair_id"])
         row = {
             "id": record["pair_id"],
             "url": url,
@@ -172,8 +165,10 @@ def convert(records: list[dict[str, str]]) -> tuple[list[dict[str, Any]], Counte
                 "Изменение цены на 5% и более считается значимым",
                 "Изменение наличия и условий продажи считается значимым",
             ],
-            "previous_html": record["before_html"],
-            "baseline_current_html": record["after_html"],
+            "split": "regression",
+            "source_before_html": record["before_html"],
+            "source_after_html": record["after_html"],
+            "previous_html": previous_html,
             "current_html": current_html,
             "previous_snapshot": _snapshot_from_html(url, record["pair_id"], record["before_html"]),
             "expected_status": expected,
@@ -186,18 +181,30 @@ def convert(records: list[dict[str, str]]) -> tuple[list[dict[str, Any]], Counte
     return output, counts
 
 
+def serialize(rows: list[dict]) -> bytes:
+    return "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows).encode("utf-8")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--verify", action="store_true", help="Verify the frozen manifest without writing data")
     args = parser.parse_args()
     records = read_source(args.source)
     rows, counts = convert(records)
+    if args.verify:
+        import hashlib
+        manifest = json.loads((DEFAULT_OUTPUT.parent / "kt4_manifest.json").read_text(encoding="utf-8"))
+        if serialize(rows) != args.output.read_bytes().replace(b"\r\n", b"\n"):
+            raise ValueError("Prepared regression file differs from source")
+        for name, digest in manifest["sha256"].items():
+            if hashlib.sha256((DEFAULT_OUTPUT.parent / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest() != digest:
+                raise ValueError(f"Frozen SHA-256 mismatch for {name}")
+        print("Frozen hashes match")
+        return
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(
-        "\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n",
-        encoding="utf-8",
-    )
+    args.output.write_bytes(serialize(rows))
     print(f"Wrote {len(rows)} rows to {args.output}")
     print("Class counts:", json.dumps(counts, ensure_ascii=False, sort_keys=True))
 

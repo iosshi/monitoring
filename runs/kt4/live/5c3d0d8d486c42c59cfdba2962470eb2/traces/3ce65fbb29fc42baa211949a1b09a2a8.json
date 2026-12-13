@@ -1,0 +1,42 @@
+{
+  "run_id": "20261213T104158Z-kt4-live-holdout-r2-48fae65a",
+  "case_id": "h07",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "96bdf71ecb1763c0",
+  "instrumentation": "otel_sdk",
+  "trace_id": "3ce65fbb29fc42baa211949a1b09a2a8",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "e3f54a9135a89e77",
+      "name": "html.diff",
+      "parent_span_id": "96bdf71ecb1763c0",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.006200047209858894,
+      "duration_ms": 0.07349997758865356,
+      "inputs": {
+        "previous_sha256": "2aee84029e7931e79935fb2d059c435cf70cf1df764d72f86ec87006d544d166",
+        "current_sha256": "94fd11e8f15441fc7395624e4adfe796462e060424e077a38d120f586cf531c1",
+        "first_difference": 290,
+        "previous_excerpt": "</dt><dd data-field=\"availability\">В наличии</dd><dt>Доставка</dt><dd data-field=\"delivery_condition",
+        "current_excerpt": "</dt><dd data-field=\"availability\">Нет на складе</dd><dt>Доставка</dt><dd data-field=\"delivery_condi"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:41:58.376681+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.13749999925494194,
+  "outcome": "significant",
+  "escalated": false
+}

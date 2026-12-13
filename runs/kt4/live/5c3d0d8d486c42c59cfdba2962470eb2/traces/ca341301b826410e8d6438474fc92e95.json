@@ -1,0 +1,235 @@
+{
+  "run_id": "20261213T104158Z-kt4-live-holdout-r2-48fae65a",
+  "case_id": "h02",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "37eff970eefdacc1",
+  "instrumentation": "otel_sdk",
+  "trace_id": "ca341301b826410e8d6438474fc92e95",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "3d7be5b3c193d651",
+      "name": "fetch",
+      "parent_span_id": "37eff970eefdacc1",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.06760004907846451,
+      "duration_ms": 0.050800153985619545,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "4e587154189610dae8845428141e44be777813952c478f5f39b4c5928ac70e8c"
+      },
+      "outputs": {
+        "characters": 696,
+        "html_sha256": "b617b95137733f3790cce80a0c3a9c93f4f4b1758e78a624c7bde8bbcf8c1ea2"
+      }
+    },
+    {
+      "span_id": "65be9c57db99791a",
+      "name": "validate",
+      "parent_span_id": "37eff970eefdacc1",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.1696001272648573,
+      "duration_ms": 0.8409000001847744,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "435d62f1b08b7d36",
+      "name": "parse",
+      "parent_span_id": "37eff970eefdacc1",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.0595000348985195,
+      "duration_ms": 0.7615000940859318,
+      "inputs": {},
+      "outputs": {
+        "characters": 235,
+        "text_sha256": "bdfb88b573744d3060fb52bf39a205685ccd025b60a3559dad9b0c28fbbc5a3a",
+        "excerpt": "Сушилка Иней Сушилка Иней Информация об этом артикуле из действующего каталога мастерской. Цена 8400 RUB Наличие В наличии Доставка Самовывоз завтра Гарантия Гарантия 12 месяцев Оплата Оплата картой Скидка Без скидки Новости мастерской"
+      }
+    },
+    {
+      "span_id": "6d30e0e49adb7999",
+      "name": "sqlite.read",
+      "parent_span_id": "37eff970eefdacc1",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.8631001003086567,
+      "duration_ms": 0.07979990914463997,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "bf6041a86d9c5dfbdcad9c2b116d778f0bd3c246c0ac7eb7f530345f1d64cc17",
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h02",
+          "product_name": "Сушилка Иней",
+          "price": "8000",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "cb010076ce0e3449",
+      "name": "request.build",
+      "parent_span_id": "37eff970eefdacc1",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.977300038561225,
+      "duration_ms": 0.09600003249943256,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "4276da605f9f825cb535430f502ea931942e076a970155c30bbe1712d42f08a4",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "f8f7a578daec2a0b",
+      "name": "context.check",
+      "parent_span_id": "37eff970eefdacc1",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 269.5290001574904,
+      "duration_ms": 0.08939998224377632,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5486,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9630,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "bfc2592b57cd9859",
+      "name": "llm.attempt",
+      "parent_span_id": "37eff970eefdacc1",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 273.62520014867187,
+      "duration_ms": 1701.626499881968,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "6b7523472c072efbc1b18d818ddb33afe440b90c9b616c87cfb34eeaba1a6563",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1208,
+        "cached_tokens": 768,
+        "completion_tokens": 626,
+        "cost_usd": 0.00072022,
+        "pricing_basis": "usage_breakdown",
+        "ttft_ms": 1700.8321001194417,
+        "content_sha256": "ed0f9e13aaa0efaa45389630fa61adf6d0bbcfca5f1a3d043e3eaa08ede9072b"
+      }
+    },
+    {
+      "span_id": "96bd2b83fac5f95d",
+      "name": "response.validate",
+      "parent_span_id": "37eff970eefdacc1",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1975.3328000660986,
+      "duration_ms": 0.0950000248849392,
+      "inputs": {
+        "content_sha256": "ed0f9e13aaa0efaa45389630fa61adf6d0bbcfca5f1a3d043e3eaa08ede9072b"
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "price"
+        ]
+      }
+    },
+    {
+      "span_id": "b6e800c1a9be6dfa",
+      "name": "decision",
+      "parent_span_id": "37eff970eefdacc1",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1975.4810000304133,
+      "duration_ms": 0.05679996684193611,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "price"
+        ],
+        "changes": [
+          {
+            "field": "price",
+            "old_value": "8000",
+            "new_value": "8400",
+            "explanation": "Цена увеличилась с 8000 RUB до 8400 RUB, что составляет 5%."
+          }
+        ],
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h02",
+          "product_name": "Сушилка Иней",
+          "price": "8400",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "f13cd45a633f7e4b",
+      "name": "sqlite.write",
+      "parent_span_id": "37eff970eefdacc1",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1975.576400058344,
+      "duration_ms": 0.027799978852272034,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:42:31.287074+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 1975.6287999916822,
+  "outcome": "significant",
+  "escalated": false,
+  "fixture_sha256": "8b36c3e0cbeed59fc0104fac1570ecb5576c3ecc1e0979f0b81c470d2e4f7125"
+}

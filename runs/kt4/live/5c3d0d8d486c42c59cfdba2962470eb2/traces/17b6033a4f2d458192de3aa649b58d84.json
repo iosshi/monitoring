@@ -1,0 +1,42 @@
+{
+  "run_id": "20261213T103611Z-kt4-live-holdout-r1-9d25ec02",
+  "case_id": "h10",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "0dcd4b039078cbe4",
+  "instrumentation": "otel_sdk",
+  "trace_id": "17b6033a4f2d458192de3aa649b58d84",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "5e8187a2d19a68b2",
+      "name": "html.diff",
+      "parent_span_id": "0dcd4b039078cbe4",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.005499925464391708,
+      "duration_ms": 0.09240000508725643,
+      "inputs": {
+        "previous_sha256": "4de51d291c6792006ad088f3718ea4805ebc540f96a9631ed33ac4d662c9eb09",
+        "current_sha256": "0338cf7a3dbba3f0e551d8bb6a55053523674b44c716024a81e02519ec8d900c",
+        "first_difference": 518,
+        "previous_excerpt": "-field=\"payment_conditions\">Оплата картой</dd><dt>Скидка</dt><dd data-field=\"discount\">Без скидки</d",
+        "current_excerpt": "-field=\"payment_conditions\">Оплата только переводом</dd><dt>Скидка</dt><dd data-field=\"discount\">Без"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:36:11.391277+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.14439993537962437,
+  "outcome": "significant",
+  "escalated": false
+}

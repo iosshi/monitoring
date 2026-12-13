@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182857Z-kt4-holdout-r2-ae553b60",
+  "case_id": "h15",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "75c68c59bf344bd1",
+  "trace_id": "40a4f1fcfd6746f789d6338584820a52",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "872c82f2b2324031",
+      "name": "html.diff",
+      "parent_span_id": "75c68c59bf344bd1",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.009899958968162537,
+      "duration_ms": 0.13160007074475288,
+      "inputs": {
+        "previous_sha256": "724c85f926f52d548529df78d547f6afaadc0dfbaf9d192b74e16246f2bc11db",
+        "current_sha256": "73faac6f65afd41feb908ba514cf7e6a71ebee5af342cb23ac259d33eaccc43a",
+        "first_difference": 594,
+        "previous_excerpt": "идки</b></li></ul></article><aside>Новости мастерской</aside></body></html>",
+        "current_excerpt": "идки</b></li></ul></article><aside>Фотоконкурс открыт</aside></body></html>"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:57.960919+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.14570006169378757,
+  "outcome": "significant",
+  "escalated": false
+}

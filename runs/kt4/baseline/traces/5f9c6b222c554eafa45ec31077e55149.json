@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182857Z-kt4-holdout-r1-11ec0623",
+  "case_id": "h09",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "c92f7054f25f40ce",
+  "trace_id": "5f9c6b222c554eafa45ec31077e55149",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "c1f6a68e6b414fe0",
+      "name": "html.diff",
+      "parent_span_id": "c92f7054f25f40ce",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.008299946784973145,
+      "duration_ms": 0.06329989992082119,
+      "inputs": {
+        "previous_sha256": "3a8f52f0c53833ac400623b0a4fd78d1eb153926323ca899a401df2e48b23fe4",
+        "current_sha256": "2795fe28594b47aa82239ed3b18dc552afc8ca34824b567ae024a8cdc6099ba8",
+        "first_difference": 434,
+        "previous_excerpt": "eld=\"warranty_conditions\">Гарантия 12 месяцев</b></li><li>Оплата: <b data-field=\"payment_conditions\"",
+        "current_excerpt": "eld=\"warranty_conditions\">Гарантия 36 месяцев</b></li><li>Оплата: <b data-field=\"payment_conditions\""
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:57.896857+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.07519987411797047,
+  "outcome": "significant",
+  "escalated": false
+}

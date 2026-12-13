@@ -1,3 +1,4 @@
+from contextlib import nullcontext
 import os
 import re
 import ssl
@@ -18,6 +19,10 @@ from pydantic import ValidationError
 
 from src.extraction.schemas import AnalysisRequest, AnalysisResult
 from src.extraction.prompts import SYSTEM_PROMPT, build_user_prompt
+
+
+from src.observability.trace import active, digest, BudgetError
+from src.observability.model_usage import context_size, usage_fields, RATES, MODEL
 
 
 load_dotenv()
@@ -84,38 +89,94 @@ class GroqClient:
             last_error = None
             invalid_content = None
             try:
-                self.call_count += 1
-                response = self.client.chat.completions.create(
-                    model=self.model,
-                    messages=messages,
-                    response_format={"type": "json_object"},
-                    temperature=0,
-                    max_tokens=4096,
-                )
+                trace = active.get()
+                if trace and trace.record:
+                    trace.fixture.update(max_attempts=self.max_attempts, retry_delay_floor_seconds=self.retry_delay_floor_seconds)
+                sizing = context_size(messages, self.model)
+                def step(name, inputs=None, kind="operation"):
+                    return trace.step(name, inputs, kind) if trace else nullcontext({"outputs": {}})
+                with step("context.check", {"attempt": attempt}) as check:
+                    check["outputs"].update(sizing)
+                    if sizing["total_reserved"] > sizing["context_limit"]:
+                        raise BudgetError("message and completion reserve exceed context budget")
+                inputs = {"model": self.model, "messages_sha256": digest(messages),
+                          "prompt_sha256": digest(SYSTEM_PROMPT), "schema_sha256": digest(AnalysisResult.model_json_schema()),
+                          "attempt": attempt, "temperature": 0, "response_format": "json_object",
+                          "pricing": RATES if self.model == MODEL else None}
+                with step("llm.attempt", inputs, "tool") as span:
+                    outputs = span["outputs"]
+                    outputs.update(usage_fields(None, self.model), ttft_ms=None)
+                    record = dict(messages_sha256=digest(messages), model=self.model, usage=None)
+                    if trace and trace.record:
+                        record["messages"] = [dict(message) for message in messages]
+                        trace.fixture["attempts"].append(record)
+                    self.call_count += 1
+                    started = time.perf_counter()
+                    try:
+                        response = self.client.chat.completions.create(
+                            model=self.model, messages=list(messages), stream=True,
+                            stream_options={"include_usage": True}, response_format={"type": "json_object"},
+                            temperature=0, max_tokens=4096, timeout=trace.remaining() if trace else 60)
+                        if hasattr(response, "choices"):
+                            # Recorded/non-stream test transport; first token unobserved.
+                            content = response.choices[0].message.content
+                            usage = response.usage
+                        else:
+                            chunks = []
+                            usage = None
+                            try:
+                                for event in response:
+                                    if trace:
+                                        trace.remaining()
+                                    usage = getattr(event, "usage", None) or usage
+                                    extra = getattr(event, "x_groq", None)
+                                    if extra:
+                                        usage = (extra.get("usage") if isinstance(extra, dict)
+                                                 else getattr(extra, "usage", None)) or usage
+                                    if event.choices:
+                                        part = event.choices[0].delta.content
+                                        if part:
+                                            if outputs["ttft_ms"] is None:
+                                                outputs["ttft_ms"] = (time.perf_counter()-started)*1000
+                                            chunks.append(part)
+                            finally:
+                                if callable(getattr(response, "close", None)):
+                                    response.close()
+                            content = "".join(chunks)
+                    except Exception as exc:
+                        record["transport_error"] = type(exc).__name__
+                        record["status_code"] = getattr(exc, "status_code", None)
+                        raise
+                    record["content"] = content
+                    outputs.update(usage_fields(usage, self.model))
+                    self.last_usage = usage
+                    self.total_prompt_tokens += outputs["prompt_tokens"] or 0
+                    self.total_completion_tokens += outputs["completion_tokens"] or 0
+                    if usage is not None:
+                        record["usage"] = {"prompt_tokens": outputs["prompt_tokens"],
+                                           "completion_tokens": outputs["completion_tokens"],
+                                           "prompt_tokens_details": {"cached_tokens": outputs["cached_tokens"]}}
+                    outputs["content_sha256"] = digest(content)
+                with step("response.validate", {"content_sha256": digest(content)}) as validation:
+                    if not content or not content.strip():
+                        raise ValueError("Groq returned an empty response")
 
-                content = response.choices[0].message.content
-                self.last_usage = response.usage
-                if response.usage is not None:
-                    self.total_prompt_tokens += response.usage.prompt_tokens or 0
-                    self.total_completion_tokens += response.usage.completion_tokens or 0
-
-                if not content or not content.strip():
-                    raise ValueError("Groq returned an empty response")
-
-                try:
-                    payload = json.loads(content)
-                    if isinstance(payload, dict) and isinstance(payload.get("changes"), list):
-                        # Models sometimes emit an empty string as a list item.
-                        # It carries no change data, so remove only blank strings;
-                        # all other schema violations still go through validation.
-                        payload["changes"] = [
-                            item for item in payload["changes"]
-                            if not (isinstance(item, str) and not item.strip())
-                        ]
-                    return AnalysisResult.model_validate(payload)
-                except (json.JSONDecodeError, ValidationError) as caught_error:
-                    invalid_content = content
-                    raise caught_error
+                    try:
+                        payload = json.loads(content)
+                        if isinstance(payload, dict) and isinstance(payload.get("changes"), list):
+                            # Models sometimes emit an empty string as a list item.
+                            # It carries no change data, so remove only blank strings;
+                            # all other schema violations still go through validation.
+                            payload["changes"] = [
+                                item for item in payload["changes"]
+                                if not (isinstance(item, str) and not item.strip())
+                            ]
+                        result = AnalysisResult.model_validate(payload)
+                        validation["outputs"].update(status=result.status.value, fields=[c.field for c in result.changes])
+                        return result
+                    except (json.JSONDecodeError, ValidationError) as caught_error:
+                        invalid_content = content
+                        raise caught_error
 
             except (
                 APIConnectionError,
@@ -156,9 +217,9 @@ class GroqClient:
                 attempt,
                 floor_seconds=self.retry_delay_floor_seconds,
             )
-            print(
-                f"LLM request failed (attempt {attempt}/"
-                f"{self.max_attempts}): {last_error}"
-            )
-            print(f"Retrying in {delay} seconds...")
-            time.sleep(delay)
+            with step("retry.backoff", {"attempt": attempt, "error_type": type(last_error).__name__}) as backoff:
+                backoff["outputs"]["requested_seconds"] = delay
+                if trace and delay >= trace.remaining():
+                    raise BudgetError("retry delay exceeds remaining product deadline") from last_error
+                if not getattr(self, "offline_replay", False):
+                    time.sleep(delay)

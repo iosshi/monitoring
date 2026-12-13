@@ -1,0 +1,16 @@
+{
+  "trace_id": "d4224d44648b4961901804adaf2eb847",
+  "attempts": [],
+  "url": "https://public.example/pilot",
+  "product_description": "Pilot product",
+  "significance_criteria": [
+    "Price change at least 5%"
+  ],
+  "persist": true,
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "previous_snapshot": null,
+  "fetch_error": "RuntimeError",
+  "error_type": "RuntimeError",
+  "final_snapshot": null
+}

@@ -1,0 +1,224 @@
+{
+  "run_id": "20261213T103611Z-kt4-live-holdout-r1-9d25ec02",
+  "case_id": "h14",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "87b37337e281e9a2",
+  "instrumentation": "otel_sdk",
+  "trace_id": "2a994a3d387b4caa9229dbd1bce1e713",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "6258fad61e06ed7b",
+      "name": "fetch",
+      "parent_span_id": "87b37337e281e9a2",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.07930002175271511,
+      "duration_ms": 0.04710000939667225,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "5548a70d67960920991913abd34830cdd35d8be5cba1cc95b9352ca20f8be6aa"
+      },
+      "outputs": {
+        "characters": 707,
+        "html_sha256": "2b324e182f1f5703524dd6fc9448d33442f7d430f129ca064511158876eefee8"
+      }
+    },
+    {
+      "span_id": "6039bafc368a6863",
+      "name": "validate",
+      "parent_span_id": "87b37337e281e9a2",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.17120013944804668,
+      "duration_ms": 0.7499998901039362,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "d290f5d8e05c46a2",
+      "name": "parse",
+      "parent_span_id": "87b37337e281e9a2",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.9541001636534929,
+      "duration_ms": 0.680999830365181,
+      "inputs": {},
+      "outputs": {
+        "characters": 246,
+        "text_sha256": "fe843a35602a08eaf13e3d2dfd35b281c55a71184fd76f097d97e37fc0929cf0",
+        "excerpt": "Фонарь Вектор Фонарь Вектор Информация об этом артикуле из действующего каталога мастерской. Цена 3700 RUB Наличие В наличии Доставка Самовывоз завтра Гарантия Гарантия 12 месяцев Оплата Оплата картой Скидка Без скидки Читайте интервью с мастером"
+      }
+    },
+    {
+      "span_id": "b034039f1e24a384",
+      "name": "sqlite.read",
+      "parent_span_id": "87b37337e281e9a2",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.6694001387804747,
+      "duration_ms": 0.06429990753531456,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "9f20dbb9db64273f69f8ecbe64acc942fbca491c7848ffd721697a5e760b8219",
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h14",
+          "product_name": "Фонарь Вектор",
+          "price": "3700",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "885062690e25e19b",
+      "name": "request.build",
+      "parent_span_id": "87b37337e281e9a2",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.7664001788944006,
+      "duration_ms": 0.09059999138116837,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "4702c90605d48e85c8b7edbc9af623a1325e520e356538ae20610af331ddf350",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "a085351f4ffbdc51",
+      "name": "context.check",
+      "parent_span_id": "87b37337e281e9a2",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 218.46360014751554,
+      "duration_ms": 0.05559995770454407,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5512,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9656,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "eb81aaf6554644f1",
+      "name": "llm.attempt",
+      "parent_span_id": "87b37337e281e9a2",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 220.7919000647962,
+      "duration_ms": 3841.8211999814957,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "e797bd75ec461d2d54dc39ccbb1ee7d3e583351edd4e9c4563c516d47285111a",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1211,
+        "cached_tokens": 768,
+        "completion_tokens": 492,
+        "cost_usd": 0.00062607,
+        "pricing_basis": "usage_breakdown",
+        "ttft_ms": 3840.8643000293523,
+        "content_sha256": "6a35998ff054bc675226222a1ae1943542297cbe5b10973bdc13c5a5eaba328c"
+      }
+    },
+    {
+      "span_id": "b817cef801762546",
+      "name": "response.validate",
+      "parent_span_id": "87b37337e281e9a2",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 4062.684200005606,
+      "duration_ms": 0.09150011464953423,
+      "inputs": {
+        "content_sha256": "6a35998ff054bc675226222a1ae1943542297cbe5b10973bdc13c5a5eaba328c"
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": []
+      }
+    },
+    {
+      "span_id": "5c00c043bb2b2a4e",
+      "name": "decision",
+      "parent_span_id": "87b37337e281e9a2",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 4062.8274001646787,
+      "duration_ms": 0.05369982682168484,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": [],
+        "changes": [],
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h14",
+          "product_name": "Фонарь Вектор",
+          "price": "3700",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "d21bba63e2b06b64",
+      "name": "sqlite.write",
+      "parent_span_id": "87b37337e281e9a2",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 4062.915600137785,
+      "duration_ms": 0.05239993333816528,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:40:11.903281+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 4063.007300021127,
+  "outcome": "insignificant",
+  "escalated": false,
+  "fixture_sha256": "cba9220d41b81ce6270a5215d373b8ad3a6da076b403a473cfc0417372926ecb"
+}

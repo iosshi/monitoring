@@ -1,0 +1,224 @@
+{
+  "run_id": "20261213T132642Z-kt4-live-holdout-r3-8fdbbbf7",
+  "case_id": "h15",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 3,
+  "schema_version": 1,
+  "root_span_id": "575bab214aaaeac3",
+  "instrumentation": "otel_sdk",
+  "trace_id": "c7df2a97fff64281b5939fe1d80dde28",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "50a8ed900150fd41",
+      "name": "fetch",
+      "parent_span_id": "575bab214aaaeac3",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.0779998954385519,
+      "duration_ms": 0.05440018139779568,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "5ced2478f7c6e5289cb06aa462beb846c1a2f395587402ab8345aee9c22162c8"
+      },
+      "outputs": {
+        "characters": 634,
+        "html_sha256": "73faac6f65afd41feb908ba514cf7e6a71ebee5af342cb23ac259d33eaccc43a"
+      }
+    },
+    {
+      "span_id": "169f87681773acfc",
+      "name": "validate",
+      "parent_span_id": "575bab214aaaeac3",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.17869984731078148,
+      "duration_ms": 0.7768000941723585,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "6d3aef7fb6d03938",
+      "name": "parse",
+      "parent_span_id": "575bab214aaaeac3",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.9884999599307775,
+      "duration_ms": 0.642100116237998,
+      "inputs": {},
+      "outputs": {
+        "characters": 239,
+        "text_sha256": "0666f2f367ea9c8562829d61f207915c154430e11ce46c1ba3c6c79282303236",
+        "excerpt": "Кувшин Роса Кувшин Роса Информация об этом артикуле из действующего каталога мастерской. Цена: 2800 RUB Наличие: В наличии Доставка: Самовывоз завтра Гарантия: Гарантия 12 месяцев Оплата: Оплата картой Скидка: Без скидки Фотоконкурс открыт"
+      }
+    },
+    {
+      "span_id": "078e29b984b48e32",
+      "name": "sqlite.read",
+      "parent_span_id": "575bab214aaaeac3",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.6667998861521482,
+      "duration_ms": 0.06270012818276882,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "25d24dd9d7937aa8afc3d8220b9d109a4ee390ea5e03f97e9cccb1dadc059e9a",
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h15",
+          "product_name": "Кувшин Роса",
+          "price": "2800",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "9e817c4a338c7073",
+      "name": "request.build",
+      "parent_span_id": "575bab214aaaeac3",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.7617999110370874,
+      "duration_ms": 0.08579995483160019,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "3ffacea49a5bca39ecb942d60756186865c5bb7c194ff12060f194012031f6c0",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "a00e03163f5bb9a3",
+      "name": "context.check",
+      "parent_span_id": "575bab214aaaeac3",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 232.09879989735782,
+      "duration_ms": 0.07129996083676815,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5482,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9626,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "b425e69364186f2d",
+      "name": "llm.attempt",
+      "parent_span_id": "575bab214aaaeac3",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 234.7480000462383,
+      "duration_ms": 1658.3730999846011,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "d6a20f23989a7831d8242f574caecb03e45bdf637359f67aadcb09dc149334fb",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1216,
+        "cached_tokens": 768,
+        "completion_tokens": 490,
+        "cost_usd": 0.0006263,
+        "pricing_basis": "usage_breakdown",
+        "ttft_ms": 1657.7762002125382,
+        "content_sha256": "cf51d15e6ceacc9d14e89107257d2475a48ee33a145cf29ecea9ddcaff7f4619"
+      }
+    },
+    {
+      "span_id": "b3e3a1a968533609",
+      "name": "response.validate",
+      "parent_span_id": "575bab214aaaeac3",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1893.1940000038594,
+      "duration_ms": 0.09059999138116837,
+      "inputs": {
+        "content_sha256": "cf51d15e6ceacc9d14e89107257d2475a48ee33a145cf29ecea9ddcaff7f4619"
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": []
+      }
+    },
+    {
+      "span_id": "892e1f52e7a44a42",
+      "name": "decision",
+      "parent_span_id": "575bab214aaaeac3",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1893.3387999422848,
+      "duration_ms": 0.059399986639618874,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": [],
+        "changes": [],
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h15",
+          "product_name": "Кувшин Роса",
+          "price": "2800",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "d140b3d4acd9ac7f",
+      "name": "sqlite.write",
+      "parent_span_id": "575bab214aaaeac3",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1893.4346998576075,
+      "duration_ms": 0.026900088414549828,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T13:30:59.695032+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 1893.485900014639,
+  "outcome": "insignificant",
+  "escalated": false,
+  "fixture_sha256": "79b5d6e38e527ebb35c9f728d5c8b124771d6e3a4e57400ce67a79dbb61aaf48"
+}

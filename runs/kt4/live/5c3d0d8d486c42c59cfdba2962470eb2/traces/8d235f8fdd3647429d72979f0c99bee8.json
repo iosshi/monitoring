@@ -1,0 +1,55 @@
+{
+  "run_id": "20261213T132642Z-kt4-live-holdout-r3-8fdbbbf7",
+  "case_id": "h22",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 3,
+  "schema_version": 1,
+  "root_span_id": "b42fcfe757490497",
+  "instrumentation": "otel_sdk",
+  "trace_id": "8d235f8fdd3647429d72979f0c99bee8",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "0c59338b2e818c18",
+      "name": "fetch",
+      "parent_span_id": "b42fcfe757490497",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.05469983443617821,
+      "duration_ms": 0.03720005042850971,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "aac87c00b3415d33e1425c1cf5daeaf6db0aa5e4159755b352862f2d7efce165"
+      },
+      "outputs": {
+        "characters": 22,
+        "html_sha256": "91ae6bbe13131fbc66563219b524207d1a35ae6522019755ffd9750baddf3669"
+      }
+    },
+    {
+      "span_id": "c7e0467a4494bced",
+      "name": "validate",
+      "parent_span_id": "b42fcfe757490497",
+      "kind": "operation",
+      "status": "error",
+      "offset_ms": 0.13659987598657608,
+      "duration_ms": 0.16360008157789707,
+      "inputs": {},
+      "outputs": {
+        "valid": false,
+        "reason": "Too little visible page content",
+        "error_type": "RuntimeError"
+      }
+    }
+  ],
+  "started_at": "2026-12-13T13:31:52.529283+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 0.3334998618811369,
+  "outcome": "error",
+  "escalated": true,
+  "error_type": "RuntimeError",
+  "fixture_sha256": "a35be3ad83a2a41fb89bf816355a8b0d20c95358a58308dfa3103fdcf157fff9"
+}

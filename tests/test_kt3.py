@@ -132,10 +132,11 @@ class EvaluationHarnessTests(unittest.TestCase):
             "previous_html": "old", "current_html": "new"}), field_capable=False)
         self.assertIsNone(actual["metrics"]["field_exact_match_rate"])
 
-    def test_baseline_uses_original_html_when_page_shell_is_added(self):
-        row = {"previous_html": "<div>same</div>",
-               "current_html": "<html><body>wrapped</body></html>",
-               "baseline_current_html": "<div>same</div>"}
+    def test_equal_fragments_have_identical_canonical_bytes(self):
+        record = prepare_eval.read_source(prepare_eval.DEFAULT_SOURCE)[0].copy()
+        record["after_html"] = record["before_html"]
+        [row], _ = prepare_eval.convert([record])
+        self.assertEqual(row["previous_html"], row["current_html"])
         self.assertEqual(harness._baseline(row)["status"], "insignificant")
 
     def test_downloaded_eval_converts_to_80_rows_with_source_label_counts(self):
@@ -153,15 +154,19 @@ class EvaluationHarnessTests(unittest.TestCase):
         self.assertEqual(below_threshold_price_ids,
                          ["02", "66", "67", "68", "69", "70"])
 
-    def test_eval_page_shells_pass_validator_and_error_fixtures_fail(self):
+    def test_error_page_preparation_is_independent_of_expected_label(self):
         from src.ingestion.page_validator import validate_page
-        rows, _ = prepare_eval.convert(prepare_eval.read_source(prepare_eval.DEFAULT_SOURCE))
-        for row in rows:
-            valid, _reason = validate_page(row["current_html"])
-            if row["expected_status"] == "error":
-                self.assertFalse(valid, row["id"])
-            else:
-                self.assertTrue(valid, row["id"])
+        source = prepare_eval.read_source(prepare_eval.DEFAULT_SOURCE)
+        rows, _ = prepare_eval.convert(source)
+        by_id = {row["id"]: row for row in rows}
+        # 13 is a transport stub. 20 is a normal price page whose original
+        # label described a model failure; the page alone cannot recreate it.
+        self.assertFalse(validate_page(by_id["13"]["current_html"])[0])
+        self.assertTrue(validate_page(by_id["20"]["current_html"])[0])
+        relabeled, _ = prepare_eval.convert([dict(record, expected="noise") for record in source])
+        for row, altered in zip(rows, relabeled):
+            self.assertEqual(row["current_html"], altered["current_html"])
+            self.assertEqual(row["previous_html"], altered["previous_html"])
 
     def test_jsonl_validation_rejects_missing_fields(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as directory:

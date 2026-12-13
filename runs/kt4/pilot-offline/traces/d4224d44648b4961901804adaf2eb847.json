@@ -1,0 +1,38 @@
+{
+  "run_id": "pilot-offline",
+  "case_id": "fetch_error",
+  "split": "public",
+  "batch_id": null,
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "22ae9e65defe42de",
+  "trace_id": "d4224d44648b4961901804adaf2eb847",
+  "mode": "pilot-offline",
+  "spans": [
+    {
+      "span_id": "03d4391611ff4d6c",
+      "name": "fetch",
+      "parent_span_id": "22ae9e65defe42de",
+      "kind": "tool",
+      "status": "error",
+      "offset_ms": 0.034499913454055786,
+      "duration_ms": 0.01750001683831215,
+      "inputs": {
+        "host": "public.example",
+        "url_hash": "27a712dc5bbb8f633b48fe24cd542b5acd6c10663f44c78d972be2dfd10dc14d"
+      },
+      "outputs": {
+        "error_type": "RuntimeError"
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:17.980788+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 0.05989987403154373,
+  "outcome": "error",
+  "escalated": true,
+  "error_type": "RuntimeError",
+  "fixture_sha256": "843584d314d8f28b78cd329174a77ec4ad2271742b1b5c03b63aa92f5e94fc63"
+}

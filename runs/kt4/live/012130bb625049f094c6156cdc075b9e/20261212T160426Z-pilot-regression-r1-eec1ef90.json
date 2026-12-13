@@ -1,0 +1,191 @@
+{
+  "metadata": {
+    "harness_version": "2.0.0",
+    "code": {
+      "git_head": "9db963e509988a95847f52b3c642dd4cccad6492",
+      "source_sha256": {
+        "src/evaluation/harness.py": "35a7c481d957aab4da61a75d2e91c9392388eb28461ee3826fe53c562f657a83",
+        "src/pipeline.py": "397e4ee051b225150d0b9c037b1849aa6e49933a69baf045ee91a95a71b1c3aa",
+        "src/extraction/llm_client.py": "7b91ca45f34a3489ba8bc43ebacff337cc1c7a5e7fe23f2ae61a648d0fee6194",
+        "src/extraction/prompts.py": "e43bb599a12a762605d0522c3d9a86f835841ff3ff71b8b667e72158450accf1",
+        "src/extraction/schemas.py": "6d39b64bc58fe4bcae80a6879863e1764e675bfffdcc69a107230c7d2c42aa6b",
+        "src/observability/model_usage.py": "85b2b745c4c6b2bb6739700090043a830dd37a8bd179aa81da29f42aff4f1cae",
+        "src/observability/trace.py": "d67759712ece24027de449317922b1d07b14241c8f8f31a33645e0e94979f652",
+        "src/extraction/parser.py": "9aa6006bfc621478d6bc394ec8536726379c09b83a2e08fbe84147fe8ee97772",
+        "src/ingestion/page_validator.py": "57ec4e97bdc56674f10d4be33cb46f196523d162c4cdede139e2ac44c3b601f8"
+      }
+    },
+    "eval_file": "kt4_regression.jsonl",
+    "eval_sha256": "97bc0db59eb228052a6a2baec115c89d061c8e677d3564e80aed9ec0866364f5",
+    "model": "openai/gpt-oss-120b",
+    "system_prompt_sha256": "4282f8f03d1a2419d4b1a40b858838a901224751c518874c9386d67cb196be83",
+    "temperature": 0,
+    "seed": null,
+    "run_id": "20261212T160426Z-pilot-regression-r1-eec1ef90",
+    "split": "regression",
+    "repeat": 1,
+    "label": "pilot",
+    "started_at": "2026-12-12T16:04:26.082832+00:00",
+    "case_ids": [
+      "01",
+      "13"
+    ],
+    "mode": "live",
+    "dependencies": {
+      "scikit-learn": "1.10.0",
+      "pydantic": "2.14.2",
+      "openai": "3.42.1",
+      "beautifulsoup4": "4.15.0"
+    },
+    "request_interval_seconds": 15.0,
+    "wall_seconds": 17.479357999982312
+  },
+  "baseline": {
+    "metrics": {
+      "change_detection": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "true_positive": 1,
+        "false_positive": 1,
+        "false_negative": 0,
+        "true_negative": 0
+      },
+      "significance_classification": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "true_positive": 1,
+        "false_positive": 1,
+        "false_negative": 0,
+        "true_negative": 0
+      },
+      "status_accuracy": 0.5,
+      "field_exact_match_rate": null
+    },
+    "run": {
+      "examples": 2,
+      "elapsed_seconds": 0.043214800069108605,
+      "model_calls": 0,
+      "known_cost_usd": 0.0
+    },
+    "examples": [
+      {
+        "id": "01",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "b95bf3632ee94bf3b09d90e8e18d8eac",
+        "elapsed_seconds": 0.04218679992482066,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (-7.7%)",
+        "previous_sha256": "6168da14bc5103bf0217a982b28b6990a8ee3c3b610a5f047d4ee416eef15bc0",
+        "current_sha256": "4666737d05c060de1c95b9d1bccc7e687586f551569239ecc710869004ac6971",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "13",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "cb05e74e949f422d9a4d0b9c109e3c9a",
+        "elapsed_seconds": 0.0010280001442879438,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна",
+        "previous_sha256": "138f74b1fe51cd43b1a6dd2e798a18a804a224d067f8b05a1beabd9db8ab10b5",
+        "current_sha256": "bab9bdaeb2c7374416c0968eaf121c6af0922d43a5f98ca05e107e89fc401fcd",
+        "field_exact_match": null,
+        "status_correct": false
+      }
+    ]
+  },
+  "system": {
+    "metrics": {
+      "change_detection": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 1
+      },
+      "significance_classification": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "true_positive": 1,
+        "false_positive": 0,
+        "false_negative": 0,
+        "true_negative": 1
+      },
+      "status_accuracy": 1.0,
+      "field_exact_match_rate": 1.0
+    },
+    "run": {
+      "examples": 2,
+      "elapsed_seconds": 2.3967496000695974,
+      "model_calls": 1,
+      "known_cost_usd": 0.000785
+    },
+    "examples": [
+      {
+        "id": "01",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1189,
+        "output_tokens": 553,
+        "cost_usd": 0.000785,
+        "elapsed_seconds": 2.3942297000903636,
+        "trace_id": "53d232a9f63a4bddb5b0991d3ec3ad92",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (-7.7%)",
+        "previous_sha256": "6168da14bc5103bf0217a982b28b6990a8ee3c3b610a5f047d4ee416eef15bc0",
+        "current_sha256": "4666737d05c060de1c95b9d1bccc7e687586f551569239ecc710869004ac6971",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "13",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "error",
+        "fields": [],
+        "error": "RuntimeError",
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0,
+        "elapsed_seconds": 0.0025198999792337418,
+        "trace_id": "de7a6c2312444044b9b8bb9d8c51d80e",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна",
+        "previous_sha256": "138f74b1fe51cd43b1a6dd2e798a18a804a224d067f8b05a1beabd9db8ab10b5",
+        "current_sha256": "bab9bdaeb2c7374416c0968eaf121c6af0922d43a5f98ca05e107e89fc401fcd",
+        "field_exact_match": true,
+        "status_correct": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182857Z-kt4-holdout-r2-ae553b60",
+  "case_id": "h08",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "96f2335a2a1b40ed",
+  "trace_id": "09775bd682204f8caa891f8acb7676c4",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "22a8848019a94868",
+      "name": "html.diff",
+      "parent_span_id": "96f2335a2a1b40ed",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.013299984857439995,
+      "duration_ms": 0.11649983935058117,
+      "inputs": {
+        "previous_sha256": "faf78cae572013955a8069eae1736506e01d15843081a45b087eaefd9889871d",
+        "current_sha256": "609145758739824bc4b021cecd33c8b4504be35ee37766a4095a7ef37364534c",
+        "first_difference": 383,
+        "previous_excerpt": "d data-field=\"delivery_conditions\">Самовывоз завтра</td></tr><tr><th>Гарантия</th><td data-field=\"wa",
+        "current_excerpt": "d data-field=\"delivery_conditions\">Курьер за 490 рублей</td></tr><tr><th>Гарантия</th><td data-field"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:57.951313+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.13529998250305653,
+  "outcome": "significant",
+  "escalated": false
+}

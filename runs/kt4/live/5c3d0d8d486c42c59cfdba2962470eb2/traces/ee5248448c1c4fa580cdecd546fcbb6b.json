@@ -1,0 +1,235 @@
+{
+  "run_id": "20261212T164357Z-kt4-live-regression-r1-a7af22ca",
+  "case_id": "47",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "e092bba8f6118c21",
+  "instrumentation": "otel_sdk",
+  "trace_id": "ee5248448c1c4fa580cdecd546fcbb6b",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "66a3d690855dcf83",
+      "name": "fetch",
+      "parent_span_id": "e092bba8f6118c21",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.06599980406463146,
+      "duration_ms": 0.044800108298659325,
+      "inputs": {
+        "host": "shop-i.ru",
+        "url_hash": "fb429248cc46aeb8fa5ee233533b80cd066fc709c1c299f2c1547f3bc30cfe2b"
+      },
+      "outputs": {
+        "characters": 342,
+        "html_sha256": "3fe55e76e13725faa52c60896dad3989959668893401fdacbd2161d39970a5c8"
+      }
+    },
+    {
+      "span_id": "ffca7dd3db6be02b",
+      "name": "validate",
+      "parent_span_id": "e092bba8f6118c21",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.15689991414546967,
+      "duration_ms": 0.3766999579966068,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "aca2bfc4f1fadcc7",
+      "name": "parse",
+      "parent_span_id": "e092bba8f6118c21",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.5677000153809786,
+      "duration_ms": 0.3141998313367367,
+      "inputs": {},
+      "outputs": {
+        "characters": 231,
+        "text_sha256": "395859393fc626626e5778304541f3f6ae2ee53d3fe25258a1c69bd2eb84603d",
+        "excerpt": "Тестовый товар 47 Возврат платный 300 руб. Справочная карточка содержит сведения об артикуле из каталога. Справочная карточка содержит сведения об артикуле из каталога. Справочная карточка содержит сведения об артикуле из каталога."
+      }
+    },
+    {
+      "span_id": "3739f29a5aaaed5a",
+      "name": "sqlite.read",
+      "parent_span_id": "e092bba8f6118c21",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 0.9192998986691236,
+      "duration_ms": 0.05830009467899799,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "0169c94647df0f03b49e77661d3bc2694695e04b9f592945e46addb5382e7f00",
+        "snapshot": {
+          "source_url": "https://shop-i.ru/tovar/47",
+          "product_name": "Тестовый товар 47",
+          "price": null,
+          "currency": null,
+          "discount": null,
+          "availability": null,
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      }
+    },
+    {
+      "span_id": "a93af9c449584a3a",
+      "name": "request.build",
+      "parent_span_id": "e092bba8f6118c21",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.011400017887354,
+      "duration_ms": 0.08789985440671444,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "153015c45f5fdaf48f6332ec2c4958a96d8f0ad8e0ca00d65ca58e57ea4969c1",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "367027357b8918e9",
+      "name": "context.check",
+      "parent_span_id": "e092bba8f6118c21",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 234.51689979992807,
+      "duration_ms": 0.09470013901591301,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5353,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9497,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "b07f06c5ea32f049",
+      "name": "llm.attempt",
+      "parent_span_id": "e092bba8f6118c21",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 236.72619997523725,
+      "duration_ms": 1708.0939998850226,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "90c4ecad0cfbb4e9777b03a636001626ecd2951fb4e59e790efbd18a59567390",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1183,
+        "cached_tokens": 768,
+        "completion_tokens": 556,
+        "cost_usd": 0.00066227,
+        "pricing_basis": "usage_breakdown",
+        "ttft_ms": 1707.3963999282569,
+        "content_sha256": "c6c8c770f8eba51d5fd6f2fa92929c5c56c467d434ba3f7214dde22060fa04cf"
+      }
+    },
+    {
+      "span_id": "0b82fb8cd7c900db",
+      "name": "response.validate",
+      "parent_span_id": "e092bba8f6118c21",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1944.8992998804897,
+      "duration_ms": 0.09350012987852097,
+      "inputs": {
+        "content_sha256": "c6c8c770f8eba51d5fd6f2fa92929c5c56c467d434ba3f7214dde22060fa04cf"
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "payment_conditions"
+        ]
+      }
+    },
+    {
+      "span_id": "f2e388e4b9f16660",
+      "name": "decision",
+      "parent_span_id": "e092bba8f6118c21",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1945.0532998889685,
+      "duration_ms": 0.05610007792711258,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "payment_conditions"
+        ],
+        "changes": [
+          {
+            "field": "payment_conditions",
+            "old_value": null,
+            "new_value": "Возврат платный 300 руб.",
+            "explanation": "Условия оплаты возврата изменились: теперь указана плата 300 руб."
+          }
+        ],
+        "snapshot": {
+          "source_url": "https://shop-i.ru/tovar/47",
+          "product_name": "Тестовый товар 47",
+          "price": null,
+          "currency": null,
+          "discount": null,
+          "availability": null,
+          "delivery_conditions": null,
+          "payment_conditions": "Возврат платный 300 руб.",
+          "warranty_conditions": null
+        }
+      }
+    },
+    {
+      "span_id": "9dff2aeea2797209",
+      "name": "sqlite.write",
+      "parent_span_id": "e092bba8f6118c21",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1945.1478999108076,
+      "duration_ms": 0.02850010059773922,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-12T16:56:35.359827+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 1945.20159997046,
+  "outcome": "significant",
+  "escalated": false,
+  "fixture_sha256": "f342872a6a41d00bf811aadd06b2194cd9e9eaf12ead9b1bdcf72a214b0773cc"
+}

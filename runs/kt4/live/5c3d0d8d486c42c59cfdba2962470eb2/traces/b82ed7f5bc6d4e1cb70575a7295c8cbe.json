@@ -1,0 +1,39 @@
+{
+  "run_id": "20261213T103611Z-kt4-live-holdout-r1-9d25ec02",
+  "case_id": "h18",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "c310366c54c82488",
+  "instrumentation": "otel_sdk",
+  "trace_id": "b82ed7f5bc6d4e1cb70575a7295c8cbe",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "094cf435c641f7f6",
+      "name": "html.diff",
+      "parent_span_id": "c310366c54c82488",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.006400048732757568,
+      "duration_ms": 0.04159985110163689,
+      "inputs": {
+        "previous_sha256": "7dcfd3374cce18c24db26e8cb7591b3e2b7eba3fe5f60350840245c870644c08",
+        "current_sha256": "7dcfd3374cce18c24db26e8cb7591b3e2b7eba3fe5f60350840245c870644c08"
+      },
+      "outputs": {
+        "changed": false,
+        "status": "insignificant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:36:11.402726+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.08759996853768826,
+  "outcome": "insignificant",
+  "escalated": false
+}

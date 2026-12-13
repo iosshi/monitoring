@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182857Z-kt4-regression-r1-02c51c33",
+  "case_id": "32",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "0df2974c6b3d4685",
+  "trace_id": "a8b616c300a644d4afb1d0f1a5050646",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "025ebec0aaf74e5e",
+      "name": "html.diff",
+      "parent_span_id": "0df2974c6b3d4685",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.007899943739175797,
+      "duration_ms": 0.03350013867020607,
+      "inputs": {
+        "previous_sha256": "27e4e9492816d81db84c3f5b530268340d50f4ab2b3a22b4e449c8b786806de5",
+        "current_sha256": "3d79df6c8f3442707c6766c0c5a84952f808a9cf5a40138b1df89a51e80dd9d9",
+        "first_difference": 105,
+        "previous_excerpt": "y><main><div>Цена: 490 руб. Оплата картой/наличными</div></main><section>Справочная карточка содержи",
+        "current_excerpt": "y><main><div>Цена: 490 руб. Оплата только картой</div></main><section>Справочная карточка содержит с"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:57.931384+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.04449998959898949,
+  "outcome": "significant",
+  "escalated": false
+}

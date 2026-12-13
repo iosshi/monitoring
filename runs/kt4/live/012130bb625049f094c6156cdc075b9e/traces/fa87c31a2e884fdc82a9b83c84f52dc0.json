@@ -1,0 +1,55 @@
+{
+  "run_id": "20261212T160751Z-kt4-live-regression-r1-4537d804",
+  "case_id": "13",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "8b61030550a1b8b1",
+  "instrumentation": "otel_sdk",
+  "trace_id": "fa87c31a2e884fdc82a9b83c84f52dc0",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "d07ab0c720f3868e",
+      "name": "fetch",
+      "parent_span_id": "8b61030550a1b8b1",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.0545999500900507,
+      "duration_ms": 0.03920006565749645,
+      "inputs": {
+        "host": "shop-d.ru",
+        "url_hash": "c9095451d209c7d0db6d3c0e2c287963b6374dabe3e32bbed687c30d23cd95f5"
+      },
+      "outputs": {
+        "characters": 22,
+        "html_sha256": "bab9bdaeb2c7374416c0968eaf121c6af0922d43a5f98ca05e107e89fc401fcd"
+      }
+    },
+    {
+      "span_id": "e3b09350623bf88f",
+      "name": "validate",
+      "parent_span_id": "8b61030550a1b8b1",
+      "kind": "operation",
+      "status": "error",
+      "offset_ms": 0.13449997641146183,
+      "duration_ms": 0.14510005712509155,
+      "inputs": {},
+      "outputs": {
+        "valid": false,
+        "reason": "Too little visible page content",
+        "error_type": "RuntimeError"
+      }
+    }
+  ],
+  "started_at": "2026-12-12T16:11:09.611429+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 0.3149998374283314,
+  "outcome": "error",
+  "escalated": true,
+  "error_type": "RuntimeError",
+  "fixture_sha256": "f0b5ce9a508a382012af8a7ca94a222991802f1be90be07fd7f6fcf9af508349"
+}

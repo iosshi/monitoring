@@ -5,3 +5,6 @@ __pycache__/
 data/raw/*
 data/processed/*
 data/*.db
+# Daily product traces remain local. Reviewed public KT4 exports live in runs/kt4/.
+runs/traces/
+.venv-kt4/

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мониторинг цен · телеметрия</title>
+<style>
+:root{color-scheme:light;--paper:#f5f5ee;--ink:#182a24;--green:#164838;--light:#e5eddf;--line:#c8d1c3;--muted:#4c6256}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",sans-serif}
+main{max-width:1320px;margin:auto;padding:34px clamp(15px,3vw,46px) 55px}
+header{border-top:5px solid var(--green);display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1{font:600 clamp(28px,4vw,48px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:19px 0}h2{font-size:20px;margin:0 0 12px}p{line-height:1.5}
+header p,.meta,small{color:var(--muted);font-size:13px}.filters{background:var(--light);padding:14px;display:flex;gap:14px;flex-wrap:wrap}
+label{display:grid;gap:4px;color:var(--muted);font-size:12px;font-weight:600}
+select,input{color:var(--ink);font:14px inherit;font-family:inherit;font-size:14px;background:white;border:1px solid #98ac9d;border-radius:4px;padding:6px;max-width:100%}
+section{background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+td,th{padding:6px 7px;border-bottom:1px solid #e2e6dc;text-align:right}td:first-child,th:first-child{text-align:left}
+th{font-size:12px;color:var(--muted)}a,button.link{color:var(--green);text-decoration:underline;font:inherit;overflow-wrap:anywhere}
+button.link{cursor:pointer;background:none;border:0;padding:0}.stat{font-size:24px;font-weight:650;line-height:1.3}
+.dist{display:flex;align-items:end;gap:4px;height:60px;margin-top:8px}.dist span{display:block;flex:1;max-width:44px;background:#5e8e72;border-radius:3px 3px 0 0;min-height:1px}
+.scroll{overflow:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:10px;font-size:12px}
+details{border-bottom:1px solid var(--line);padding:6px 0}summary{cursor:pointer;font-size:14px}
+dialog{border:1px solid var(--green);border-radius:8px;color:var(--ink);width:min(850px,94vw);max-height:88vh}
+dialog::backdrop{background:#132a20a6}dialog button{float:right}#trace-search{margin-bottom:10px}.muted{color:var(--muted)}
+@media(max-width:800px){header{display:block}.grid{grid-template-columns:1fr}main{padding-top:18px}}
+</style></head><body><main>
+<header><h1>Мониторинг цен</h1><p>Телеметрия обработки товаров</p></header>
+<div id="filters" class="filters"></div><p id="scope" class="meta" aria-live="polite"></p>
+<div class="grid">
+<section><h2>Задержка</h2><div id="latency"></div></section>
+<section><h2>Стоимость по тарифу</h2><div id="cost"></div></section>
+<section><h2>Отказы и ручная проверка</h2><div id="routes"></div></section>
+<section><h2>Ошибки инструментов</h2><div id="tools"></div></section>
+<section><h2>Шаги на товар</h2><div id="steps"></div></section>
+<section><h2>Состояние SQLite</h2><div id="state"></div></section>
+</div>
+<section><h2>Трейсы товаров</h2><label>Найти по ID товара или трейса<input id="trace-search" type="search"></label><div id="list" class="scroll"></div></section>
+<dialog id="detail"><button type="button" id="close">Закрыть</button><h2>Трейс товара</h2><div id="detail-body"></div></dialog>
+</main><script type="application/json" id="data"><!-- TRACE_DATA --></script><script>/* DASHBOARD_JS */</script></body></html>
