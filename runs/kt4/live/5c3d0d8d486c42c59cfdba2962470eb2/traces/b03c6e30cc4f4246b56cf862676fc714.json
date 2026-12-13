@@ -1,0 +1,235 @@
+{
+  "run_id": "20261213T104158Z-kt4-live-holdout-r2-48fae65a",
+  "case_id": "h01",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "028b0d048afcb82d",
+  "instrumentation": "otel_sdk",
+  "trace_id": "b03c6e30cc4f4246b56cf862676fc714",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "018dcbf4e682b241",
+      "name": "fetch",
+      "parent_span_id": "028b0d048afcb82d",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.06979983299970627,
+      "duration_ms": 0.0513000413775444,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "c246823d1c4ab79e7a8bd5f3f6af15ff0b77fe4f79470de8687899e586cee6b7"
+      },
+      "outputs": {
+        "characters": 638,
+        "html_sha256": "cc167a68e80e671f3f160e0fd9bfe41dbfa66aace8c29c3c70acda1ca4253242"
+      }
+    },
+    {
+      "span_id": "60d178e9ea0c607b",
+      "name": "validate",
+      "parent_span_id": "028b0d048afcb82d",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.16930000856518745,
+      "duration_ms": 0.70980004966259,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "f4b2f390d76ea2f7",
+      "name": "parse",
+      "parent_span_id": "028b0d048afcb82d",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.9145999792963266,
+      "duration_ms": 0.6564999930560589,
+      "inputs": {},
+      "outputs": {
+        "characters": 237,
+        "text_sha256": "ad161ca1114648069efa0016a4b6ac775ef3bdcf8d64338fc238904bb9738b06",
+        "excerpt": "Метроном Ария Метроном Ария Информация об этом артикуле из действующего каталога мастерской. Цена 6299 RUB Наличие В наличии Доставка Самовывоз завтра Гарантия Гарантия 12 месяцев Оплата Оплата картой Скидка Без скидки Новости мастерской"
+      }
+    },
+    {
+      "span_id": "fcf7197aef6a842f",
+      "name": "sqlite.read",
+      "parent_span_id": "028b0d048afcb82d",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.6127999406307936,
+      "duration_ms": 0.07700012065470219,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "07e9e224d9c385c376fcbcdc9dde277d30eff1dfb638b0b6d4556720363cf851",
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h01",
+          "product_name": "Метроном Ария",
+          "price": "6000",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "ad1f288c92398cf9",
+      "name": "request.build",
+      "parent_span_id": "028b0d048afcb82d",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.7265998758375645,
+      "duration_ms": 0.09520002640783787,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "0fff7e08847fb665570cf42d6352cf46799968ff6bf71a5455e5cb8b3e0d215a",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "bf615b6bc2bec407",
+      "name": "context.check",
+      "parent_span_id": "028b0d048afcb82d",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 243.75259992666543,
+      "duration_ms": 0.06050011143088341,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5496,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9640,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "606ef44e61f5fb18",
+      "name": "llm.attempt",
+      "parent_span_id": "028b0d048afcb82d",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 253.97929991595447,
+      "duration_ms": 2606.9392000790685,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "2f72f0c972840b89fc741df741cf4b7924be6b8ebe984f1c42321cdb27a3beaa",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1208,
+        "cached_tokens": null,
+        "completion_tokens": 897,
+        "cost_usd": 0.00103551,
+        "pricing_basis": "uncached_upper_bound",
+        "ttft_ms": 2606.23799986206,
+        "content_sha256": "bc2e32c2d293accb3be0981aa3548add415aea0bd672b89905e86577c5ea6113"
+      }
+    },
+    {
+      "span_id": "31fb7047bc9075f1",
+      "name": "response.validate",
+      "parent_span_id": "028b0d048afcb82d",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2861.0010999254882,
+      "duration_ms": 0.1175999641418457,
+      "inputs": {
+        "content_sha256": "bc2e32c2d293accb3be0981aa3548add415aea0bd672b89905e86577c5ea6113"
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": [
+          "price"
+        ]
+      }
+    },
+    {
+      "span_id": "6bdc97604f2d1c45",
+      "name": "decision",
+      "parent_span_id": "028b0d048afcb82d",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2861.173699842766,
+      "duration_ms": 0.05870009772479534,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": [
+          "price"
+        ],
+        "changes": [
+          {
+            "field": "price",
+            "old_value": "6000",
+            "new_value": "6299",
+            "explanation": "Цена увеличилась на 299 RUB, что составляет менее 5 % от предыдущей цены, поэтому изменение считается незначительным."
+          }
+        ],
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h01",
+          "product_name": "Метроном Ария",
+          "price": "6299",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "73a0a2f396935575",
+      "name": "sqlite.write",
+      "parent_span_id": "028b0d048afcb82d",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 2861.269799992442,
+      "duration_ms": 0.026899855583906174,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:42:13.414658+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 2861.320300027728,
+  "outcome": "insignificant",
+  "escalated": false,
+  "fixture_sha256": "3999e2d3d306afcea69e2d82ade40706605c6c5532273c6792dd22031becaeef"
+}

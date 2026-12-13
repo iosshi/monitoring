@@ -1,0 +1,235 @@
+{
+  "run_id": "20261213T104158Z-kt4-live-holdout-r2-48fae65a",
+  "case_id": "h05",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "a30a448dd625a696",
+  "instrumentation": "otel_sdk",
+  "trace_id": "df23332459fe48f9a90b505330dcbe4a",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "a26784411c05d80f",
+      "name": "fetch",
+      "parent_span_id": "a30a448dd625a696",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.05559995770454407,
+      "duration_ms": 0.04559988155961037,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "16bb3122ae8993b8d727e2221e199cab3f25b368c2d4683cccb41ebb6e81a624"
+      },
+      "outputs": {
+        "characters": 702,
+        "html_sha256": "5972adea49f4941e8aaa8e387ae29217906ba1c71cd70e878f0bef93beebb93a"
+      }
+    },
+    {
+      "span_id": "fe5379e1cd61ce22",
+      "name": "validate",
+      "parent_span_id": "a30a448dd625a696",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.14619994908571243,
+      "duration_ms": 0.7841999176889658,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "0e692dc33aa208b2",
+      "name": "parse",
+      "parent_span_id": "a30a448dd625a696",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.9639000054448843,
+      "duration_ms": 0.7199998944997787,
+      "inputs": {},
+      "outputs": {
+        "characters": 241,
+        "text_sha256": "3e0f26a50e4d9335102ad0d32bb2bdbbec9d3d42e008bf850404d7a7aff41e3b",
+        "excerpt": "Дальномер Тропа Дальномер Тропа Информация об этом артикуле из действующего каталога мастерской. Цена 2375 RUB Наличие В наличии Доставка Самовывоз завтра Гарантия Гарантия 12 месяцев Оплата Оплата картой Скидка Без скидки Новости мастерской"
+      }
+    },
+    {
+      "span_id": "3a737c7586522eb1",
+      "name": "sqlite.read",
+      "parent_span_id": "a30a448dd625a696",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.720899948850274,
+      "duration_ms": 0.06429990753531456,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "78de4eec9d2a028b31a6f171926dfb34d1eb74c052a16a23bf08c9c5f9bbe7f9",
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h05",
+          "product_name": "Дальномер Тропа",
+          "price": "2500",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "6797a354358043db",
+      "name": "request.build",
+      "parent_span_id": "a30a448dd625a696",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.8186999950557947,
+      "duration_ms": 0.09529991075396538,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "64ebb33bd67aaab154c34b32bdaf51d32d9a477992b44040da83395d8945281c",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "85b35725414546e8",
+      "name": "context.check",
+      "parent_span_id": "a30a448dd625a696",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 250.26469980366528,
+      "duration_ms": 0.057800207287073135,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5516,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9660,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "94f599061206aefe",
+      "name": "llm.attempt",
+      "parent_span_id": "a30a448dd625a696",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 253.04849981330335,
+      "duration_ms": 2223.885399987921,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "e69f0116a7b0894f2580a381c459d5c16775ebd3fc0040e9aeb5d0156285f962",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1208,
+        "cached_tokens": 768,
+        "completion_tokens": 675,
+        "cost_usd": 0.00075501,
+        "pricing_basis": "usage_breakdown",
+        "ttft_ms": 2223.2967000454664,
+        "content_sha256": "d9b281d63fcbcbacd5b3e032ae4cde16f5c60270bea6f19f9f510b7467726095"
+      }
+    },
+    {
+      "span_id": "f9f2987b2ecda426",
+      "name": "response.validate",
+      "parent_span_id": "a30a448dd625a696",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2477.0098999142647,
+      "duration_ms": 0.09689992293715477,
+      "inputs": {
+        "content_sha256": "d9b281d63fcbcbacd5b3e032ae4cde16f5c60270bea6f19f9f510b7467726095"
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "price"
+        ]
+      }
+    },
+    {
+      "span_id": "29c9295676b48b2d",
+      "name": "decision",
+      "parent_span_id": "a30a448dd625a696",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2477.1610000170767,
+      "duration_ms": 0.057399971410632133,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "price"
+        ],
+        "changes": [
+          {
+            "field": "price",
+            "old_value": "2500",
+            "new_value": "2375",
+            "explanation": "Цена уменьшилась на 5%, что согласно критерию считается значимым изменением."
+          }
+        ],
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h05",
+          "product_name": "Дальномер Тропа",
+          "price": "2375",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "e09f2227c2696eaa",
+      "name": "sqlite.write",
+      "parent_span_id": "a30a448dd625a696",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 2477.257299935445,
+      "duration_ms": 0.029799994081258774,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:43:23.570766+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 2477.3111999966204,
+  "outcome": "significant",
+  "escalated": false,
+  "fixture_sha256": "e0ebc731e16f189aae86dcd27f2da7bb8b70a28ddeb5b02707c950f05ee878da"
+}

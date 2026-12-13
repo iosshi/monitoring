@@ -1,0 +1,42 @@
+{
+  "run_id": "20261212T160751Z-kt4-live-regression-r1-4537d804",
+  "case_id": "72",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "adecf463de41c9d8",
+  "instrumentation": "otel_sdk",
+  "trace_id": "56bc05afc4a04f918c1d780de527491a",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "3f3d195514b548e7",
+      "name": "html.diff",
+      "parent_span_id": "adecf463de41c9d8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.005400041118264198,
+      "duration_ms": 0.04479987546801567,
+      "inputs": {
+        "previous_sha256": "e73b79bcf36681d5cdf06360afbced1b9f3981784b7ca3078fbd7ba50bcbbdc2",
+        "current_sha256": "f8d2a6699fd82f0b6b230c8e06c75fdaca053e234a6f8bb26666f3269d572cfa",
+        "first_difference": 0,
+        "previous_excerpt": "<!doctype html><html><head><title>Тестовый товар 72</title></head",
+        "current_excerpt": "[Ошибка 403 Forbidden]"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-12T16:07:51.544651+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.08910009637475014,
+  "outcome": "significant",
+  "escalated": false
+}

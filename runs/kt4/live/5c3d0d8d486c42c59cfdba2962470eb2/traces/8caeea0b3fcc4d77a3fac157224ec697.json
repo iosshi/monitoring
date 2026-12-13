@@ -1,0 +1,235 @@
+{
+  "run_id": "20261213T103611Z-kt4-live-holdout-r1-9d25ec02",
+  "case_id": "h04",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "57f111c54aee7d5e",
+  "instrumentation": "otel_sdk",
+  "trace_id": "8caeea0b3fcc4d77a3fac157224ec697",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "53d21509d8674a54",
+      "name": "fetch",
+      "parent_span_id": "57f111c54aee7d5e",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.07209996692836285,
+      "duration_ms": 0.04979991354048252,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "1d6a5e3ad8c977919749af92719f759f5bc86a30d29399bb8e97d487e737ee23"
+      },
+      "outputs": {
+        "characters": 643,
+        "html_sha256": "073216d52a92dc61cc902a05a0fae84001304a3855c8bbbd906d1b637891359e"
+      }
+    },
+    {
+      "span_id": "8d68ae4d57374467",
+      "name": "validate",
+      "parent_span_id": "57f111c54aee7d5e",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.16619986854493618,
+      "duration_ms": 0.6776000373065472,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "fcda08ab0195e296",
+      "name": "parse",
+      "parent_span_id": "57f111c54aee7d5e",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.8762998040765524,
+      "duration_ms": 1.332900021225214,
+      "inputs": {},
+      "outputs": {
+        "characters": 242,
+        "text_sha256": "5c07e49f4cffb9a88f59c158729e84efacc4c9a9e3a9115251dd3848caec4b3d",
+        "excerpt": "Термограф Омега Термограф Омега Информация об этом артикуле из действующего каталога мастерской. Цена 11876 RUB Наличие В наличии Доставка Самовывоз завтра Гарантия Гарантия 12 месяцев Оплата Оплата картой Скидка Без скидки Новости мастерской"
+      }
+    },
+    {
+      "span_id": "eef56be1b262e868",
+      "name": "sqlite.read",
+      "parent_span_id": "57f111c54aee7d5e",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 2.2449998650699854,
+      "duration_ms": 0.06310013122856617,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "c942da8328789c1445d4de65e913ea33bbd6989032ca035ed41c93a139a69888",
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h04",
+          "product_name": "Термограф Омега",
+          "price": "12500",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "5b2707118bf2f98b",
+      "name": "request.build",
+      "parent_span_id": "57f111c54aee7d5e",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2.3407000117003918,
+      "duration_ms": 0.08819997310638428,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "d1c4a7363fa29a7022bcfcc0bc7ddd4e7339f31828ee91dd04dbf538d6c41558",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "6af0f43008e1122c",
+      "name": "context.check",
+      "parent_span_id": "57f111c54aee7d5e",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 242.068599909544,
+      "duration_ms": 0.05650008097290993,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5518,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9662,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "29a3976fc98d8fa7",
+      "name": "llm.attempt",
+      "parent_span_id": "57f111c54aee7d5e",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 244.65969996526837,
+      "duration_ms": 2186.672499869019,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "5a033ee6fdf7ab53393009f833fb78339a438f17757b9670abb0443c606ddbd0",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1208,
+        "cached_tokens": null,
+        "completion_tokens": 807,
+        "cost_usd": 0.0009716100000000001,
+        "pricing_basis": "uncached_upper_bound",
+        "ttft_ms": 2185.873999958858,
+        "content_sha256": "2c10c31cda26a059c68d4727eac6af34b050cf7edcfe19837142cbb5eedc8775"
+      }
+    },
+    {
+      "span_id": "514c99055c331913",
+      "name": "response.validate",
+      "parent_span_id": "57f111c54aee7d5e",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2431.4220999367535,
+      "duration_ms": 0.09700004011392593,
+      "inputs": {
+        "content_sha256": "2c10c31cda26a059c68d4727eac6af34b050cf7edcfe19837142cbb5eedc8775"
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": [
+          "price"
+        ]
+      }
+    },
+    {
+      "span_id": "707342951aa9ecf3",
+      "name": "decision",
+      "parent_span_id": "57f111c54aee7d5e",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2431.5680998843163,
+      "duration_ms": 0.0754999928176403,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": [
+          "price"
+        ],
+        "changes": [
+          {
+            "field": "price",
+            "old_value": "12500",
+            "new_value": "11876",
+            "explanation": "Цена уменьшилась на 624 RUB, что составляет примерно 4.99%, ниже порога 5%"
+          }
+        ],
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h04",
+          "product_name": "Термограф Омега",
+          "price": "11876",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "b96ab6b70189b5d3",
+      "name": "sqlite.write",
+      "parent_span_id": "57f111c54aee7d5e",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 2431.694000028074,
+      "duration_ms": 0.0266998540610075,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:37:18.767504+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 2431.743099819869,
+  "outcome": "insignificant",
+  "escalated": false,
+  "fixture_sha256": "11654ac144b52a47a0bc29001e3996fde1c996d6e00678e018fad1025a3c286b"
+}

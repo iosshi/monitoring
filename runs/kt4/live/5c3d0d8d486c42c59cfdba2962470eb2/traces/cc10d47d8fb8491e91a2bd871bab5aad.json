@@ -1,0 +1,42 @@
+{
+  "run_id": "20261213T130652Z-kt4-live-regression-r3-10143ef3",
+  "case_id": "79",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 3,
+  "schema_version": 1,
+  "root_span_id": "93e2f584d081b267",
+  "instrumentation": "otel_sdk",
+  "trace_id": "cc10d47d8fb8491e91a2bd871bab5aad",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "30bf949e2f4b81ff",
+      "name": "html.diff",
+      "parent_span_id": "93e2f584d081b267",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.00590016134083271,
+      "duration_ms": 0.05519995465874672,
+      "inputs": {
+        "previous_sha256": "6be8b683bef98a289e7d4751121de1936981790896a0d19a84ae084bfd73200f",
+        "current_sha256": "a285ba0bcb3f993b2b2d85c3580ac31b088097dadb37ec7f09446725ca513f2f",
+        "first_difference": 79,
+        "previous_excerpt": "овар 79</title></head><body><main><div>Цена: 4590 руб.</div></main><section>Справочная карточка соде",
+        "current_excerpt": "овар 79</title></head><body><main><script>loadPrice()</script></main><section>Справочная карточка со"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-13T13:06:52.561327+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.10180007666349411,
+  "outcome": "significant",
+  "escalated": false
+}

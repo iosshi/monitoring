@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182857Z-kt4-regression-r1-02c51c33",
+  "case_id": "03",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "7453ee88d109446d",
+  "trace_id": "171b2d6843924cd7a23a946a9c20f203",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "294f44e1ab3f4403",
+      "name": "html.diff",
+      "parent_span_id": "7453ee88d109446d",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.012399861589074135,
+      "duration_ms": 0.04920014180243015,
+      "inputs": {
+        "previous_sha256": "04f04dbf683834381f71b7af91ce22296946a5558ce11358047ee634adb69393",
+        "current_sha256": "a5d071627d7ae18caf17b51490ef634d46bd52d4b99218c04cd4f87b95a805a5",
+        "first_difference": 90,
+        "previous_excerpt": "tle></head><body><main><div>Цена: 5490 руб. В наличии</div></main><section>Справочная карточка содер",
+        "current_excerpt": "tle></head><body><main><div>Цена: 5990 руб. В наличии</div></main><section>Справочная карточка содер"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:57.889359+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.06679981015622616,
+  "outcome": "significant",
+  "escalated": false
+}

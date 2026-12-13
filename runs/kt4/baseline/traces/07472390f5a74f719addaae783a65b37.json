@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182857Z-kt4-holdout-r2-ae553b60",
+  "case_id": "h19",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "677ac90acac44d7f",
+  "trace_id": "07472390f5a74f719addaae783a65b37",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "0a930e7393a64c31",
+      "name": "html.diff",
+      "parent_span_id": "677ac90acac44d7f",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.00890018418431282,
+      "duration_ms": 0.02050003968179226,
+      "inputs": {
+        "previous_sha256": "8a2b546715878fd9adbb7b3770af370402ba44d848306e09fab54e50d225fa66",
+        "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_difference": 0,
+        "previous_excerpt": "<!doctype html><html><head><title>Ракетка Липа</title></head><bod",
+        "current_excerpt": ""
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:57.967574+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.032800016924738884,
+  "outcome": "significant",
+  "escalated": false
+}

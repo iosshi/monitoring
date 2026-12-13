@@ -1,0 +1,235 @@
+{
+  "run_id": "20261213T130652Z-kt4-live-regression-r3-10143ef3",
+  "case_id": "36",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 3,
+  "schema_version": 1,
+  "root_span_id": "f94a7504947a0028",
+  "instrumentation": "otel_sdk",
+  "trace_id": "f234c36384fd43708fdc1179c9310944",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "ea985472144054f5",
+      "name": "fetch",
+      "parent_span_id": "f94a7504947a0028",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.07019983604550362,
+      "duration_ms": 0.047900015488266945,
+      "inputs": {
+        "host": "shop-h.ru",
+        "url_hash": "f048904c3214884f0df4088e9fa8858e654d971df6008d1f77e28cc8b7e086a9"
+      },
+      "outputs": {
+        "characters": 333,
+        "html_sha256": "2cbdc65555a1fcf321b8ff44e8d4656aed60555975bf4b8a480678e1b94b60c9"
+      }
+    },
+    {
+      "span_id": "d239662b86d41273",
+      "name": "validate",
+      "parent_span_id": "f94a7504947a0028",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.1984999980777502,
+      "duration_ms": 0.5107000470161438,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "bd2cd753cb45fcc0",
+      "name": "parse",
+      "parent_span_id": "f94a7504947a0028",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.7442999631166458,
+      "duration_ms": 0.32979995012283325,
+      "inputs": {},
+      "outputs": {
+        "characters": 222,
+        "text_sha256": "5928979b65251514f630bd57ac3f781f2a64a9169f6042302bde0a96372394e3",
+        "excerpt": "Тестовый товар 36 Ожидается 12.10 Справочная карточка содержит сведения об артикуле из каталога. Справочная карточка содержит сведения об артикуле из каталога. Справочная карточка содержит сведения об артикуле из каталога."
+      }
+    },
+    {
+      "span_id": "a1e9b2ee611e71c8",
+      "name": "sqlite.read",
+      "parent_span_id": "f94a7504947a0028",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.1261999607086182,
+      "duration_ms": 0.06329989992082119,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "295a290342db0144e5cc53bcf6539335446eb06f02387ae387da4d429c1eec75",
+        "snapshot": {
+          "source_url": "https://shop-h.ru/tovar/36",
+          "product_name": "Тестовый товар 36",
+          "price": null,
+          "currency": null,
+          "discount": null,
+          "availability": "in stock",
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      }
+    },
+    {
+      "span_id": "bf658c08019599ed",
+      "name": "request.build",
+      "parent_span_id": "f94a7504947a0028",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.2209999840706587,
+      "duration_ms": 0.08919998072087765,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "9c54ca9b9e7a2954c96d9ca51ab3e130dc4b3b4d88331efd592bd70abf3ebf93",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "a6e116fc84de1bf0",
+      "name": "context.check",
+      "parent_span_id": "f94a7504947a0028",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 228.6487000528723,
+      "duration_ms": 0.057999975979328156,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5342,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9486,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "693b9c740e97f207",
+      "name": "llm.attempt",
+      "parent_span_id": "f94a7504947a0028",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 230.90179986320436,
+      "duration_ms": 1870.7603001967072,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "668e631e46a849507d78bc580174e0a2c160ea79ce4945df18630dcff94307af",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1184,
+        "cached_tokens": 768,
+        "completion_tokens": 600,
+        "cost_usd": 0.00069384,
+        "pricing_basis": "usage_breakdown",
+        "ttft_ms": 1869.8779998812824,
+        "content_sha256": "5932eaad55b9a94026317e4da3047b3d469630c8c8e1a7dd49d2e1f9aa881e59"
+      }
+    },
+    {
+      "span_id": "323f92e6781c5046",
+      "name": "response.validate",
+      "parent_span_id": "f94a7504947a0028",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2101.7418999690562,
+      "duration_ms": 0.08979998528957367,
+      "inputs": {
+        "content_sha256": "5932eaad55b9a94026317e4da3047b3d469630c8c8e1a7dd49d2e1f9aa881e59"
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "availability"
+        ]
+      }
+    },
+    {
+      "span_id": "b765fab2f154647e",
+      "name": "decision",
+      "parent_span_id": "f94a7504947a0028",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2101.886000018567,
+      "duration_ms": 0.0562998466193676,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "availability"
+        ],
+        "changes": [
+          {
+            "field": "availability",
+            "old_value": "in stock",
+            "new_value": "Ожидается 12.10",
+            "explanation": "Наличие изменилось с 'in stock' на 'Ожидается 12.10', что считается значимым согласно критерию"
+          }
+        ],
+        "snapshot": {
+          "source_url": "https://shop-h.ru/tovar/36",
+          "product_name": "Тестовый товар 36",
+          "price": null,
+          "currency": null,
+          "discount": null,
+          "availability": "Ожидается 12.10",
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      }
+    },
+    {
+      "span_id": "f8e329a33cfc93a8",
+      "name": "sqlite.write",
+      "parent_span_id": "f94a7504947a0028",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 2101.980800041929,
+      "duration_ms": 0.028499867767095566,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T13:16:11.638864+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 2102.0347999874502,
+  "outcome": "significant",
+  "escalated": false,
+  "fixture_sha256": "54a52f60b3b2994b6ff348c8062a4163ffb117c8d313da6e9d0e07be05c35199"
+}

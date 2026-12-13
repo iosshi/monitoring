@@ -1,0 +1,37 @@
+{
+  "trace_id": "5e3a6653ec1f45fbbc256cbcdde5bbce",
+  "attempts": [],
+  "url": "https://shop-d.ru/tovar/13",
+  "product_description": "Тестовый товар 13",
+  "significance_criteria": [
+    "Изменение цены на 5% и более считается значимым",
+    "Изменение наличия и условий продажи считается значимым"
+  ],
+  "persist": false,
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "previous_snapshot": {
+    "source_url": "https://shop-d.ru/tovar/13",
+    "product_name": "Тестовый товар 13",
+    "price": "799",
+    "currency": "RUB",
+    "discount": null,
+    "availability": null,
+    "delivery_conditions": null,
+    "payment_conditions": null,
+    "warranty_conditions": null
+  },
+  "html": "[Ошибка 404 Not Found]",
+  "error_type": "RuntimeError",
+  "final_snapshot": {
+    "source_url": "https://shop-d.ru/tovar/13",
+    "product_name": "Тестовый товар 13",
+    "price": "799",
+    "currency": "RUB",
+    "discount": null,
+    "availability": null,
+    "delivery_conditions": null,
+    "payment_conditions": null,
+    "warranty_conditions": null
+  }
+}

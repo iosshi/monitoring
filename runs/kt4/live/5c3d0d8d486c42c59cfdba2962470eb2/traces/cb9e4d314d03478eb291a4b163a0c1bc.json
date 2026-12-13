@@ -1,0 +1,42 @@
+{
+  "run_id": "20261213T103611Z-kt4-live-holdout-r1-9d25ec02",
+  "case_id": "h11",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "a1d53375d1388b5e",
+  "instrumentation": "otel_sdk",
+  "trace_id": "cb9e4d314d03478eb291a4b163a0c1bc",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "089c2362f2c1c77b",
+      "name": "html.diff",
+      "parent_span_id": "a1d53375d1388b5e",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.0066999346017837524,
+      "duration_ms": 0.09740004315972328,
+      "inputs": {
+        "previous_sha256": "b70dc98036b11cf972b782c0b0388f597ffc9980ae3e24616554d0b5663daa1d",
+        "current_sha256": "317acc7d8896d2c57837a1a3beeb766057f1f5d85f2e49bf9d3e5e0ea5761b06",
+        "first_difference": 609,
+        "previous_excerpt": "идка</th><td data-field=\"discount\">Без скидки</td></tr></table></article><aside>Новости мастерской</",
+        "current_excerpt": "идка</th><td data-field=\"discount\">Скидка 12% по карте магазина</td></tr></table></article><aside>Но"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:36:11.392275+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.1495999749749899,
+  "outcome": "significant",
+  "escalated": false
+}

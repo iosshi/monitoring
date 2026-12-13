@@ -1,0 +1,39 @@
+{
+  "run_id": "offline-741e676640044a6db216c50ebb6f1d4b",
+  "case_id": "fetch_failure_mid_chain-day-2",
+  "split": "development",
+  "batch_id": null,
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "1890a507fec34266",
+  "instrumentation": "local_otlp_compatible",
+  "trace_id": "c1067ff925614ff39603a78779268ae0",
+  "mode": "scenario",
+  "spans": [
+    {
+      "span_id": "b6e0b873bfca4e61",
+      "name": "fetch",
+      "parent_span_id": "1890a507fec34266",
+      "kind": "tool",
+      "status": "error",
+      "offset_ms": 0.030199997127056122,
+      "duration_ms": 0.017700018361210823,
+      "inputs": {
+        "host": "example.test",
+        "url_hash": "cf6a74d88d6548c16af6c7bb9b773d495a17580c86454125a5ee48b43dcae4a8"
+      },
+      "outputs": {
+        "error_type": "RuntimeError"
+      }
+    }
+  ],
+  "started_at": "2026-12-12T11:39:35.288019+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 0.05679996684193611,
+  "outcome": "error",
+  "escalated": true,
+  "error_type": "RuntimeError",
+  "fixture_sha256": "ca0211889a7697d477231390905e9676b9cce296c282a821ed827910c807c451"
+}

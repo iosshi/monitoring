@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182857Z-kt4-holdout-r2-ae553b60",
+  "case_id": "h13",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "11c36112fec7478a",
+  "trace_id": "54c8e65cf9f34eaa8480059b23196aad",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "c1a1b0cfe88c47ff",
+      "name": "html.diff",
+      "parent_span_id": "11c36112fec7478a",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.011200085282325745,
+      "duration_ms": 0.13489997945725918,
+      "inputs": {
+        "previous_sha256": "21dcd8a58750d5ba12fecbaa11bb4276546f18431d8498603f2843c1cffc716d",
+        "current_sha256": "b6e0b09ee270a8090d35a75607e970c47fda7a333ee7e132b5c9f53947dca07e",
+        "first_difference": 612,
+        "previous_excerpt": "з скидки</dd></dl></article><aside>Новости мастерской</aside></body></html>",
+        "current_excerpt": "з скидки</dd></dl></article><aside>Вышел новый каталог</aside></body></html>"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:57.958715+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.15150010585784912,
+  "outcome": "significant",
+  "escalated": false
+}

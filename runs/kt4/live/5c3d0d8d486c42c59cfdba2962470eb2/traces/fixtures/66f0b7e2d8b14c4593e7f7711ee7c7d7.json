@@ -1,0 +1,37 @@
+{
+  "trace_id": "66f0b7e2d8b14c4593e7f7711ee7c7d7",
+  "attempts": [],
+  "url": "https://mastercatalog.test/collection/h20",
+  "product_description": "Флейта Лад",
+  "significance_criteria": [
+    "Изменение цены на 5% и более считается значимым",
+    "Изменение наличия и условий продажи считается значимым"
+  ],
+  "persist": false,
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "previous_snapshot": {
+    "source_url": "https://mastercatalog.test/collection/h20",
+    "product_name": "Флейта Лад",
+    "price": "8500",
+    "currency": "RUB",
+    "discount": "Без скидки",
+    "availability": "В наличии",
+    "delivery_conditions": "Самовывоз завтра",
+    "payment_conditions": "Оплата картой",
+    "warranty_conditions": "Гарантия 12 месяцев"
+  },
+  "html": "<title>Access denied</title><p>Request blocked</p>",
+  "error_type": "RuntimeError",
+  "final_snapshot": {
+    "source_url": "https://mastercatalog.test/collection/h20",
+    "product_name": "Флейта Лад",
+    "price": "8500",
+    "currency": "RUB",
+    "discount": "Без скидки",
+    "availability": "В наличии",
+    "delivery_conditions": "Самовывоз завтра",
+    "payment_conditions": "Оплата картой",
+    "warranty_conditions": "Гарантия 12 месяцев"
+  }
+}

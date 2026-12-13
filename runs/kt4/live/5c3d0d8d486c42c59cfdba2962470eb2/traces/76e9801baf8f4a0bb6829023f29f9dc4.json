@@ -1,0 +1,235 @@
+{
+  "run_id": "20261213T103611Z-kt4-live-holdout-r1-9d25ec02",
+  "case_id": "h23",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "acafc2f27de47ef0",
+  "instrumentation": "otel_sdk",
+  "trace_id": "76e9801baf8f4a0bb6829023f29f9dc4",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "537d9582ef665cc3",
+      "name": "fetch",
+      "parent_span_id": "acafc2f27de47ef0",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.06630015559494495,
+      "duration_ms": 0.04339986480772495,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "3fd85fbdf42cf1693280f33696a9ab6e0d6f2c8e9f6199135399a112f6bddcb2"
+      },
+      "outputs": {
+        "characters": 695,
+        "html_sha256": "781a3305fb7fd86cb37a40e1572d4bb14d25d3796144ae0a51de2e1788db113a"
+      }
+    },
+    {
+      "span_id": "620c7127a5d16361",
+      "name": "validate",
+      "parent_span_id": "acafc2f27de47ef0",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.15610014088451862,
+      "duration_ms": 0.7426000665873289,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "ab21c5e7edb36fa7",
+      "name": "parse",
+      "parent_span_id": "acafc2f27de47ef0",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.93220011331141,
+      "duration_ms": 0.687299994751811,
+      "inputs": {},
+      "outputs": {
+        "characters": 234,
+        "text_sha256": "51dd973c9aebaf4c4d45ca0743b1e9cec7859573987b0add9577222701361323",
+        "excerpt": "Колокол Звон Колокол Звон Информация об этом артикуле из действующего каталога мастерской. Цена 960 RUB Наличие В наличии Доставка Самовывоз завтра Гарантия Гарантия 12 месяцев Оплата Оплата картой Скидка Без скидки Новости мастерской"
+      }
+    },
+    {
+      "span_id": "c9fc377d3f7ea8c6",
+      "name": "sqlite.read",
+      "parent_span_id": "acafc2f27de47ef0",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.6555001493543386,
+      "duration_ms": 0.060399994254112244,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "7bdcb4dcc3b46a36a3c3c56092e4536d7c6df1d65d3223758a205d76815ddc0e",
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h23",
+          "product_name": "Колокол Звон",
+          "price": "1000",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "710f0a9f7240efd4",
+      "name": "request.build",
+      "parent_span_id": "acafc2f27de47ef0",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.747800037264824,
+      "duration_ms": 0.08850009180605412,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "d8dcb653a18c2fbb5d4857c352b7c8d7b07c41b18297c3a9d836c6bc86b5b666",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "3ac49c24b739f9f3",
+      "name": "context.check",
+      "parent_span_id": "acafc2f27de47ef0",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 217.92290010489523,
+      "duration_ms": 0.05559995770454407,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5485,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9629,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "42e2ad14d6e051a4",
+      "name": "llm.attempt",
+      "parent_span_id": "acafc2f27de47ef0",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 220.22930020466447,
+      "duration_ms": 2243.4030999429524,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "8f45f83e039cd9f8193e9228bd45891985a3e621248db9726afbf224d133f586",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1202,
+        "cached_tokens": null,
+        "completion_tokens": 866,
+        "cost_usd": 0.00101152,
+        "pricing_basis": "uncached_upper_bound",
+        "ttft_ms": 2242.791299941018,
+        "content_sha256": "96dbb4d6bffbeb2e68cfd0957f30d30dfb4078b6c8bf982ddddb333959e6f935"
+      }
+    },
+    {
+      "span_id": "479209b3769ed771",
+      "name": "response.validate",
+      "parent_span_id": "acafc2f27de47ef0",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2463.7077001389116,
+      "duration_ms": 0.09349989704787731,
+      "inputs": {
+        "content_sha256": "96dbb4d6bffbeb2e68cfd0957f30d30dfb4078b6c8bf982ddddb333959e6f935"
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": [
+          "price"
+        ]
+      }
+    },
+    {
+      "span_id": "0d1d0d784b1c84e9",
+      "name": "decision",
+      "parent_span_id": "acafc2f27de47ef0",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2463.8514001853764,
+      "duration_ms": 0.054999953135848045,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": [
+          "price"
+        ],
+        "changes": [
+          {
+            "field": "price",
+            "old_value": "1000",
+            "new_value": "960",
+            "explanation": "Цена уменьшилась на 4%, что ниже порога 5% для значимых изменений."
+          }
+        ],
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h23",
+          "product_name": "Колокол Звон",
+          "price": "960",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "aa979dd085134f0e",
+      "name": "sqlite.write",
+      "parent_span_id": "acafc2f27de47ef0",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 2463.9421000611037,
+      "duration_ms": 0.026900088414549828,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:41:38.804972+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 2463.991700205952,
+  "outcome": "insignificant",
+  "escalated": false,
+  "fixture_sha256": "1cd43bd56e5ff6f87e48bc29ce1a88683bcfa5ed20a13b7c4097f3f42c11ec67"
+}

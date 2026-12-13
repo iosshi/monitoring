@@ -1,0 +1,42 @@
+{
+  "run_id": "20261213T103611Z-kt4-live-holdout-r1-9d25ec02",
+  "case_id": "h12",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "ad5d0fa5701bfd9f",
+  "instrumentation": "otel_sdk",
+  "trace_id": "8b39b6ff7b6c424b98e74bb04eb068a5",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "4b00edf7f7394c3a",
+      "name": "html.diff",
+      "parent_span_id": "ad5d0fa5701bfd9f",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.005700159817934036,
+      "duration_ms": 0.07599988020956516,
+      "inputs": {
+        "previous_sha256": "aa2769f54199f78318e5a30f290082e8333007717fb2b28cb890c1d93355f5ee",
+        "current_sha256": "41dbd134e2ca0ac69e1d9660098025e9bf75241228895da5b213912538fac70d",
+        "first_difference": 354,
+        "previous_excerpt": "ld=\"delivery_conditions\">Самовывоз завтра</b></li><li>Гарантия: <b data-field=\"warranty_conditions\">",
+        "current_excerpt": "ld=\"delivery_conditions\">Самовывоз через пять дней</b></li><li>Гарантия: <b data-field=\"warranty_con"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:36:11.394269+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.12199999764561653,
+  "outcome": "significant",
+  "escalated": false
+}

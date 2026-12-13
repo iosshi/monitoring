@@ -1,0 +1,38 @@
+{
+  "trace_id": "eb4755c3d0954ff5afa0d40117e5b6fd",
+  "attempts": [],
+  "url": "https://example.test/scenarios/desk-lamp",
+  "product_description": "Desk lamp L-24",
+  "significance_criteria": [
+    "Изменение цены минимум на 5% значимо",
+    "Изменение наличия значимо"
+  ],
+  "persist": true,
+  "max_steps": 5,
+  "timeout_seconds": 60,
+  "previous_snapshot": {
+    "source_url": "https://example.test/scenarios/desk-lamp",
+    "product_name": "Desk lamp L-24",
+    "price": "900",
+    "currency": "RUB",
+    "discount": null,
+    "availability": "in stock",
+    "delivery_conditions": null,
+    "payment_conditions": null,
+    "warranty_conditions": null
+  },
+  "html": "<html><title>Desk lamp L-24</title><body><h1>Desk lamp L-24</h1><p>Price: 800 RUB. Availability: in stock.</p><p>Product description: brass desk lamp with an adjustable arm and a weighted base. Cable and instructions included.</p><aside></aside></body></html>",
+  "request_sha256": "0b39c2016b2bbe3c6c9fe305c00b7ca3210b13825c5d6609bfd53d5f51a8b369",
+  "error_type": "BudgetError",
+  "final_snapshot": {
+    "source_url": "https://example.test/scenarios/desk-lamp",
+    "product_name": "Desk lamp L-24",
+    "price": "900",
+    "currency": "RUB",
+    "discount": null,
+    "availability": "in stock",
+    "delivery_conditions": null,
+    "payment_conditions": null,
+    "warranty_conditions": null
+  }
+}

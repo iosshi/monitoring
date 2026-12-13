@@ -1,0 +1,42 @@
+{
+  "run_id": "20261213T124337Z-kt4-live-regression-r1-f0fcb2c1",
+  "case_id": "57",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "248642dd81e5d244",
+  "instrumentation": "otel_sdk",
+  "trace_id": "a75a9cf650ad4a52a732c770b7722c95",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "0387250524bdbad4",
+      "name": "html.diff",
+      "parent_span_id": "248642dd81e5d244",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.005800044164061546,
+      "duration_ms": 0.0567000824958086,
+      "inputs": {
+        "previous_sha256": "8e59b8fd460380040fff04f4f18e087d383e1d0ddbcfa6024c32d3050b836769",
+        "current_sha256": "7b4aae76f14a7379f34a5d6b7b5eefe021e78ea29179a191954854e5329570c8",
+        "first_difference": 103,
+        "previous_excerpt": "ody><main><body style='font-family:Arial'></main><section>Справочная карточка содержит сведения об а",
+        "current_excerpt": "ody><main><body style='font-family:Roboto'></main><section>Справочная карточка содержит сведения об "
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-13T12:43:37.847657+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.10560010559856892,
+  "outcome": "significant",
+  "escalated": false
+}

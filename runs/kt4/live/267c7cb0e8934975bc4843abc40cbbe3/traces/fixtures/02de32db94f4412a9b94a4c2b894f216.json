@@ -1,0 +1,48 @@
+{
+  "trace_id": "02de32db94f4412a9b94a4c2b894f216",
+  "attempts": [
+    {
+      "messages_sha256": "edb64e8039e7242882bbb198fc8f70bb6db2b04f3fc15062041a520f8cc923dc",
+      "model": "openai/gpt-oss-120b",
+      "usage": null,
+      "transport_error": "ModuleNotFoundError",
+      "status_code": null
+    }
+  ],
+  "url": "https://shop-a.ru/tovar/1",
+  "product_description": "Тестовый товар 01",
+  "significance_criteria": [
+    "Изменение цены на 5% и более считается значимым",
+    "Изменение наличия и условий продажи считается значимым"
+  ],
+  "persist": false,
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "previous_snapshot": {
+    "source_url": "https://shop-a.ru/tovar/1",
+    "product_name": "Тестовый товар 01",
+    "price": "1299",
+    "currency": "RUB",
+    "discount": null,
+    "availability": "in stock",
+    "delivery_conditions": null,
+    "payment_conditions": null,
+    "warranty_conditions": null
+  },
+  "html": "<!doctype html><html><head><title>Тестовый товар 01</title></head><body><main><div>Цена: 1199 руб. В наличии</div></main><section>Справочная карточка содержит сведения об артикуле из каталога. Справочная карточка содержит сведения об артикуле из каталога. Справочная карточка содержит сведения об артикуле из каталога. </section></body></html>",
+  "request_sha256": "78d7e8ba2add6b170b2c63ea1336b13ee7395db910bc535f6a79676c3ec82a39",
+  "max_attempts": 3,
+  "retry_delay_floor_seconds": 0.0,
+  "error_type": "ModuleNotFoundError",
+  "final_snapshot": {
+    "source_url": "https://shop-a.ru/tovar/1",
+    "product_name": "Тестовый товар 01",
+    "price": "1299",
+    "currency": "RUB",
+    "discount": null,
+    "availability": "in stock",
+    "delivery_conditions": null,
+    "payment_conditions": null,
+    "warranty_conditions": null
+  }
+}

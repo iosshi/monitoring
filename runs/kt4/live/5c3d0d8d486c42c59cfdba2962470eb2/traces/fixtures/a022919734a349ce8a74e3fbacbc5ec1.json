@@ -1,0 +1,37 @@
+{
+  "trace_id": "a022919734a349ce8a74e3fbacbc5ec1",
+  "attempts": [],
+  "url": "https://shop-l.ru/tovar/73",
+  "product_description": "Тестовый товар 73",
+  "significance_criteria": [
+    "Изменение цены на 5% и более считается значимым",
+    "Изменение наличия и условий продажи считается значимым"
+  ],
+  "persist": false,
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "previous_snapshot": {
+    "source_url": "https://shop-l.ru/tovar/73",
+    "product_name": "Тестовый товар 73",
+    "price": "3490",
+    "currency": "RUB",
+    "discount": null,
+    "availability": null,
+    "delivery_conditions": null,
+    "payment_conditions": null,
+    "warranty_conditions": null
+  },
+  "html": "[Ошибка 301 Redirect]",
+  "error_type": "RuntimeError",
+  "final_snapshot": {
+    "source_url": "https://shop-l.ru/tovar/73",
+    "product_name": "Тестовый товар 73",
+    "price": "3490",
+    "currency": "RUB",
+    "discount": null,
+    "availability": null,
+    "delivery_conditions": null,
+    "payment_conditions": null,
+    "warranty_conditions": null
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "run_id": "20261212T160751Z-kt4-live-regression-r1-4537d804",
+  "case_id": "25",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "ef1f147c98286a02",
+  "instrumentation": "otel_sdk",
+  "trace_id": "7023ce0501c14463a72f3391c5a76ca7",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "9cd58c36d2773579",
+      "name": "fetch",
+      "parent_span_id": "ef1f147c98286a02",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.07200008258223534,
+      "duration_ms": 0.04559988155961037,
+      "inputs": {
+        "host": "shop-g.ru",
+        "url_hash": "c424347d1dc0c7912f480058677d30fc7b3a160fb90a264867635d83de40f52f"
+      },
+      "outputs": {
+        "characters": 357,
+        "html_sha256": "a716ab9bcf77ebafe7b56326beb80fa5f7faffcbac4c8520c64d032e7a0fb77c"
+      }
+    },
+    {
+      "span_id": "a3ff880f3295f944",
+      "name": "validate",
+      "parent_span_id": "ef1f147c98286a02",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.16479985788464546,
+      "duration_ms": 0.3806001041084528,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "3303c1947707914b",
+      "name": "parse",
+      "parent_span_id": "ef1f147c98286a02",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.5799999926239252,
+      "duration_ms": 0.3331999760121107,
+      "inputs": {},
+      "outputs": {
+        "characters": 233,
+        "text_sha256": "c626c61d7ede1376d4d4c8a40d883f2cce8586065970fdd78728c24e73a3b10d",
+        "excerpt": "Тестовый товар 25 Цена: 3490 руб. Хит продаж Справочная карточка содержит сведения об артикуле из каталога. Справочная карточка содержит сведения об артикуле из каталога. Справочная карточка содержит сведения об артикуле из каталога."
+      }
+    },
+    {
+      "span_id": "766883229a13811e",
+      "name": "sqlite.read",
+      "parent_span_id": "ef1f147c98286a02",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 0.9506999049335718,
+      "duration_ms": 0.06430014036595821,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "71ac253bfde9e8ab7c7a3d098df897c900ff6efb5f0c9f20ba1830d6d0d61328",
+        "snapshot": {
+          "source_url": "https://shop-g.ru/tovar/25",
+          "product_name": "Тестовый товар 25",
+          "price": "3490",
+          "currency": "RUB",
+          "discount": null,
+          "availability": null,
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      }
+    },
+    {
+      "span_id": "ada3df6b07c5e160",
+      "name": "request.build",
+      "parent_span_id": "ef1f147c98286a02",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.0482999496161938,
+      "duration_ms": 0.09130011312663555,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "e7677050da8039f2c4e91d61f4e56ee520e04f38db613420d6575aad022766b1",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "e4233b61b3278f49",
+      "name": "context.check",
+      "parent_span_id": "ef1f147c98286a02",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 240.50730001181364,
+      "duration_ms": 0.07810001261532307,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5357,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9501,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "28f3d40c9f535954",
+      "name": "llm.attempt",
+      "parent_span_id": "ef1f147c98286a02",
+      "kind": "tool",
+      "status": "error",
+      "offset_ms": 243.42349986545742,
+      "duration_ms": 127.99220019951463,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "d61f66b0d64379e5861f3c2911daf22a200693880a896d15478b26e3cd1709e5",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": null,
+        "cached_tokens": null,
+        "completion_tokens": null,
+        "cost_usd": null,
+        "pricing_basis": "uncached_upper_bound",
+        "ttft_ms": null,
+        "error_type": "PermissionDeniedError"
+      }
+    }
+  ],
+  "started_at": "2026-12-12T16:13:42.857682+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 371.5136998798698,
+  "outcome": "error",
+  "escalated": true,
+  "error_type": "PermissionDeniedError",
+  "fixture_sha256": "6c63c1048a2d09e494a3b718303c3fc55796cf16d17b27d6d5a9140df6917ed5"
+}

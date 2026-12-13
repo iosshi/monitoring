@@ -1,0 +1,42 @@
+{
+  "run_id": "20261212T172357Z-kt4-live-regression-r3-196735dd",
+  "case_id": "43",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 3,
+  "schema_version": 1,
+  "root_span_id": "0f4de29250322aba",
+  "instrumentation": "otel_sdk",
+  "trace_id": "fe13e4733c65414398a0fdb42b5841a8",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "8feed282ab2f6e29",
+      "name": "html.diff",
+      "parent_span_id": "0f4de29250322aba",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.00609993003308773,
+      "duration_ms": 0.05400017835199833,
+      "inputs": {
+        "previous_sha256": "4ed8a6d4ad183654ed25e61dde138cf778a8e963568419e2db2833b7a5058f24",
+        "current_sha256": "cd08e682d91e2537528656e0a0770e473a438f8ea289421ac7f7a5a445ca953c",
+        "first_difference": 92,
+        "previous_excerpt": "e></head><body><main><div>Гарантия 1 год</div></main><section>Справочная карточка содержит сведения ",
+        "current_excerpt": "e></head><body><main><div>Гарантия 2 года</div></main><section>Справочная карточка содержит сведения"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-12T17:23:57.111937+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.16060005873441696,
+  "outcome": "significant",
+  "escalated": false
+}

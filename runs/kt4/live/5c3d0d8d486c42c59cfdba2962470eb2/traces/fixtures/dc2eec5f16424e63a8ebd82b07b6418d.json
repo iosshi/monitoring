@@ -1,0 +1,37 @@
+{
+  "trace_id": "dc2eec5f16424e63a8ebd82b07b6418d",
+  "attempts": [],
+  "url": "https://mastercatalog.test/collection/h19",
+  "product_description": "Ракетка Липа",
+  "significance_criteria": [
+    "Изменение цены на 5% и более считается значимым",
+    "Изменение наличия и условий продажи считается значимым"
+  ],
+  "persist": false,
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "previous_snapshot": {
+    "source_url": "https://mastercatalog.test/collection/h19",
+    "product_name": "Ракетка Липа",
+    "price": "3200",
+    "currency": "RUB",
+    "discount": "Без скидки",
+    "availability": "В наличии",
+    "delivery_conditions": "Самовывоз завтра",
+    "payment_conditions": "Оплата картой",
+    "warranty_conditions": "Гарантия 12 месяцев"
+  },
+  "html": "",
+  "error_type": "RuntimeError",
+  "final_snapshot": {
+    "source_url": "https://mastercatalog.test/collection/h19",
+    "product_name": "Ракетка Липа",
+    "price": "3200",
+    "currency": "RUB",
+    "discount": "Без скидки",
+    "availability": "В наличии",
+    "delivery_conditions": "Самовывоз завтра",
+    "payment_conditions": "Оплата картой",
+    "warranty_conditions": "Гарантия 12 месяцев"
+  }
+}

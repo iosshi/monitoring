@@ -1,0 +1,395 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "monitoring"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "monitoring.pipeline",
+            "version": "1"
+          },
+          "spans": [
+            {
+              "name": "monitor.product",
+              "traceId": "a621213482f14d97b4f4e2b801939380",
+              "spanId": "c2b46f5b2146425e",
+              "startTimeUnixNano": "1797013697933871872",
+              "endTimeUnixNano": "1797013697948099972",
+              "kind": 1,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "run_id",
+                  "value": {
+                    "stringValue": "\"pilot-offline\""
+                  }
+                },
+                {
+                  "key": "case_id",
+                  "value": {
+                    "stringValue": "\"success\""
+                  }
+                },
+                {
+                  "key": "split",
+                  "value": {
+                    "stringValue": "\"public\""
+                  }
+                },
+                {
+                  "key": "mode",
+                  "value": {
+                    "stringValue": "\"pilot-offline\""
+                  }
+                },
+                {
+                  "key": "outcome",
+                  "value": {
+                    "stringValue": "\"initialized\""
+                  }
+                },
+                {
+                  "key": "state_action",
+                  "value": {
+                    "stringValue": "\"written\""
+                  }
+                }
+              ]
+            },
+            {
+              "name": "fetch",
+              "traceId": "a621213482f14d97b4f4e2b801939380",
+              "spanId": "5647de8838ab4519",
+              "startTimeUnixNano": "1797013697933942272",
+              "endTimeUnixNano": "1797013697933957972",
+              "kind": 1,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "inputs",
+                  "value": {
+                    "stringValue": "{\"host\": \"public.example\", \"url_hash\": \"27a712dc5bbb8f633b48fe24cd542b5acd6c10663f44c78d972be2dfd10dc14d\"}"
+                  }
+                },
+                {
+                  "key": "outputs",
+                  "value": {
+                    "stringValue": "{\"characters\": 211, \"html_sha256\": \"15d9d3eee09a08b7aef141a4bb589a6f2e458d2cddfe32b6ab8b017039c76fc3\"}"
+                  }
+                },
+                {
+                  "key": "step.status",
+                  "value": {
+                    "stringValue": "\"ok\""
+                  }
+                }
+              ],
+              "parentSpanId": "c2b46f5b2146425e"
+            },
+            {
+              "name": "validate",
+              "traceId": "a621213482f14d97b4f4e2b801939380",
+              "spanId": "c992a19e61e84a10",
+              "startTimeUnixNano": "1797013697933964172",
+              "endTimeUnixNano": "1797013697934285872",
+              "kind": 1,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "inputs",
+                  "value": {
+                    "stringValue": "{}"
+                  }
+                },
+                {
+                  "key": "outputs",
+                  "value": {
+                    "stringValue": "{\"valid\": true, \"reason\": null}"
+                  }
+                },
+                {
+                  "key": "step.status",
+                  "value": {
+                    "stringValue": "\"ok\""
+                  }
+                }
+              ],
+              "parentSpanId": "c2b46f5b2146425e"
+            },
+            {
+              "name": "parse",
+              "traceId": "a621213482f14d97b4f4e2b801939380",
+              "spanId": "5a81bd09f5024ce0",
+              "startTimeUnixNano": "1797013697934290972",
+              "endTimeUnixNano": "1797013697934467372",
+              "kind": 1,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "inputs",
+                  "value": {
+                    "stringValue": "{}"
+                  }
+                },
+                {
+                  "key": "outputs",
+                  "value": {
+                    "stringValue": "{\"characters\": 203, \"text_sha256\": \"9dba80d037c2461a64df83a07a8b63093d57dd588997400fc99555742f34134f\", \"excerpt\": \"Public pilot product. Price 10 RUB, delivery free. Public pilot product. Price 10 RUB, delivery free. Public pilot product. Price 10 RUB, delivery free. Public pilot product. Price 10 RUB, delivery free.\"}"
+                  }
+                },
+                {
+                  "key": "step.status",
+                  "value": {
+                    "stringValue": "\"ok\""
+                  }
+                }
+              ],
+              "parentSpanId": "c2b46f5b2146425e"
+            },
+            {
+              "name": "sqlite.read",
+              "traceId": "a621213482f14d97b4f4e2b801939380",
+              "spanId": "1bc84b0cee194780",
+              "startTimeUnixNano": "1797013697934472472",
+              "endTimeUnixNano": "1797013697941476772",
+              "kind": 1,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "inputs",
+                  "value": {
+                    "stringValue": "{}"
+                  }
+                },
+                {
+                  "key": "outputs",
+                  "value": {
+                    "stringValue": "{\"hit\": false, \"source\": \"sqlite\", \"snapshot_sha256\": \"74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b\", \"snapshot\": null}"
+                  }
+                },
+                {
+                  "key": "step.status",
+                  "value": {
+                    "stringValue": "\"ok\""
+                  }
+                }
+              ],
+              "parentSpanId": "c2b46f5b2146425e"
+            },
+            {
+              "name": "request.build",
+              "traceId": "a621213482f14d97b4f4e2b801939380",
+              "spanId": "baeef6dc14454d82",
+              "startTimeUnixNano": "1797013697941487272",
+              "endTimeUnixNano": "1797013697941599272",
+              "kind": 1,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "inputs",
+                  "value": {
+                    "stringValue": "{}"
+                  }
+                },
+                {
+                  "key": "outputs",
+                  "value": {
+                    "stringValue": "{\"request_sha256\": \"8a704552fd3c91c5dc41b75b4c8b1447aee73c0ea5fe1834c4234fc262a5acd7\", \"criteria\": [\"Price change at least 5%\"]}"
+                  }
+                },
+                {
+                  "key": "step.status",
+                  "value": {
+                    "stringValue": "\"ok\""
+                  }
+                }
+              ],
+              "parentSpanId": "c2b46f5b2146425e"
+            },
+            {
+              "name": "context.check",
+              "traceId": "a621213482f14d97b4f4e2b801939380",
+              "spanId": "1449d4bfee904353",
+              "startTimeUnixNano": "1797013697941777972",
+              "endTimeUnixNano": "1797013697941790172",
+              "kind": 1,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "inputs",
+                  "value": {
+                    "stringValue": "{\"attempt\": 1}"
+                  }
+                },
+                {
+                  "key": "outputs",
+                  "value": {
+                    "stringValue": "{\"content_tokens\": 4672, \"counter\": \"utf8_byte_upper_bound\", \"framing_allowance\": 48, \"output_reserve\": 4096, \"total_reserved\": 8816, \"context_limit\": 131072}"
+                  }
+                },
+                {
+                  "key": "step.status",
+                  "value": {
+                    "stringValue": "\"ok\""
+                  }
+                }
+              ],
+              "parentSpanId": "c2b46f5b2146425e"
+            },
+            {
+              "name": "llm.attempt",
+              "traceId": "a621213482f14d97b4f4e2b801939380",
+              "spanId": "ae7acf5317414ed0",
+              "startTimeUnixNano": "1797013697944674172",
+              "endTimeUnixNano": "1797013697944845972",
+              "kind": 1,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "inputs",
+                  "value": {
+                    "stringValue": "{\"model\": \"openai/gpt-oss-120b\", \"messages_sha256\": \"f410cd284c4d08135e1428e924bdb34434c508757348b4783d9b2c8704642409\", \"prompt_sha256\": \"802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167\", \"schema_sha256\": \"5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f\", \"attempt\": 1, \"temperature\": 0, \"response_format\": \"json_object\", \"pricing\": {\"input\": 0.33, \"cached_input\": 0.17, \"output\": 0.71, \"currency\": \"USD\", \"per_tokens\": 1000000, \"date\": \"2026-12-11\", \"source\": \"https://console.groq.com/docs/model/openai/gpt-oss-120b\"}}"
+                  }
+                },
+                {
+                  "key": "outputs",
+                  "value": {
+                    "stringValue": "{\"prompt_tokens\": 100, \"cached_tokens\": 40, \"completion_tokens\": 20, \"cost_usd\": 4.0799999999999996e-05, \"pricing_basis\": \"usage_breakdown\", \"ttft_ms\": 0.012999866157770157, \"content_sha256\": \"c4b0f34a1180441778f017a83c894671abdc7e1033532d0fb5fa132aa20724f0\"}"
+                  }
+                },
+                {
+                  "key": "step.status",
+                  "value": {
+                    "stringValue": "\"ok\""
+                  }
+                }
+              ],
+              "parentSpanId": "c2b46f5b2146425e"
+            },
+            {
+              "name": "response.validate",
+              "traceId": "a621213482f14d97b4f4e2b801939380",
+              "spanId": "97403daf404e464d",
+              "startTimeUnixNano": "1797013697944858472",
+              "endTimeUnixNano": "1797013697944935572",
+              "kind": 1,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "inputs",
+                  "value": {
+                    "stringValue": "{\"content_sha256\": \"c4b0f34a1180441778f017a83c894671abdc7e1033532d0fb5fa132aa20724f0\"}"
+                  }
+                },
+                {
+                  "key": "outputs",
+                  "value": {
+                    "stringValue": "{\"status\": \"initialized\", \"fields\": []}"
+                  }
+                },
+                {
+                  "key": "step.status",
+                  "value": {
+                    "stringValue": "\"ok\""
+                  }
+                }
+              ],
+              "parentSpanId": "c2b46f5b2146425e"
+            },
+            {
+              "name": "decision",
+              "traceId": "a621213482f14d97b4f4e2b801939380",
+              "spanId": "bb1d8665837d435e",
+              "startTimeUnixNano": "1797013697944944872",
+              "endTimeUnixNano": "1797013697944982672",
+              "kind": 1,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "inputs",
+                  "value": {
+                    "stringValue": "{\"has_previous\": false}"
+                  }
+                },
+                {
+                  "key": "outputs",
+                  "value": {
+                    "stringValue": "{\"status\": \"initialized\", \"fields\": [], \"changes\": [], \"snapshot\": {\"source_url\": \"https://public.example/pilot\", \"product_name\": null, \"price\": \"10\", \"currency\": null, \"discount\": null, \"availability\": null, \"delivery_conditions\": null, \"payment_conditions\": null, \"warranty_conditions\": null}}"
+                  }
+                },
+                {
+                  "key": "step.status",
+                  "value": {
+                    "stringValue": "\"ok\""
+                  }
+                }
+              ],
+              "parentSpanId": "c2b46f5b2146425e"
+            },
+            {
+              "name": "sqlite.write",
+              "traceId": "a621213482f14d97b4f4e2b801939380",
+              "spanId": "db9cfa29a22548b8",
+              "startTimeUnixNano": "1797013697944987372",
+              "endTimeUnixNano": "1797013697948051972",
+              "kind": 1,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "inputs",
+                  "value": {
+                    "stringValue": "{}"
+                  }
+                },
+                {
+                  "key": "outputs",
+                  "value": {
+                    "stringValue": "{\"written\": true, \"rows_after\": 1, \"rows_pruned\": 0, \"retention_limit\": 90}"
+                  }
+                },
+                {
+                  "key": "step.status",
+                  "value": {
+                    "stringValue": "\"ok\""
+                  }
+                }
+              ],
+              "parentSpanId": "c2b46f5b2146425e"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

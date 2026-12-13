@@ -1,0 +1,42 @@
+{
+  "run_id": "20261213T103611Z-kt4-live-holdout-r1-9d25ec02",
+  "case_id": "h21",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "b8bc3b43ebff8176",
+  "instrumentation": "otel_sdk",
+  "trace_id": "25849f17cdb245918501e5714bfe2c06",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "2c9d0d5c4cdcad5d",
+      "name": "html.diff",
+      "parent_span_id": "b8bc3b43ebff8176",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.00600004568696022,
+      "duration_ms": 0.0475000124424696,
+      "inputs": {
+        "previous_sha256": "0fc104ac8bd1294ecbff5dd78b40b21e230a6ccb12edf4eb99db1c7c05e22e5b",
+        "current_sha256": "308d73c99d121ae447c02336731aae9b0bed8627f2218f0da739aefdbab46a5f",
+        "first_difference": 1,
+        "previous_excerpt": "<!doctype html><html><head><title>Лампа Факел</title></head><body ",
+        "current_excerpt": "<main>Please enable JavaScript</main>"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:36:11.406717+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.09660003706812859,
+  "outcome": "significant",
+  "escalated": false
+}

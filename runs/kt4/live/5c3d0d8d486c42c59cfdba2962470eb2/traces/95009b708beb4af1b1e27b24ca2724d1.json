@@ -1,0 +1,235 @@
+{
+  "run_id": "20261213T130652Z-kt4-live-regression-r3-10143ef3",
+  "case_id": "35",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 3,
+  "schema_version": 1,
+  "root_span_id": "a0198b8febee9a51",
+  "instrumentation": "otel_sdk",
+  "trace_id": "95009b708beb4af1b1e27b24ca2724d1",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "159fd73c89b5a66b",
+      "name": "fetch",
+      "parent_span_id": "a0198b8febee9a51",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.07379986345767975,
+      "duration_ms": 0.04910002462565899,
+      "inputs": {
+        "host": "shop-h.ru",
+        "url_hash": "fc89510c7681bcbd0623a433ac8f937a33b79c53a62be88dd19ab0e0503f7f70"
+      },
+      "outputs": {
+        "characters": 327,
+        "html_sha256": "d40790eea0c7511d7bef9b5abd198d0c88826043ba6a64ea4c79c1172dd0ca91"
+      }
+    },
+    {
+      "span_id": "fb693ef947e291c0",
+      "name": "validate",
+      "parent_span_id": "a0198b8febee9a51",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.170599902048707,
+      "duration_ms": 0.3782000858336687,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "ef027e58c0aeb36c",
+      "name": "parse",
+      "parent_span_id": "a0198b8febee9a51",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.5834999028593302,
+      "duration_ms": 0.31720008701086044,
+      "inputs": {},
+      "outputs": {
+        "characters": 216,
+        "text_sha256": "e46b79c78ee5dd17a140543e6ed2d48272dffe2a528ddfdcadad52437cdb3d83",
+        "excerpt": "Тестовый товар 35 В наличии Справочная карточка содержит сведения об артикуле из каталога. Справочная карточка содержит сведения об артикуле из каталога. Справочная карточка содержит сведения об артикуле из каталога."
+      }
+    },
+    {
+      "span_id": "843654306e3d5c6f",
+      "name": "sqlite.read",
+      "parent_span_id": "a0198b8febee9a51",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 0.9381999261677265,
+      "duration_ms": 0.06320001557469368,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "85dae73370be81c0c1c7f29ec66421d6ca634c4e0aeb65f2aa8247bafe6e9775",
+        "snapshot": {
+          "source_url": "https://shop-h.ru/tovar/35",
+          "product_name": "Тестовый товар 35",
+          "price": null,
+          "currency": null,
+          "discount": null,
+          "availability": "под заказ",
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      }
+    },
+    {
+      "span_id": "f128c0960a152d94",
+      "name": "request.build",
+      "parent_span_id": "a0198b8febee9a51",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.034199958667159,
+      "duration_ms": 0.09039998985826969,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "a1a3e9371a56a5b2792717a39515a057711a30760373f99a75d5db9282d85634",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "da153cc69f4bb4fa",
+      "name": "context.check",
+      "parent_span_id": "a0198b8febee9a51",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 227.08079987205565,
+      "duration_ms": 0.05979998968541622,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5344,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9488,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "4590dbf9e25ff2c8",
+      "name": "llm.attempt",
+      "parent_span_id": "a0198b8febee9a51",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 229.3418999761343,
+      "duration_ms": 1283.4322999697179,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "6b243fd4e604fca26d29b3caddd53c8cb6550459c6b71d4a403fab5856b45b24",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1178,
+        "cached_tokens": null,
+        "completion_tokens": 401,
+        "cost_usd": 0.00067345,
+        "pricing_basis": "uncached_upper_bound",
+        "ttft_ms": 1282.7781001105905,
+        "content_sha256": "a98f565a2f1ffc33361b53e28d9009860070914cb5a5973a3a498614a9ccd441"
+      }
+    },
+    {
+      "span_id": "cbdb3927d3b207aa",
+      "name": "response.validate",
+      "parent_span_id": "a0198b8febee9a51",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1512.8467998001724,
+      "duration_ms": 0.09050010703504086,
+      "inputs": {
+        "content_sha256": "a98f565a2f1ffc33361b53e28d9009860070914cb5a5973a3a498614a9ccd441"
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "availability"
+        ]
+      }
+    },
+    {
+      "span_id": "60316bdc4ccf0020",
+      "name": "decision",
+      "parent_span_id": "a0198b8febee9a51",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1512.9912998527288,
+      "duration_ms": 0.0575000885874033,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "availability"
+        ],
+        "changes": [
+          {
+            "field": "availability",
+            "old_value": "под заказ",
+            "new_value": "В наличии",
+            "explanation": "Наличие изменилось с 'под заказ' на 'В наличии'"
+          }
+        ],
+        "snapshot": {
+          "source_url": "https://shop-h.ru/tovar/35",
+          "product_name": "Тестовый товар 35",
+          "price": null,
+          "currency": null,
+          "discount": null,
+          "availability": "В наличии",
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      }
+    },
+    {
+      "span_id": "10d820f74ec099a3",
+      "name": "sqlite.write",
+      "parent_span_id": "a0198b8febee9a51",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1513.085399987176,
+      "duration_ms": 0.02819998189806938,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T13:15:55.115036+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 1513.1374998018146,
+  "outcome": "significant",
+  "escalated": false,
+  "fixture_sha256": "bc1c675a21de6a60f8f7e5b991603aa4eb130997b1c2e586fedac50926e6dc91"
+}

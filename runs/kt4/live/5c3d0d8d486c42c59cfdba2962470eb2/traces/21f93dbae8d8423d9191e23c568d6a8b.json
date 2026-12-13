@@ -1,0 +1,55 @@
+{
+  "run_id": "20261213T132642Z-kt4-live-holdout-r3-8fdbbbf7",
+  "case_id": "h20",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 3,
+  "schema_version": 1,
+  "root_span_id": "b01aad271b96cb1e",
+  "instrumentation": "otel_sdk",
+  "trace_id": "21f93dbae8d8423d9191e23c568d6a8b",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "672278fa04de0b4d",
+      "name": "fetch",
+      "parent_span_id": "b01aad271b96cb1e",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.05759997293353081,
+      "duration_ms": 0.03760005347430706,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "0efa1f85af36af44c754e521a231c0de429038a234c3d4b2cb96d360a2b45417"
+      },
+      "outputs": {
+        "characters": 50,
+        "html_sha256": "1bcda5f996cde6771200766c53d1fa9672f9e0e044b43b40b2c398b5e7b90cb7"
+      }
+    },
+    {
+      "span_id": "01cd39e4e42a9926",
+      "name": "validate",
+      "parent_span_id": "b01aad271b96cb1e",
+      "kind": "operation",
+      "status": "error",
+      "offset_ms": 0.13980013318359852,
+      "duration_ms": 0.21119997836649418,
+      "inputs": {},
+      "outputs": {
+        "valid": false,
+        "reason": "Blocked page: access denied",
+        "error_type": "RuntimeError"
+      }
+    }
+  ],
+  "started_at": "2026-12-13T13:31:52.512588+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 0.3871999215334654,
+  "outcome": "error",
+  "escalated": true,
+  "error_type": "RuntimeError",
+  "fixture_sha256": "581d11b8e96e8d0188eaa35469b009fa1c1278bd818785124793ae4412fe55d5"
+}

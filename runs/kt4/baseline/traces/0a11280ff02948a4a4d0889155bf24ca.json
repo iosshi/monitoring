@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182858Z-kt4-regression-r2-0f3ef4c8",
+  "case_id": "61",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "1670982e99da4557",
+  "trace_id": "0a11280ff02948a4a4d0889155bf24ca",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "5b351a8a8ed0415c",
+      "name": "html.diff",
+      "parent_span_id": "1670982e99da4557",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.0070999376475811005,
+      "duration_ms": 0.03190012648701668,
+      "inputs": {
+        "previous_sha256": "b945dfa33f94d8a2058ae79a5a277dc9c1e53a30455e27285992d9a73b9e3212",
+        "current_sha256": "080c3ce58b8ec2f1b10dc2c4e78f7887a7c183bbeba3bd36f10aa70aeff95280",
+        "first_difference": 88,
+        "previous_excerpt": "title></head><body><main><div>Товар</div></main><section>Справочная карточка содержит сведения об ар",
+        "current_excerpt": "title></head><body><main><div>Товар <span>Новинка</span></div></main><section>Справочная карточка со"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:58.093416+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.041800085455179214,
+  "outcome": "significant",
+  "escalated": false
+}

@@ -1,0 +1,224 @@
+{
+  "run_id": "20261213T104158Z-kt4-live-holdout-r2-48fae65a",
+  "case_id": "h16",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "71334f30e291e829",
+  "instrumentation": "otel_sdk",
+  "trace_id": "2d60816d845c412b8e3adb32db297889",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "944693623afd3f09",
+      "name": "fetch",
+      "parent_span_id": "71334f30e291e829",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.05710008554160595,
+      "duration_ms": 0.049099791795015335,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "a4666560851e188aaf4c75ee3bc6984764f6e78b316bd6295583e1ee12ff1239"
+      },
+      "outputs": {
+        "characters": 637,
+        "html_sha256": "0f1273e715c4e5b6aca6ee0cbc56c170191aa7449bd6b8c1acd050765162b39f"
+      }
+    },
+    {
+      "span_id": "bd48c64dc71427de",
+      "name": "validate",
+      "parent_span_id": "71334f30e291e829",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.1517999917268753,
+      "duration_ms": 0.6955000571906567,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "bccc23b1bfc610c5",
+      "name": "parse",
+      "parent_span_id": "71334f30e291e829",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.8831999730318785,
+      "duration_ms": 0.6476000417023897,
+      "inputs": {},
+      "outputs": {
+        "characters": 236,
+        "text_sha256": "0c2e77a483e3ee7128002a789152e9190a20d696d42e28a79575b1736d052759",
+        "excerpt": "Камертон Альт Камертон Альт Информация об этом артикуле из действующего каталога мастерской. Цена 900 RUB Наличие В наличии Доставка Самовывоз завтра Гарантия Гарантия 12 месяцев Оплата Оплата картой Скидка Без скидки Новости мастерской"
+      }
+    },
+    {
+      "span_id": "cbea88480055ae99",
+      "name": "sqlite.read",
+      "parent_span_id": "71334f30e291e829",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.5684999525547028,
+      "duration_ms": 0.06769993342459202,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "a3e822d01fbf56e1ba3de382a68fca37fdd49e3a7cb1545b5c6c34e606f0f9f4",
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h16",
+          "product_name": "Камертон Альт",
+          "price": "900",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "755bd4126c6e7323",
+      "name": "request.build",
+      "parent_span_id": "71334f30e291e829",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.6705000307410955,
+      "duration_ms": 0.09540002793073654,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "53400a2b26feb9bece8f708d4427bf3abee7c63f7a6b44ac8c921b2dbd751dfd",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "f0f9c546a6bd8125",
+      "name": "context.check",
+      "parent_span_id": "71334f30e291e829",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 248.56300000101328,
+      "duration_ms": 0.05570007488131523,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5494,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9638,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "a1de68bf35839590",
+      "name": "llm.attempt",
+      "parent_span_id": "71334f30e291e829",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 251.10249989666045,
+      "duration_ms": 1866.825900040567,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "1e8d6a175b3efd24d34f466066259ddaf1b095c8840057a091a42c6da68768d9",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1210,
+        "cached_tokens": null,
+        "completion_tokens": 548,
+        "cost_usd": 0.00078838,
+        "pricing_basis": "uncached_upper_bound",
+        "ttft_ms": 1866.1886998452246,
+        "content_sha256": "94b4fe1452fca540b82f4b2d811776ec3afd0f420e00f449591edc9f1c4a80b6"
+      }
+    },
+    {
+      "span_id": "2bb0276993b1edbd",
+      "name": "response.validate",
+      "parent_span_id": "71334f30e291e829",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2117.999800015241,
+      "duration_ms": 0.0896998681128025,
+      "inputs": {
+        "content_sha256": "94b4fe1452fca540b82f4b2d811776ec3afd0f420e00f449591edc9f1c4a80b6"
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": []
+      }
+    },
+    {
+      "span_id": "992f67dfd7687dfa",
+      "name": "decision",
+      "parent_span_id": "71334f30e291e829",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2118.1395000312477,
+      "duration_ms": 0.0554998405277729,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": [],
+        "changes": [],
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h16",
+          "product_name": "Камертон Альт",
+          "price": "900",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "87ef027f96f9f588",
+      "name": "sqlite.write",
+      "parent_span_id": "71334f30e291e829",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 2118.228300008923,
+      "duration_ms": 0.027499860152602196,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:46:34.256372+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 2118.2794999331236,
+  "outcome": "insignificant",
+  "escalated": false,
+  "fixture_sha256": "d367b0cba4ec876c2633c4c5b43f6c2ae1b7bfb68b219cb1abec385aaf53644a"
+}

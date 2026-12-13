@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182857Z-kt4-regression-r1-02c51c33",
+  "case_id": "18",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "0e25abcc19824a7e",
+  "trace_id": "6d1e4427046e4eef93ef408f0c77e202",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "0d1c44a433184143",
+      "name": "html.diff",
+      "parent_span_id": "0e25abcc19824a7e",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.007999828085303307,
+      "duration_ms": 0.02459995448589325,
+      "inputs": {
+        "previous_sha256": "be21f071fffe9cc9b810efcfa379a7709c940acefa5c417025e4fed39b933e23",
+        "current_sha256": "2b75a623714471fca98b86981c4068fcbc3cb86c3f7e28ec91590414465622fd",
+        "first_difference": 0,
+        "previous_excerpt": "<!doctype html><html><head><title>Тестовый товар 18</title></head",
+        "current_excerpt": "[Cloudflare: Проверка браузера...]"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:57.913106+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.035599805414676666,
+  "outcome": "significant",
+  "escalated": false
+}

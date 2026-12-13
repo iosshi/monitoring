@@ -1,0 +1,37 @@
+{
+  "trace_id": "34c7172f23e0470db94795199d13c79a",
+  "attempts": [],
+  "url": "https://shop-n.ru/tovar/80",
+  "product_description": "Тестовый товар 80",
+  "significance_criteria": [
+    "Изменение цены на 5% и более считается значимым",
+    "Изменение наличия и условий продажи считается значимым"
+  ],
+  "persist": false,
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "previous_snapshot": {
+    "source_url": "https://shop-n.ru/tovar/80",
+    "product_name": "Тестовый товар 80",
+    "price": "890",
+    "currency": "RUB",
+    "discount": null,
+    "availability": null,
+    "delivery_conditions": null,
+    "payment_conditions": null,
+    "warranty_conditions": null
+  },
+  "html": "",
+  "error_type": "RuntimeError",
+  "final_snapshot": {
+    "source_url": "https://shop-n.ru/tovar/80",
+    "product_name": "Тестовый товар 80",
+    "price": "890",
+    "currency": "RUB",
+    "discount": null,
+    "availability": null,
+    "delivery_conditions": null,
+    "payment_conditions": null,
+    "warranty_conditions": null
+  }
+}

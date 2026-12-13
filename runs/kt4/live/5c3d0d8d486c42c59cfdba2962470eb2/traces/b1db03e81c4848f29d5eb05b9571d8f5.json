@@ -1,0 +1,235 @@
+{
+  "run_id": "20261213T103611Z-kt4-live-holdout-r1-9d25ec02",
+  "case_id": "h12",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "6ec804b6066d7b59",
+  "instrumentation": "otel_sdk",
+  "trace_id": "b1db03e81c4848f29d5eb05b9571d8f5",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "15a82699a38d7ffd",
+      "name": "fetch",
+      "parent_span_id": "6ec804b6066d7b59",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.06810016930103302,
+      "duration_ms": 0.04329998046159744,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "77ac1d59499dd596b7ccb914e4899cfc7caaf8f632b29b3683dd6c0fb03b0f50"
+      },
+      "outputs": {
+        "characters": 643,
+        "html_sha256": "41dbd134e2ca0ac69e1d9660098025e9bf75241228895da5b213912538fac70d"
+      }
+    },
+    {
+      "span_id": "abf6ef88e2dbb44a",
+      "name": "validate",
+      "parent_span_id": "6ec804b6066d7b59",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.1533001195639372,
+      "duration_ms": 0.6560999900102615,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "81a8296f1281d0e5",
+      "name": "parse",
+      "parent_span_id": "6ec804b6066d7b59",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.8418001234531403,
+      "duration_ms": 0.6029000505805016,
+      "inputs": {},
+      "outputs": {
+        "characters": 248,
+        "text_sha256": "ce01c17e7e65aa1401964809a2fe3c177da2588a0d2d25a3167f72d78caf684b",
+        "excerpt": "Штатив Кедр Штатив Кедр Информация об этом артикуле из действующего каталога мастерской. Цена: 5400 RUB Наличие: В наличии Доставка: Самовывоз через пять дней Гарантия: Гарантия 12 месяцев Оплата: Оплата картой Скидка: Без скидки Новости мастерской"
+      }
+    },
+    {
+      "span_id": "45815de5604f5088",
+      "name": "sqlite.read",
+      "parent_span_id": "6ec804b6066d7b59",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.4798999764025211,
+      "duration_ms": 0.06170012056827545,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "2e0ddcfdce325d748b8519a3a5a59153ad9dc8a7632d049a68f4ca5452f9d70c",
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h12",
+          "product_name": "Штатив Кедр",
+          "price": "5400",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "36eed589a59ed532",
+      "name": "request.build",
+      "parent_span_id": "6ec804b6066d7b59",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.573400106281042,
+      "duration_ms": 0.08899997919797897,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "24d820faea44fa8309b0307b6fe05fac9d743e76596ed4122c47cd71069da07a",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "b91d4e226d9cf2cc",
+      "name": "context.check",
+      "parent_span_id": "6ec804b6066d7b59",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 218.04530010558665,
+      "duration_ms": 0.05619996227324009,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5498,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9642,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "a7a9d1b8e0dab822",
+      "name": "llm.attempt",
+      "parent_span_id": "6ec804b6066d7b59",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 220.36200016736984,
+      "duration_ms": 2114.4579998217523,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "85f13277d5063eb54fa0d8e0f4db4c5771b4baccd0f9a500e804ed6991c85f14",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1221,
+        "cached_tokens": null,
+        "completion_tokens": 734,
+        "cost_usd": 0.0009240699999999999,
+        "pricing_basis": "uncached_upper_bound",
+        "ttft_ms": 2113.902300130576,
+        "content_sha256": "174ba2822a3a33ea6c4c04ef5b1698558e7cca308bbdd1c3e28565624bd6f785"
+      }
+    },
+    {
+      "span_id": "0f1bcc353fd43e71",
+      "name": "response.validate",
+      "parent_span_id": "6ec804b6066d7b59",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2334.894400089979,
+      "duration_ms": 0.09400001727044582,
+      "inputs": {
+        "content_sha256": "174ba2822a3a33ea6c4c04ef5b1698558e7cca308bbdd1c3e28565624bd6f785"
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "delivery_conditions"
+        ]
+      }
+    },
+    {
+      "span_id": "7f573fccbdb0c95f",
+      "name": "decision",
+      "parent_span_id": "6ec804b6066d7b59",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2335.0390000268817,
+      "duration_ms": 0.05570007488131523,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "delivery_conditions"
+        ],
+        "changes": [
+          {
+            "field": "delivery_conditions",
+            "old_value": "Самовывоз завтра",
+            "new_value": "Самовывоз через пять дней",
+            "explanation": "Изменилось условие доставки: с 'Самовывоз завтра' на 'Самовывоз через пять дней', что относится к условиям продажи, следовательно изменение считается значимым."
+          }
+        ],
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h12",
+          "product_name": "Штатив Кедр",
+          "price": "5400",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз через пять дней",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "a3d926acfee09765",
+      "name": "sqlite.write",
+      "parent_span_id": "6ec804b6066d7b59",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 2335.1318000350147,
+      "duration_ms": 0.02719997428357601,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:39:37.767083+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 2335.1828001905233,
+  "outcome": "significant",
+  "escalated": false,
+  "fixture_sha256": "bb33f284ed7901a64f07e4526a5d72334dd4edc509cade4b07db38756c41793b"
+}

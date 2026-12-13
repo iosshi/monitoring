@@ -1,0 +1,224 @@
+{
+  "run_id": "20261212T170401Z-kt4-live-regression-r2-54ddcd32",
+  "case_id": "59",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "4cce032a32cb17fd",
+  "instrumentation": "otel_sdk",
+  "trace_id": "b93daa01065d4fea8abba7cf97e3dd34",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "8584b5bd9fea6f3f",
+      "name": "fetch",
+      "parent_span_id": "4cce032a32cb17fd",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.05340017378330231,
+      "duration_ms": 0.044999876990914345,
+      "inputs": {
+        "host": "shop-j.ru",
+        "url_hash": "66d3d6d258b5393f2b138990bc0e0d764c3f26c69583dfab1dce25a6835060e8"
+      },
+      "outputs": {
+        "characters": 329,
+        "html_sha256": "cdb9b5f9d4891cf3508d79ea2b7d243217274102ae428f13adc4280f8191442f"
+      }
+    },
+    {
+      "span_id": "d1c334a2193ab2ca",
+      "name": "validate",
+      "parent_span_id": "4cce032a32cb17fd",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.14290004037320614,
+      "duration_ms": 0.43169991113245487,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "373737053c9b5056",
+      "name": "parse",
+      "parent_span_id": "4cce032a32cb17fd",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.6083999760448933,
+      "duration_ms": 0.3624001983553171,
+      "inputs": {},
+      "outputs": {
+        "characters": 218,
+        "text_sha256": "a1b6196207559199834f6096bbc603fb71489067b95cc344cf303311cbbe70f8",
+        "excerpt": "Тестовый товар 59 Рейтинг 4.6 Справочная карточка содержит сведения об артикуле из каталога. Справочная карточка содержит сведения об артикуле из каталога. Справочная карточка содержит сведения об артикуле из каталога."
+      }
+    },
+    {
+      "span_id": "e7598720b7faf636",
+      "name": "sqlite.read",
+      "parent_span_id": "4cce032a32cb17fd",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.006399979814887,
+      "duration_ms": 0.06120000034570694,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "6df87c018d9454e7f9c1f946cb4a468d4865997adcef4198b6f96b45f3662da0",
+        "snapshot": {
+          "source_url": "https://shop-j.ru/tovar/59",
+          "product_name": "Тестовый товар 59",
+          "price": null,
+          "currency": null,
+          "discount": null,
+          "availability": null,
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      }
+    },
+    {
+      "span_id": "45e4ffd11af38f0e",
+      "name": "request.build",
+      "parent_span_id": "4cce032a32cb17fd",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.0985999833792448,
+      "duration_ms": 0.08759996853768826,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "f49eb5948e5a3ee20360e9b380f7e5de6211b5f72c4ce5db598be9fa117e9e0d",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "da4359eb22caaed0",
+      "name": "context.check",
+      "parent_span_id": "4cce032a32cb17fd",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 222.49349998310208,
+      "duration_ms": 0.05630007945001125,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5330,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9474,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "91ccec374883b854",
+      "name": "llm.attempt",
+      "parent_span_id": "4cce032a32cb17fd",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 225.41670012287796,
+      "duration_ms": 1652.0730999764055,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "f1fb606addb18197936df5210a32402b80775ed4a7f92749da893fbdd41e2415",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1180,
+        "cached_tokens": 768,
+        "completion_tokens": 357,
+        "cost_usd": 0.00051999,
+        "pricing_basis": "usage_breakdown",
+        "ttft_ms": 1651.5198000706732,
+        "content_sha256": "26317a32ead886df63ceda6b6ceca754ce08cd83dcae5276df82b93fdb361cd0"
+      }
+    },
+    {
+      "span_id": "7ea467b196dd26d6",
+      "name": "response.validate",
+      "parent_span_id": "4cce032a32cb17fd",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1877.5605000555515,
+      "duration_ms": 0.1395998988300562,
+      "inputs": {
+        "content_sha256": "26317a32ead886df63ceda6b6ceca754ce08cd83dcae5276df82b93fdb361cd0"
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": []
+      }
+    },
+    {
+      "span_id": "3615b8644d98dc88",
+      "name": "decision",
+      "parent_span_id": "4cce032a32cb17fd",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1877.7532000094652,
+      "duration_ms": 0.05070003680884838,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": [],
+        "changes": [],
+        "snapshot": {
+          "source_url": "https://shop-j.ru/tovar/59",
+          "product_name": "Тестовый товар 59",
+          "price": null,
+          "currency": null,
+          "discount": null,
+          "availability": null,
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      }
+    },
+    {
+      "span_id": "61b0dcaefa5e6d38",
+      "name": "sqlite.write",
+      "parent_span_id": "4cce032a32cb17fd",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1877.8371000662446,
+      "duration_ms": 0.026700086891651154,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-12T17:19:56.666138+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 1877.8874999843538,
+  "outcome": "insignificant",
+  "escalated": false,
+  "fixture_sha256": "d76d01282f328a033018faed607bc34987d98182b2057082eaf81584f55cfb21"
+}

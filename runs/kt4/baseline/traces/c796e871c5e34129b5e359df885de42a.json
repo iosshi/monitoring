@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182858Z-kt4-regression-r2-0f3ef4c8",
+  "case_id": "42",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "bfb2f59e841449d8",
+  "trace_id": "c796e871c5e34129b5e359df885de42a",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "58906ccaee8a4a13",
+      "name": "html.diff",
+      "parent_span_id": "bfb2f59e841449d8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.00900006853044033,
+      "duration_ms": 0.03629992716014385,
+      "inputs": {
+        "previous_sha256": "18cd60fe4e2ce6fe42a968e0d1df37902fe7aac2c265a5b8b27cd37288f9ffdd",
+        "current_sha256": "bd5eaef7f1e84a4f013f96e58ad6933f3e909c0064c343d06e13790d098fd4b3",
+        "first_difference": 91,
+        "previous_excerpt": "le></head><body><main><div>Возврат 30 дней</div></main><section>Справочная карточка содержит сведени",
+        "current_excerpt": "le></head><body><main><div>Возврат 14 дней</div></main><section>Справочная карточка содержит сведени"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:58.070451+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.04879990592598915,
+  "outcome": "significant",
+  "escalated": false
+}

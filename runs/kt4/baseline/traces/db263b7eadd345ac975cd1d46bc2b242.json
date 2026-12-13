@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182858Z-kt4-regression-r2-0f3ef4c8",
+  "case_id": "29",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "364d1562b83e4455",
+  "trace_id": "db263b7eadd345ac975cd1d46bc2b242",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "41941be24b4b435b",
+      "name": "html.diff",
+      "parent_span_id": "364d1562b83e4455",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.008400063961744308,
+      "duration_ms": 0.035499921068549156,
+      "inputs": {
+        "previous_sha256": "12f13718beab209d45d4cc5981cab88bba2c5073ab27f47954b9d7cd6e3b135b",
+        "current_sha256": "89691ca4fc0dbb5351adb53dbd937f165c36cc5a9bb7bc72efdeb62c6ac765b6",
+        "first_difference": 110,
+        "previous_excerpt": "in><div>Цена: 1299 руб. Акция до 1 ноября</div></main><section>Справочная карточка содержит сведения",
+        "current_excerpt": "in><div>Цена: 1299 руб. Акция до 1 декабря</div></main><section>Справочная карточка содержит сведени"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:58.053103+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.04720012657344341,
+  "outcome": "significant",
+  "escalated": false
+}

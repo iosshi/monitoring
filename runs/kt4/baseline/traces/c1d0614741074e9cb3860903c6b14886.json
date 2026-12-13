@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182857Z-kt4-holdout-r1-11ec0623",
+  "case_id": "h20",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "aaa680b70a52432c",
+  "trace_id": "c1d0614741074e9cb3860903c6b14886",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "c505cb0fdc114d78",
+      "name": "html.diff",
+      "parent_span_id": "aaa680b70a52432c",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.010799849405884743,
+      "duration_ms": 0.034400029107928276,
+      "inputs": {
+        "previous_sha256": "896be6452cfa5b396e4a381dcefd2c407a11f1793f93a6a48829b890b31b6ccf",
+        "current_sha256": "1bcda5f996cde6771200766c53d1fa9672f9e0e044b43b40b2c398b5e7b90cb7",
+        "first_difference": 1,
+        "previous_excerpt": "<!doctype html><html><head><title>Флейта Лад</title></head><body c",
+        "current_excerpt": "<title>Access denied</title><p>Request blocked</p>"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:57.913106+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.04950002767145634,
+  "outcome": "significant",
+  "escalated": false
+}

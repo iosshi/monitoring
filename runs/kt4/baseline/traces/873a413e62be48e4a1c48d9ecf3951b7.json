@@ -1,0 +1,41 @@
+{
+  "run_id": "20261211T182858Z-kt4-regression-r2-0f3ef4c8",
+  "case_id": "43",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 2,
+  "schema_version": 1,
+  "root_span_id": "04099240724147d1",
+  "trace_id": "873a413e62be48e4a1c48d9ecf3951b7",
+  "mode": "baseline",
+  "spans": [
+    {
+      "span_id": "b992830bfe354d70",
+      "name": "html.diff",
+      "parent_span_id": "04099240724147d1",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.009100185707211494,
+      "duration_ms": 0.032899901270866394,
+      "inputs": {
+        "previous_sha256": "4ed8a6d4ad183654ed25e61dde138cf778a8e963568419e2db2833b7a5058f24",
+        "current_sha256": "cd08e682d91e2537528656e0a0770e473a438f8ea289421ac7f7a5a445ca953c",
+        "first_difference": 92,
+        "previous_excerpt": "e></head><body><main><div>Гарантия 1 год</div></main><section>Справочная карточка содержит сведения ",
+        "current_excerpt": "e></head><body><main><div>Гарантия 2 года</div></main><section>Справочная карточка содержит сведения"
+      },
+      "outputs": {
+        "changed": true,
+        "status": "significant",
+        "model_calls": 0,
+        "cost_usd": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-11T18:28:58.071479+00:00",
+  "max_steps": 3,
+  "timeout_seconds": 60,
+  "duration_ms": 0.04630000330507755,
+  "outcome": "significant",
+  "escalated": false
+}

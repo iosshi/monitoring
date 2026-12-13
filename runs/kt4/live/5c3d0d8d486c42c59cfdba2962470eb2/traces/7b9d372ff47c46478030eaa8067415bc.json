@@ -1,0 +1,224 @@
+{
+  "run_id": "20261213T103611Z-kt4-live-holdout-r1-9d25ec02",
+  "case_id": "h17",
+  "split": "holdout",
+  "batch_id": null,
+  "repeat": 1,
+  "schema_version": 1,
+  "root_span_id": "ec672e75a2b7a2a1",
+  "instrumentation": "otel_sdk",
+  "trace_id": "7b9d372ff47c46478030eaa8067415bc",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "ebebb01f576ba051",
+      "name": "fetch",
+      "parent_span_id": "ec672e75a2b7a2a1",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.07179984822869301,
+      "duration_ms": 0.04549999721348286,
+      "inputs": {
+        "host": "mastercatalog.test",
+        "url_hash": "3f3df7bef1dccbe4a79e0c6f2d77964c4e6ed702c753ad6896063829828789a5"
+      },
+      "outputs": {
+        "characters": 693,
+        "html_sha256": "a4747a61544364d95db176a6e653d2db35e46448bd9a5ee9e4d75ffa781e1a0e"
+      }
+    },
+    {
+      "span_id": "da39de88b6bdad6e",
+      "name": "validate",
+      "parent_span_id": "ec672e75a2b7a2a1",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.1629998441785574,
+      "duration_ms": 0.7829000242054462,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "d9cbe844c71f816f",
+      "name": "parse",
+      "parent_span_id": "ec672e75a2b7a2a1",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.9804998990148306,
+      "duration_ms": 0.8332000579684973,
+      "inputs": {},
+      "outputs": {
+        "characters": 233,
+        "text_sha256": "bc255b2937c9cfdb6b0ad8489be1c0319ddaa73ff21fb5c3397cca4ce1586f5f",
+        "excerpt": "Пюпитр Нота Пюпитр Нота Информация об этом артикуле из действующего каталога мастерской. Цена 1850 RUB Наличие В наличии Доставка Самовывоз завтра Гарантия Гарантия 12 месяцев Оплата Оплата картой Скидка Без скидки Новости мастерской"
+      }
+    },
+    {
+      "span_id": "21c632c45a630b9c",
+      "name": "sqlite.read",
+      "parent_span_id": "ec672e75a2b7a2a1",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.8578998278826475,
+      "duration_ms": 0.09970017708837986,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "023e0da9a894b070bbcff9eba4b125962db44f562c8fcd4896ccef08bd326248",
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h17",
+          "product_name": "Пюпитр Нота",
+          "price": "1850",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "4737993f693c0592",
+      "name": "request.build",
+      "parent_span_id": "ec672e75a2b7a2a1",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2.010699827224016,
+      "duration_ms": 0.13770000077784061,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "e8dbe8fade1271b25847ff6ec1cf2747b1c247ebe0f5660342265f2b039c6e7a",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "c647f2deeecbe988",
+      "name": "context.check",
+      "parent_span_id": "ec672e75a2b7a2a1",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 237.85549984313548,
+      "duration_ms": 0.05819997750222683,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5476,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9620,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "9ab8674a63ddeeee",
+      "name": "llm.attempt",
+      "parent_span_id": "ec672e75a2b7a2a1",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 241.5207999292761,
+      "duration_ms": 1462.5092998612672,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "30bd696f786aca285dbb407a8bcacd242d0faec5b81958b4d405e92d91e13125",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1218,
+        "cached_tokens": null,
+        "completion_tokens": 478,
+        "cost_usd": 0.00074132,
+        "pricing_basis": "uncached_upper_bound",
+        "ttft_ms": 1461.7165001109242,
+        "content_sha256": "c4c0ce46fa728900c24b6d2961787bc71453f729bbc8f196627dbf6afc6aa4fc"
+      }
+    },
+    {
+      "span_id": "9bea554dffefd0e3",
+      "name": "response.validate",
+      "parent_span_id": "ec672e75a2b7a2a1",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1704.1129998397082,
+      "duration_ms": 0.10629999451339245,
+      "inputs": {
+        "content_sha256": "c4c0ce46fa728900c24b6d2961787bc71453f729bbc8f196627dbf6afc6aa4fc"
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": []
+      }
+    },
+    {
+      "span_id": "038570f7e80c6322",
+      "name": "decision",
+      "parent_span_id": "ec672e75a2b7a2a1",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1704.2755999136716,
+      "duration_ms": 0.0638000201433897,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": [],
+        "changes": [],
+        "snapshot": {
+          "source_url": "https://mastercatalog.test/collection/h17",
+          "product_name": "Пюпитр Нота",
+          "price": "1850",
+          "currency": "RUB",
+          "discount": "Без скидки",
+          "availability": "В наличии",
+          "delivery_conditions": "Самовывоз завтра",
+          "payment_conditions": "Оплата картой",
+          "warranty_conditions": "Гарантия 12 месяцев"
+        }
+      }
+    },
+    {
+      "span_id": "98140f46d2433557",
+      "name": "sqlite.write",
+      "parent_span_id": "ec672e75a2b7a2a1",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1704.385999822989,
+      "duration_ms": 0.04409998655319214,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T10:41:04.994944+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 1704.4692998751998,
+  "outcome": "insignificant",
+  "escalated": false,
+  "fixture_sha256": "50abe8fb62b511a6d810dcb0cfaf524be2bb3ebcbe1c57a75c1ef3ee17891c07"
+}

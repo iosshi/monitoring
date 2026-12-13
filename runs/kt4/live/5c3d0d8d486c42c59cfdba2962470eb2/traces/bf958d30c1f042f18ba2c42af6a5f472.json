@@ -1,0 +1,235 @@
+{
+  "run_id": "20261213T130652Z-kt4-live-regression-r3-10143ef3",
+  "case_id": "43",
+  "split": "regression",
+  "batch_id": null,
+  "repeat": 3,
+  "schema_version": 1,
+  "root_span_id": "d83f37425783f736",
+  "instrumentation": "otel_sdk",
+  "trace_id": "bf958d30c1f042f18ba2c42af6a5f472",
+  "mode": "eval",
+  "spans": [
+    {
+      "span_id": "c1e8c3d7765e5398",
+      "name": "fetch",
+      "parent_span_id": "d83f37425783f736",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.08169980719685555,
+      "duration_ms": 0.059999991208314896,
+      "inputs": {
+        "host": "shop-i.ru",
+        "url_hash": "c7a628376dbb4c263e5257b3fb83d1a8e29002ecd24b095eb835ba3b82603c18"
+      },
+      "outputs": {
+        "characters": 333,
+        "html_sha256": "cd08e682d91e2537528656e0a0770e473a438f8ea289421ac7f7a5a445ca953c"
+      }
+    },
+    {
+      "span_id": "05317e9a7adb153a",
+      "name": "validate",
+      "parent_span_id": "d83f37425783f736",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.1887998078018427,
+      "duration_ms": 0.4232001956552267,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "3fd4cca822f03bd1",
+      "name": "parse",
+      "parent_span_id": "d83f37425783f736",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.6536999717354774,
+      "duration_ms": 0.33989991061389446,
+      "inputs": {},
+      "outputs": {
+        "characters": 222,
+        "text_sha256": "2b32591441f94ff25830a3376db94f7f94c27213368cc2fec8b89b5eb882d124",
+        "excerpt": "Тестовый товар 43 Гарантия 2 года Справочная карточка содержит сведения об артикуле из каталога. Справочная карточка содержит сведения об артикуле из каталога. Справочная карточка содержит сведения об артикуле из каталога."
+      }
+    },
+    {
+      "span_id": "dc9cff8564433564",
+      "name": "sqlite.read",
+      "parent_span_id": "d83f37425783f736",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1.031199935823679,
+      "duration_ms": 0.06509991362690926,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "fixture",
+        "snapshot_sha256": "584b2e7256bfb11af1b4072d4561ea7a2936b7072fe21c724eced68266a623f5",
+        "snapshot": {
+          "source_url": "https://shop-i.ru/tovar/43",
+          "product_name": "Тестовый товар 43",
+          "price": null,
+          "currency": null,
+          "discount": null,
+          "availability": null,
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": "гарантия 1 год"
+        }
+      }
+    },
+    {
+      "span_id": "f21aa228324f620d",
+      "name": "request.build",
+      "parent_span_id": "d83f37425783f736",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.131199998781085,
+      "duration_ms": 0.09539979510009289,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "95e17705becbba6da4b0e40e7bc08813ef7f64a073832edd789d17f50b16cdb3",
+        "criteria": [
+          "Изменение цены на 5% и более считается значимым",
+          "Изменение наличия и условий продажи считается значимым"
+        ]
+      }
+    },
+    {
+      "span_id": "51db0df39395cfb0",
+      "name": "context.check",
+      "parent_span_id": "d83f37425783f736",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 228.36649999953806,
+      "duration_ms": 0.06420002318918705,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 5362,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 9506,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "068bbad88c2c0fa3",
+      "name": "llm.attempt",
+      "parent_span_id": "d83f37425783f736",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 238.5331999976188,
+      "duration_ms": 1709.9605000112206,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "2b44bdef2b9a901ab2428bffd24bc51976c5c62d7ce2275fe288d6120dffdc9b",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1186,
+        "cached_tokens": 768,
+        "completion_tokens": 614,
+        "cost_usd": 0.0007044400000000001,
+        "pricing_basis": "usage_breakdown",
+        "ttft_ms": 1708.7322999723256,
+        "content_sha256": "f3c35b8659366e8beb1f99f2564d5eb1741950a24b7374e786860202761c4e6c"
+      }
+    },
+    {
+      "span_id": "0ab4621d8bd70597",
+      "name": "response.validate",
+      "parent_span_id": "d83f37425783f736",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1948.5692998860031,
+      "duration_ms": 0.0879000872373581,
+      "inputs": {
+        "content_sha256": "f3c35b8659366e8beb1f99f2564d5eb1741950a24b7374e786860202761c4e6c"
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "warranty_conditions"
+        ]
+      }
+    },
+    {
+      "span_id": "621900572e766188",
+      "name": "decision",
+      "parent_span_id": "d83f37425783f736",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1948.7083000130951,
+      "duration_ms": 0.05449983291327953,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "warranty_conditions"
+        ],
+        "changes": [
+          {
+            "field": "warranty_conditions",
+            "old_value": "гарантия 1 год",
+            "new_value": "Гарантия 2 года",
+            "explanation": "Увеличена гарантия с 1 года до 2 лет, что относится к условиям продажи, поэтому изменение считается значимым."
+          }
+        ],
+        "snapshot": {
+          "source_url": "https://shop-i.ru/tovar/43",
+          "product_name": "Тестовый товар 43",
+          "price": null,
+          "currency": null,
+          "discount": null,
+          "availability": null,
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": "Гарантия 2 года"
+        }
+      }
+    },
+    {
+      "span_id": "3e7a520d91a087b2",
+      "name": "sqlite.write",
+      "parent_span_id": "d83f37425783f736",
+      "kind": "tool",
+      "status": "skipped",
+      "offset_ms": 1948.7991000059992,
+      "duration_ms": 0.04859990440309048,
+      "inputs": {},
+      "outputs": {
+        "written": false
+      }
+    }
+  ],
+  "started_at": "2026-12-13T13:18:10.456944+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 1948.872399982065,
+  "outcome": "significant",
+  "escalated": false,
+  "fixture_sha256": "02f79838b73ebf4c7bbe7b2e5595cf4e653f408b7e897452e114b7ffbc164459"
+}

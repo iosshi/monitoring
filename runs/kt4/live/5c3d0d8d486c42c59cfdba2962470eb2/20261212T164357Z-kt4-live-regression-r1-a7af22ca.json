@@ -1,0 +1,3738 @@
+{
+  "metadata": {
+    "harness_version": "2.0.0",
+    "code": {
+      "git_head": "9db963e509988a95847f52b3c642dd4cccad6492",
+      "source_sha256": {
+        "src/evaluation/harness.py": "339999d28c958e653ddbf993741ed0fa59064851ac361fc161fb006f944c5875",
+        "src/pipeline.py": "397e4ee051b225150d0b9c037b1849aa6e49933a69baf045ee91a95a71b1c3aa",
+        "src/extraction/llm_client.py": "7b91ca45f34a3489ba8bc43ebacff337cc1c7a5e7fe23f2ae61a648d0fee6194",
+        "src/extraction/prompts.py": "e43bb599a12a762605d0522c3d9a86f835841ff3ff71b8b667e72158450accf1",
+        "src/extraction/schemas.py": "6d39b64bc58fe4bcae80a6879863e1764e675bfffdcc69a107230c7d2c42aa6b",
+        "src/observability/model_usage.py": "85b2b745c4c6b2bb6739700090043a830dd37a8bd179aa81da29f42aff4f1cae",
+        "src/observability/trace.py": "d67759712ece24027de449317922b1d07b14241c8f8f31a33645e0e94979f652",
+        "src/extraction/parser.py": "9aa6006bfc621478d6bc394ec8536726379c09b83a2e08fbe84147fe8ee97772",
+        "src/ingestion/page_validator.py": "57ec4e97bdc56674f10d4be33cb46f196523d162c4cdede139e2ac44c3b601f8"
+      }
+    },
+    "eval_file": "kt4_regression.jsonl",
+    "eval_sha256": "97bc0db59eb228052a6a2baec115c89d061c8e677d3564e80aed9ec0866364f5",
+    "model": "openai/gpt-oss-120b",
+    "system_prompt_sha256": "4282f8f03d1a2419d4b1a40b858838a901224751c518874c9386d67cb196be83",
+    "temperature": 0,
+    "seed": null,
+    "run_id": "20261212T164357Z-kt4-live-regression-r1-a7af22ca",
+    "split": "regression",
+    "repeat": 1,
+    "label": "kt4-live",
+    "started_at": "2026-12-12T16:43:57.806078+00:00",
+    "case_ids": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25",
+      "26",
+      "27",
+      "28",
+      "29",
+      "30",
+      "31",
+      "32",
+      "33",
+      "34",
+      "35",
+      "36",
+      "37",
+      "38",
+      "39",
+      "40",
+      "41",
+      "42",
+      "43",
+      "44",
+      "45",
+      "46",
+      "47",
+      "48",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "54",
+      "55",
+      "56",
+      "57",
+      "58",
+      "59",
+      "60",
+      "61",
+      "62",
+      "63",
+      "64",
+      "65",
+      "66",
+      "67",
+      "68",
+      "69",
+      "70",
+      "71",
+      "72",
+      "73",
+      "74",
+      "75",
+      "76",
+      "77",
+      "78",
+      "79",
+      "80"
+    ],
+    "mode": "live",
+    "dependencies": {
+      "scikit-learn": "1.10.0",
+      "pydantic": "2.14.2",
+      "openai": "3.42.1",
+      "beautifulsoup4": "4.15.0"
+    },
+    "request_interval_seconds": 15.0,
+    "wall_seconds": 1203.9100367000792
+  },
+  "baseline": {
+    "metrics": {
+      "change_detection": {
+        "precision": 0.5625,
+        "recall": 1.0,
+        "true_positive": 45,
+        "false_positive": 35,
+        "false_negative": 0,
+        "true_negative": 0
+      },
+      "significance_classification": {
+        "precision": 0.4875,
+        "recall": 1.0,
+        "true_positive": 39,
+        "false_positive": 41,
+        "false_negative": 0,
+        "true_negative": 0
+      },
+      "status_accuracy": 0.4875,
+      "field_exact_match_rate": null
+    },
+    "run": {
+      "examples": 80,
+      "elapsed_seconds": 0.1346241009887308,
+      "model_calls": 0,
+      "known_cost_usd": 0.0
+    },
+    "examples": [
+      {
+        "id": "01",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "d10aa95fc0594066a683a1e16b59d4cf",
+        "elapsed_seconds": 0.04541900008916855,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (-7.7%)",
+        "previous_sha256": "6168da14bc5103bf0217a982b28b6990a8ee3c3b610a5f047d4ee416eef15bc0",
+        "current_sha256": "4666737d05c060de1c95b9d1bccc7e687586f551569239ecc710869004ac6971",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "02",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "9277ac1a0dc742c09457efe46b281175",
+        "elapsed_seconds": 0.001017899950966239,
+        "source_expected": "noise",
+        "note": "незначительное изменение цены (-0.07%)",
+        "previous_sha256": "fbd8f88a77991ef6cf798239750b0b251a3f3ee0b1c2d4bff22b772b111ca642",
+        "current_sha256": "cdf786918acabbf2541bee6afdb098c9b0c5d26e325c49974bced6f57caad1a5",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "03",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "29151e6e4c994841b889007f3e59a830",
+        "elapsed_seconds": 0.0010371999815106392,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (+8.3%)",
+        "previous_sha256": "04f04dbf683834381f71b7af91ce22296946a5558ce11358047ee634adb69393",
+        "current_sha256": "a5d071627d7ae18caf17b51490ef634d46bd52d4b99218c04cd4f87b95a805a5",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "04",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "d18124b3ed864bbb8d29d1da71c4ee3c",
+        "elapsed_seconds": 0.0010133001487702131,
+        "source_expected": "significant",
+        "note": "изменение наличия",
+        "previous_sha256": "a003ac2cfb6a9648eea1be95e0d8db8c35d8acfa16496535136d0d98c67f5e00",
+        "current_sha256": "48e1afb7bb2f939ce52735f16c1d28de012fb296d2d70c44905750005bab2073",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "05",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "68bc35f9b3554cc1a314145cf356388b",
+        "elapsed_seconds": 0.0010719001293182373,
+        "source_expected": "significant",
+        "note": "изменение наличия",
+        "previous_sha256": "56754591ad2f4748ecf089e6839b94d23cc1ce32b1d9422b7e22ef3abcfc98de",
+        "current_sha256": "8fd471e755688b04dae46404769ff30b87030ba0b8f9cf8d8a7ee640de79e810",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "06",
+        "expected_status": "significant",
+        "expected_fields": [
+          "delivery_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "c5db2436403a4921b889a25338574cad",
+        "elapsed_seconds": 0.0013806999195367098,
+        "source_expected": "significant",
+        "note": "изменение условий доставки",
+        "previous_sha256": "e67556948a951b4d36f7d91eebff46ecdc0a37d965d37e4ece90c824c2d45c61",
+        "current_sha256": "8cc35cae84899ace05aae385968f27c7fbf12fde97200a0899af64cf030614fc",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "07",
+        "expected_status": "significant",
+        "expected_fields": [
+          "return_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "d720fa216fd641ef8d89ce1b78e18f7e",
+        "elapsed_seconds": 0.0012153000570833683,
+        "source_expected": "significant",
+        "note": "изменение условий возврата",
+        "previous_sha256": "5962c70318d589658a2c77c48f0a00f092cf6c2433717130528a18cadd4fccbc",
+        "current_sha256": "f15efb2fff1e80f62c6aa135d5fe7d769434a681a1b64545ac03526d1b29139d",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "08",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "75e40b33a45a4dc5802a6d672861a828",
+        "elapsed_seconds": 0.001078000059351325,
+        "source_expected": "noise",
+        "note": "изменение в структуре сайта (баннер), цена та же",
+        "previous_sha256": "c2378556ecace008113df8c908aa40025115ad2f2f889f5aeeb3e824045bfea8",
+        "current_sha256": "7fec47c78511fab37bfe46877cd3934d9b6d44c437fcc961fbdad580715c8522",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "09",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "1639892c01514f71b2d5f6b8c239d59f",
+        "elapsed_seconds": 0.0009544000495225191,
+        "source_expected": "noise",
+        "note": "изменение в структуре сайта (отзывы)",
+        "previous_sha256": "17b952d1b762f319093eaa3975144941f240c0fff101c4e5343bc56f92fbd950",
+        "current_sha256": "e20c95dd0129cb3466054a9d48b7e6534be78d4012782791da036cfbdc106700",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "10",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "65628b46a3754d3cb52708c332e94595",
+        "elapsed_seconds": 0.0009391999337822199,
+        "source_expected": "noise",
+        "note": "изменение в структуре сайта (блок рекомендаций)",
+        "previous_sha256": "87c9fdde982b7f62ab0df38d6503bc29f08723ca014f5c31c732aa0b1f8a404b",
+        "current_sha256": "697d654b31aab231647ac29639879a4d5c84f919f97f6e461d1328032042ca85",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "11",
+        "expected_status": "significant",
+        "expected_fields": [
+          "discount"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "4de246451254401a983f54d541e43614",
+        "elapsed_seconds": 0.0028952001594007015,
+        "source_expected": "significant",
+        "note": "изменение условий акции (появилась скидка)",
+        "previous_sha256": "73564d6eb74206e557f4c395dd88666ad5dd34ba01049ec600af020f85a2938e",
+        "current_sha256": "8eef5f892542de3e97d6c8fba875c678c976b6d6ff271a09af3af53aebd426a6",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "12",
+        "expected_status": "significant",
+        "expected_fields": [
+          "discount"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "0dade68728d94d9dbb779e2396e687cd",
+        "elapsed_seconds": 0.001186099834740162,
+        "source_expected": "significant",
+        "note": "изменение условий акции (скидка убрана)",
+        "previous_sha256": "6fe1c61db9e098150b903ea99a1d9e1e1265563df87937acc5184bb1b0886856",
+        "current_sha256": "f21152ff087c08e3fbb83d9e388268521d147fb3521076920f1cc23af9729a90",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "13",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "5baf4e8dd87c4ad396a597c77154b879",
+        "elapsed_seconds": 0.001249099848791957,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна",
+        "previous_sha256": "138f74b1fe51cd43b1a6dd2e798a18a804a224d067f8b05a1beabd9db8ab10b5",
+        "current_sha256": "bab9bdaeb2c7374416c0968eaf121c6af0922d43a5f98ca05e107e89fc401fcd",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "14",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "e823988d9ae14608bfabf19e6014f944",
+        "elapsed_seconds": 0.0009930001106113195,
+        "source_expected": "error",
+        "note": "исключительный: цена не найдена (картинка)",
+        "previous_sha256": "38dc5df5911a85cb18f2506232b067f3df2267f7fc5494bf22f3dc2e40a3bda1",
+        "current_sha256": "bfe329c85919f658c8b31c8dde22cfc9ae1557501629b4364a9614603951d89d",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "15",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "ea586fca65be4dbaa4afb8d5f6311a8c",
+        "elapsed_seconds": 0.0010418000165373087,
+        "source_expected": "error",
+        "note": "исключительный: цена не найдена (диапазон)",
+        "previous_sha256": "cb47bb3bdafc7446b1be2615c8cc39863f1c82559a88a01ac7fc3d8162292ab3",
+        "current_sha256": "896e8947588f9612f627e25b63fbb60fb2d2d7501e23a610890cd8a69cc5e900",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "16",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "27abf6818581447ca2927e35ac570007",
+        "elapsed_seconds": 0.0013684998266398907,
+        "source_expected": "significant",
+        "note": "значимое изменение цены + структура сайта (пропал JSON-LD)",
+        "previous_sha256": "b09859e95aa579d2eba9b561692cfb0dc6b3434bf371e16aa82dde14f8ae4d84",
+        "current_sha256": "7f7ac1cc13da366efeb3009ac4267a3e5201b6b29af1c0f2f12f7b132ee8d398",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "17",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "40e2a83b1d3c4a15b68acb294a090504",
+        "elapsed_seconds": 0.0011883999686688185,
+        "source_expected": "noise",
+        "note": "изменение в структуре сайта (пропал JSON-LD), цена та же",
+        "previous_sha256": "e79a984b2a00319e800a4e3241106947f1eb2ea01ecb6f2c76a602ccc7f13a0f",
+        "current_sha256": "c3ba99a0182c6a8022a52b3de2a831fa34974fc47ffd8035e770405163a14850",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "18",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "e5e1e2af32374c0188f5d99af90e2789",
+        "elapsed_seconds": 0.0010903000365942717,
+        "source_expected": "error",
+        "note": "исключительный: anti-bot заглушка",
+        "previous_sha256": "be21f071fffe9cc9b810efcfa379a7709c940acefa5c417025e4fed39b933e23",
+        "current_sha256": "2b75a623714471fca98b86981c4068fcbc3cb86c3f7e28ec91590414465622fd",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "19",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "14d1ec0116ee4931b6acfb69cb8f8b4d",
+        "elapsed_seconds": 0.0009538000449538231,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна (404 > 30 дней)",
+        "previous_sha256": "08ff8aa72681d277f0fd0079a32d5f09884d579593832c4336b3071ab1ac1c22",
+        "current_sha256": "bab9bdaeb2c7374416c0968eaf121c6af0922d43a5f98ca05e107e89fc401fcd",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "20",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "a3b9a27f793e42cc81e40cd1d8cd6603",
+        "elapsed_seconds": 0.0009631998836994171,
+        "source_expected": "error",
+        "note": "исключительный: модель вернула невалидный формат (галлюцинация)",
+        "previous_sha256": "f42065be1a87b119beeff8e44e8dee655edde91bb3eba66c676492bca9cac49b",
+        "current_sha256": "59b0a0d860e39de28a3cff3e675a8cffb96ee967965df8d94a41323917df7d2c",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "21",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "51aa955140744b2ab3f3286a89d8d3c6",
+        "elapsed_seconds": 0.0010043999645859003,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (-23%)",
+        "previous_sha256": "aa829108ccf2999e474619959c572008f7dbae3a4d4609fedf57b431783ded93",
+        "current_sha256": "550d91c9a22e665a7744b11a431673e89037d37e43486755f660c258bdfe8ba3",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "22",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "032c743394b141d288d60a531b71eb3c",
+        "elapsed_seconds": 0.001265200087800622,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (+14.5%)",
+        "previous_sha256": "9bc3e84817d1446d82d6587facc2477a24e1c2807d5bcf0d1fe06a4f6c6c5f2c",
+        "current_sha256": "cdd1cedaf893f88001f4b830b70ea78cf99d6d18c5d133632ddd515d87820648",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "23",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "97a0726d79d748dc836003d5ae86614b",
+        "elapsed_seconds": 0.0011862998362630606,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (смена механики отображения)",
+        "previous_sha256": "b5ced824d8bdeb031e1b70689b92580e8492f2547658a7893db851117b535b47",
+        "current_sha256": "cd4795ab2f7fc649d18e700ac00c34c0ad596e490e2bfe00b1a09ed0eb712934",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "24",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "70d3e74a6a354db9a65860d4e9f5ddfc",
+        "elapsed_seconds": 0.0011873000767081976,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (итоговая выросла)",
+        "previous_sha256": "0a8a41ad140e20bbd837b63be2f0a91bc3b6c4d9761e785ebbc7ec31349d8c2d",
+        "current_sha256": "39589dda1f7552f6d58590e59d5ecaf6725d2a570d284b5d4e6d65be9570c947",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "25",
+        "expected_status": "significant",
+        "expected_fields": [
+          "product_status"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "b67a9443652847dcadb3223755f35492",
+        "elapsed_seconds": 0.0010506999678909779,
+        "source_expected": "significant",
+        "note": "значимое изменение условий (добавлен статус)",
+        "previous_sha256": "06cc90b7fa9eff92b39ab77ca070b1cc89de0257a4f807e63959e35125421dfb",
+        "current_sha256": "a716ab9bcf77ebafe7b56326beb80fa5f7faffcbac4c8520c64d032e7a0fb77c",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "26",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "d2d3ee1487f94776b28e64e87aaedae4",
+        "elapsed_seconds": 0.0009598999749869108,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (+100 руб.)",
+        "previous_sha256": "57142581223992b8dec88801aca80c4c277f4d3670e3fa55934ef36c690fda86",
+        "current_sha256": "6818a72e60c2791814496617ff7f72ace92f6d27ae6c3241d57836eef85b6113",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "27",
+        "expected_status": "significant",
+        "expected_fields": [
+          "currency",
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "ccc98ba2940b47c6a7dc0420aca73780",
+        "elapsed_seconds": 0.0011619001161307096,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (смена валюты)",
+        "previous_sha256": "9e10d7e7c5f50d2442a1b970d97308a8cc78b6ea3daaa7eebf32360e7da2130d",
+        "current_sha256": "d318773a72e75424e9c347aa771347017230bff8a55c0f7e50e094ba81c523fe",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "28",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "d8f5ec1085c049dd9dd071f2330f8d27",
+        "elapsed_seconds": 0.001287899911403656,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (-20%)",
+        "previous_sha256": "abd0433f4851575a1e0d6b3b6264760fff1127d399fd4402b9823179a66f1418",
+        "current_sha256": "8cc97786943e9329e2490e87fcec88830524744cb2557cc66b3686452c444427",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "29",
+        "expected_status": "significant",
+        "expected_fields": [
+          "discount"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "1e7f04aebf0f49848557c379440061b8",
+        "elapsed_seconds": 0.0012181000784039497,
+        "source_expected": "significant",
+        "note": "значимое изменение условий акции",
+        "previous_sha256": "12f13718beab209d45d4cc5981cab88bba2c5073ab27f47954b9d7cd6e3b135b",
+        "current_sha256": "89691ca4fc0dbb5351adb53dbd937f165c36cc5a9bb7bc72efdeb62c6ac765b6",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "30",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "d39dd7141a4e45a2bcd4909b6a7b3970",
+        "elapsed_seconds": 0.0011318998876959085,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (на границе порога)",
+        "previous_sha256": "86431f530a4a36dda60cc124deab51ccf7815ec0a3e49fc68a5083f45df80c13",
+        "current_sha256": "c08a80b28d5536e2a3da4ff7d992215062b6df1efa49c505140de226909a3008",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "31",
+        "expected_status": "significant",
+        "expected_fields": [
+          "configuration"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "9872559b31084271ae19533abac6a13f",
+        "elapsed_seconds": 0.0010252001229673624,
+        "source_expected": "significant",
+        "note": "значимое изменение условий (комплектация)",
+        "previous_sha256": "f9efcdad861d4f28f2a4d5cfd75ef840e039d250ced0ace5b214589dac65e664",
+        "current_sha256": "3e7880ed5c837f5069b937bbad027ce7d7e1166b07081093410e45b4396c7843",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "32",
+        "expected_status": "significant",
+        "expected_fields": [
+          "payment_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "9b96b2c26845465094486123d02a6460",
+        "elapsed_seconds": 0.0009856999386101961,
+        "source_expected": "significant",
+        "note": "значимое изменение условий оплаты",
+        "previous_sha256": "27e4e9492816d81db84c3f5b530268340d50f4ab2b3a22b4e449c8b786806de5",
+        "current_sha256": "3d79df6c8f3442707c6766c0c5a84952f808a9cf5a40138b1df89a51e80dd9d9",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "33",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "9cde2dcd760543c495269142b54d2cee",
+        "elapsed_seconds": 0.0010447998065501451,
+        "source_expected": "significant",
+        "note": "значимое изменение наличия",
+        "previous_sha256": "5bae3b47ba97e20862e1907cb6aec1675bf58529957fcd804082f42158bec0fc",
+        "current_sha256": "374fdb02e387ad9e5fa1e82ce85ae297ca3206658d0145001c1ef40130d26701",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "34",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "4bc3a0e7ea604bbebf9af5fbc0005923",
+        "elapsed_seconds": 0.0011736999731510878,
+        "source_expected": "significant",
+        "note": "значимое изменение наличия",
+        "previous_sha256": "af76f8342089e8cc9b55d5441e7ebb7b1b38caa077af4750268106b31eb5360a",
+        "current_sha256": "4f389be3710027fc8572c23d7fd0a27770169d34d396ff698b376e17ac312db9",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "35",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "0352995a40da4b5d898ff6fa7ef99728",
+        "elapsed_seconds": 0.0012326999567449093,
+        "source_expected": "significant",
+        "note": "значимое изменение наличия",
+        "previous_sha256": "b1d3bf14825a5630736e2de46b96b324f1150c419da165a22e99cf2a268b86a0",
+        "current_sha256": "d40790eea0c7511d7bef9b5abd198d0c88826043ba6a64ea4c79c1172dd0ca91",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "36",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "025fb9c8359e426c83edb8c4f8f76e0a",
+        "elapsed_seconds": 0.0010760999284684658,
+        "source_expected": "significant",
+        "note": "значимое изменение наличия (дата)",
+        "previous_sha256": "210c9126beca84165c298c8f33d31f1c9fb62c9e46ff4db8372fd8d47831e142",
+        "current_sha256": "2cbdc65555a1fcf321b8ff44e8d4656aed60555975bf4b8a480678e1b94b60c9",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "37",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "d40bc834eebf46caa85f91d73fa79d3c",
+        "elapsed_seconds": 0.0010198999661952257,
+        "source_expected": "noise",
+        "note": "изменение в структуре (цвет), наличие не изменилось",
+        "previous_sha256": "73a922c6dcb57275bf8d7146e9da53b9889325dc70cde9dae07df4f1bb07c476",
+        "current_sha256": "ce53a6f3796cc9cf1f68bc0a538487413b3215970824019a6ea0741aab7169ae",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "38",
+        "expected_status": "significant",
+        "expected_fields": [
+          "delivery_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "ebe684cac1f649f0849f5334959c7a48",
+        "elapsed_seconds": 0.0011149998754262924,
+        "source_expected": "significant",
+        "note": "значимое изменение условий получения",
+        "previous_sha256": "29ea7f125e5d6b4b37936e22f301f6bd0d67c3bc895066d84c8b41edaf703cc1",
+        "current_sha256": "1fc1623f0be68fc30404fe7cd4896b32880ebb9a4bd7b48bef4f1f786c8a4204",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "39",
+        "expected_status": "significant",
+        "expected_fields": [
+          "delivery_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "8623b837ec2940ef90d1a9a667d3d76b",
+        "elapsed_seconds": 0.0010868001263588667,
+        "source_expected": "significant",
+        "note": "значимое изменение условий доставки",
+        "previous_sha256": "a4839d3be9101642897039b4b4f82903e66d8411620cbb573ef09fd598581821",
+        "current_sha256": "b21265f57e827b22454269421588c0e898332987f8e85756e9957a0dc9a6dad9",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "40",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "461bd18db43146a585c94c7cf4cbf332",
+        "elapsed_seconds": 0.0010439001489430666,
+        "source_expected": "significant",
+        "note": "значимое изменение наличия",
+        "previous_sha256": "854c243e17ca7b99c6938135df37bc1a88f02ddc889a7951312918ca3d7b9174",
+        "current_sha256": "a1543d76af1ffc60817c3b44b55628ba4d5a2020f61c84a31335f02788b25215",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "41",
+        "expected_status": "significant",
+        "expected_fields": [
+          "delivery_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "c47e495a01b04139a62acc7ba0b92fa1",
+        "elapsed_seconds": 0.0009928001090884209,
+        "source_expected": "significant",
+        "note": "значимое изменение условий доставки",
+        "previous_sha256": "33484bc9e7e59aee04a022422ca3dd4af33eb6314300112d9d94a5adcd28b2d3",
+        "current_sha256": "344338080a38f944659b1fef1171b1883da63fdda6b19066c1db9b6dac5bde73",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "42",
+        "expected_status": "significant",
+        "expected_fields": [
+          "return_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "c17f4faff167479c932b0647f4848c26",
+        "elapsed_seconds": 0.0010430999100208282,
+        "source_expected": "significant",
+        "note": "значимое изменение условий возврата",
+        "previous_sha256": "18cd60fe4e2ce6fe42a968e0d1df37902fe7aac2c265a5b8b27cd37288f9ffdd",
+        "current_sha256": "bd5eaef7f1e84a4f013f96e58ad6933f3e909c0064c343d06e13790d098fd4b3",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "43",
+        "expected_status": "significant",
+        "expected_fields": [
+          "warranty_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "ebbd85a2662b4430a6f7de8d5da13d75",
+        "elapsed_seconds": 0.0009834000375121832,
+        "source_expected": "significant",
+        "note": "значимое изменение условий гарантии",
+        "previous_sha256": "4ed8a6d4ad183654ed25e61dde138cf778a8e963568419e2db2833b7a5058f24",
+        "current_sha256": "cd08e682d91e2537528656e0a0770e473a438f8ea289421ac7f7a5a445ca953c",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "44",
+        "expected_status": "significant",
+        "expected_fields": [
+          "delivery_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "434d8d40f7764f7b9cf6cdb8f0c38e38",
+        "elapsed_seconds": 0.0009783001150935888,
+        "source_expected": "significant",
+        "note": "значимое изменение условий доставки",
+        "previous_sha256": "fff6d819d409ab50a5ee619ade4c957b47d8b7b76ed4d29ac3d73da1abdf2587",
+        "current_sha256": "40f7e8881da60e20d6dd61107a4cdc51ba51a35a58f6b3c26fc1aec3de8ae2dd",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "45",
+        "expected_status": "significant",
+        "expected_fields": [
+          "payment_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "c09f81a86ec540b18efd01beb769e016",
+        "elapsed_seconds": 0.0011358000338077545,
+        "source_expected": "significant",
+        "note": "значимое изменение условий оплаты",
+        "previous_sha256": "2ca62da8ab313d50cb4a388358240af88e02f732b8a1ca18a05fe727235e8c63",
+        "current_sha256": "d24eed7eb5d53bcd02a5161227601c77f11b933796be900f3efbd3fa70d08c0c",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "46",
+        "expected_status": "significant",
+        "expected_fields": [
+          "discount"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "701cd90471014bb988de6663024a1948",
+        "elapsed_seconds": 0.0012338999658823013,
+        "source_expected": "significant",
+        "note": "значимое изменение условий акции",
+        "previous_sha256": "ba78878b66583652c270475b80123651abef8e4f56d34fb3f136c66c20b15688",
+        "current_sha256": "9e0c22038cefe832a8c4d2c5bd03974449b708dd79f92ffceee24a1d10d15761",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "47",
+        "expected_status": "significant",
+        "expected_fields": [
+          "return_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "45ae1319a8d54331aa19b3f17d49650b",
+        "elapsed_seconds": 0.0010098000057041645,
+        "source_expected": "significant",
+        "note": "значимое изменение условий возврата",
+        "previous_sha256": "51332882368dd2d04d4bda54be56e9d2aa1309997c1b284d807bcb63f9b45f55",
+        "current_sha256": "3fe55e76e13725faa52c60896dad3989959668893401fdacbd2161d39970a5c8",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "48",
+        "expected_status": "significant",
+        "expected_fields": [
+          "delivery_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "0839480a946b48dd9105bb4348cb52ad",
+        "elapsed_seconds": 0.0010184000711888075,
+        "source_expected": "significant",
+        "note": "значимое изменение условий доставки",
+        "previous_sha256": "0476778d7016344ed0e2ba8611c473f92717223b81119fbcd5528484f9a62ce0",
+        "current_sha256": "5beea05975fd50ea814433b2dcd5d53bdff634b2708a1d184d1abb4e30329741",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "49",
+        "expected_status": "significant",
+        "expected_fields": [
+          "discount"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "88293aa672794601b30dfa05e6103c0c",
+        "elapsed_seconds": 0.00135709997266531,
+        "source_expected": "significant",
+        "note": "значимое изменение условий акции",
+        "previous_sha256": "a16b3a8e0832a76b8e67e87db0134224842692e8758f87266b74dbcdbd5a4df4",
+        "current_sha256": "a129877504b290b85851e894c1c865b705120c8042f9ac9d14744b07c8d70494",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "50",
+        "expected_status": "significant",
+        "expected_fields": [
+          "warranty_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "5f159243b91642eea711f59d627ce6be",
+        "elapsed_seconds": 0.001218999968841672,
+        "source_expected": "significant",
+        "note": "значимое изменение условий гарантии",
+        "previous_sha256": "6afccf60416f016299e983f14b2c385d9d602a94a07088e493b3a9f9f29e44eb",
+        "current_sha256": "1529074a9e8babb2cb7d5435f360ec36aeb8fc63df8d782898c73defce96f4d3",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "51",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "113cd64545ba4b2ea0945ec5129f767f",
+        "elapsed_seconds": 0.0010228999890387058,
+        "source_expected": "noise",
+        "note": "изменение в структуре (цвет кнопки)",
+        "previous_sha256": "1c1cc45d1d6c1917ad7074432884315b330597e9dd110e55e1e52243bbee1cc0",
+        "current_sha256": "c12068385238291fa0ee8cd353f6ddf27076712c072ad54b2ff5cda69b08bddd",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "52",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "705fe45cd3764042b0debfd293da16b6",
+        "elapsed_seconds": 0.0012376001104712486,
+        "source_expected": "noise",
+        "note": "изменение в структуре (добавлен баннер)",
+        "previous_sha256": "2574351360d17fef6376d4be90f119b925f75e7b3053d46d348de6f5c2ed8c37",
+        "current_sha256": "da93cabd4dfe511180f6c44465fcb0cbdd38d037193263f908e06c3c91c6f02b",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "53",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "471358199710460ba2a480b6afe18372",
+        "elapsed_seconds": 0.0015302998945116997,
+        "source_expected": "noise",
+        "note": "изменение в структуре (фото)",
+        "previous_sha256": "437068cbefbecb2ffa9c6b2521d382c8d64b4db8426385913f2f01e16d212a9e",
+        "current_sha256": "00a1d13940c9c13e15c35b2becb17a5a9672ce3b2abb4080b666fb62aa3fd79b",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "54",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "1486a06a243f4a7e8771cd433f1c4e91",
+        "elapsed_seconds": 0.0010466999374330044,
+        "source_expected": "noise",
+        "note": "изменение в структуре (отзывы)",
+        "previous_sha256": "4b93a591292b60c396747d3df980f2046fe68a8ced8e0e4c54f6912f4af5d8eb",
+        "current_sha256": "fe779b71986ec85324cbe543626bfc64fb523f1583a1e9ab29a675a202f07a80",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "55",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "64c4bab8e50e4d8b98e2456cdfeba6b5",
+        "elapsed_seconds": 0.0010096000041812658,
+        "source_expected": "noise",
+        "note": "изменение в структуре (рекомендации)",
+        "previous_sha256": "547049f702e11f643ac1e3266a890c58cfee9815f2925c38984ec3c606b71f0e",
+        "current_sha256": "e56f3ab726ecda4da04b598fcbc28f8f3541d6289b447fdc666df3ea8adad038",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "56",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "983f1cfbffb440bbac75b4dd8253e1a2",
+        "elapsed_seconds": 0.0010065999813377857,
+        "source_expected": "noise",
+        "note": "изменение в структуре (футер)",
+        "previous_sha256": "abac78950ced85cac8065601235461602eae3006ad7afc0d5179d13a66c419c4",
+        "current_sha256": "278b14e249edca8ca42b89990e9da8e2bc543d8e27677802eb2232908dd78588",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "57",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "b0c0b6d03ac1430994a4e18b811baaea",
+        "elapsed_seconds": 0.0009781999979168177,
+        "source_expected": "noise",
+        "note": "изменение в структуре (шрифт)",
+        "previous_sha256": "8e59b8fd460380040fff04f4f18e087d383e1d0ddbcfa6024c32d3050b836769",
+        "current_sha256": "7b4aae76f14a7379f34a5d6b7b5eefe021e78ea29179a191954854e5329570c8",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "58",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "c7e429ebf4f646a6848aceea1f61742f",
+        "elapsed_seconds": 0.0010460000485181808,
+        "source_expected": "noise",
+        "note": "изменение в структуре (виджет)",
+        "previous_sha256": "09217544c98edc238fa6542c5e6c5685018e36ccccae55978e9814ef4d0e7e3b",
+        "current_sha256": "56ab6f2424af7738601fd478dad6e10bea7003ec7da95372ac2ed3ae94fdf0c2",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "59",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "0720acb2a55d4ede8cb917ea8b9c1f47",
+        "elapsed_seconds": 0.001091300044208765,
+        "source_expected": "noise",
+        "note": "изменение в структуре (рейтинг)",
+        "previous_sha256": "447f205c0dd58eea294c55895ece50a412981911129c058f33004eac5b67cfe6",
+        "current_sha256": "cdb9b5f9d4891cf3508d79ea2b7d243217274102ae428f13adc4280f8191442f",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "60",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "0166021ad6314098aca9921e9c940540",
+        "elapsed_seconds": 0.0009914000984281301,
+        "source_expected": "noise",
+        "note": "изменение в структуре (крошки)",
+        "previous_sha256": "2842684afe3175377ef12edeef722f915b6395e5535b8fd6c4225617962ef9bc",
+        "current_sha256": "33c4ed8007f306f02968b444a46795273e613dddb3d9172b76c8fb1aa68e6d22",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "61",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "0347fd9ea0114e379c7d200115882f96",
+        "elapsed_seconds": 0.0009732998441904783,
+        "source_expected": "noise",
+        "note": "изменение в структуре (тег)",
+        "previous_sha256": "b945dfa33f94d8a2058ae79a5a277dc9c1e53a30455e27285992d9a73b9e3212",
+        "current_sha256": "080c3ce58b8ec2f1b10dc2c4e78f7887a7c183bbeba3bd36f10aa70aeff95280",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "62",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "6bec451fc9c44112b4ae8f3eac542fb2",
+        "elapsed_seconds": 0.0009413999505341053,
+        "source_expected": "noise",
+        "note": "изменение в структуре (SEO)",
+        "previous_sha256": "94488c13f0dabe1bfe01b8016842d77749973345ec401c760af5e37b3d7b0090",
+        "current_sha256": "985132dc956190ab15f270086a5a51d5025c4b330bf9c17b6bd92fe72b6d285d",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "63",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "29e1f44a6941471d982d26384842dc6b",
+        "elapsed_seconds": 0.000934000127017498,
+        "source_expected": "noise",
+        "note": "изменение в структуре (часы работы)",
+        "previous_sha256": "88af85b1b81994f8b765537d3eec89aadf8235b2b641e02cfd40222bac246515",
+        "current_sha256": "f0167280a4769500f6bf498682c372e5b8efe0928500b7454a145714b9a8b071",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "64",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "19cab8cfc9714cbbabce5bfae6f03bc3",
+        "elapsed_seconds": 0.0012573001440614462,
+        "source_expected": "noise",
+        "note": "изменение в структуре (3D фото)",
+        "previous_sha256": "4bc80cf7a811c13a11821b89869a4b85341d4b7060d04ec623ccb23c22bea989",
+        "current_sha256": "3d373b3b6b5faf3a865e028b1a1c81a4303e8b5821dc4c87e33d7cd676633fa9",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "65",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "4f63189589ce4892a54860529d3de82f",
+        "elapsed_seconds": 0.0010538999922573566,
+        "source_expected": "noise",
+        "note": "изменение в структуре (sku в JSON-LD)",
+        "previous_sha256": "65bf77da94d7114841f0fbd68a86cd1d703e6f4422e666254a8a2de2b7d59cec",
+        "current_sha256": "bc2047a11d43f299d4f7089a4a14754d9aced0e0edc494577ed347bd1bb118b8",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "66",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "b4428d0228d345da88d8c359467c0c6e",
+        "elapsed_seconds": 0.0010597000364214182,
+        "source_expected": "noise",
+        "note": "незначительное изменение цены (-0.7%)",
+        "previous_sha256": "46a5148a4ded65e4797ea7cb395ced383af7a5eeb84ce207ad3daec42251799a",
+        "current_sha256": "75f989d454f5e58224e5d955e782c81b9347716e828519f7bee03d7849ed3338",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "67",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "51083304e7a74619a35680066e67c297",
+        "elapsed_seconds": 0.0010385001078248024,
+        "source_expected": "noise",
+        "note": "незначительное изменение цены (-0.7%)",
+        "previous_sha256": "1ce4ea0f4ac14277ed75237d5d437b2c253dbd8a1f2c7938d3e7b1f88362dd79",
+        "current_sha256": "cf71ea1af1d4181dddee26a0cfa27312c71df00a05100119c396c33656296d03",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "68",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "23a1e8a67bb04842ade3d32c2ffd99b9",
+        "elapsed_seconds": 0.001075000036507845,
+        "source_expected": "noise",
+        "note": "незначительное изменение цены (-1%)",
+        "previous_sha256": "b07a85d5a2b4cdc585b8f48561013c848a19d8b6fd29bdfc6d47927ff426413c",
+        "current_sha256": "36f47fd4d8703f47cc9de21456eec8b009a57a7b18043f2847263c8af8f34132",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "69",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "8057353d9bdd4825805e49cc925e8269",
+        "elapsed_seconds": 0.001214300049468875,
+        "source_expected": "noise",
+        "note": "незначительное изменение цены (-0.8%)",
+        "previous_sha256": "40fadc3e1c931e4eea8c5e5dd845d3d83cb63162b3f63d06efd6701d6fab5b71",
+        "current_sha256": "28fb79250dcc246f25e315d4c7f13e6eb442106a76c7089858e883c0ad9caf56",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "70",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "47738a3f553d46f38ee49ef523b9f6ea",
+        "elapsed_seconds": 0.0010621000546962023,
+        "source_expected": "noise",
+        "note": "незначительное изменение цены (-0.7%)",
+        "previous_sha256": "5188ec99acbbdd71a82522029c67088e45ab9679a0701b614d72f7cec627f23c",
+        "current_sha256": "dc318a28cc37eb9e871d22673b5602d4f0971aee9f2f162ac791d7169ab7e8c5",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "71",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "1140ed6ddac64267bcace8994b8484e7",
+        "elapsed_seconds": 0.001203599851578474,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна",
+        "previous_sha256": "7edc827d1709d94b9b24951c70c70c0c528e9149de0aa1a0da9ec752b53ee5c3",
+        "current_sha256": "7e9253a8e3a34487db1233c79843ddab5726b17f61a7e06b4545ab07f4bdf477",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "72",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "4bd4368052ed4220915587d2afdeea3e",
+        "elapsed_seconds": 0.001107300166040659,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна",
+        "previous_sha256": "e73b79bcf36681d5cdf06360afbced1b9f3981784b7ca3078fbd7ba50bcbbdc2",
+        "current_sha256": "f8d2a6699fd82f0b6b230c8e06c75fdaca053e234a6f8bb26666f3269d572cfa",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "73",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "364b7a9c0d15444892f081d765fd585a",
+        "elapsed_seconds": 0.0014464000705629587,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна",
+        "previous_sha256": "1870392406407cd82b1ac076cb1e716c1bcdcb88536c44e0fac6409b93f1a24a",
+        "current_sha256": "23825b2615438389add5fffbeff4f99816072aa174a9d253023240930598b53a",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "74",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "a1829c199826458a95d22b7680f36f69",
+        "elapsed_seconds": 0.0013488000258803368,
+        "source_expected": "error",
+        "note": "исключительный: невалидный формат вывода",
+        "previous_sha256": "34fdee42ea9d28e4044b754ba558a9ab377acc38084b3b2a03b395bd0672a9a3",
+        "current_sha256": "1b3b285efad98e0d6aeb1c81f9f40e7ca0f01508b64b755bf4fbed776a0a97d1",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "75",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "59a334eae7554d3aa3f4eb42d1e61164",
+        "elapsed_seconds": 0.0011621001176536083,
+        "source_expected": "error",
+        "note": "исключительный: невалидный формат вывода (null)",
+        "previous_sha256": "1b533f608c0bbe6e100daadfbc740140285da421641d931d6c9f83615669c758",
+        "current_sha256": "93501c39892772df7a27291ee3629441756be19a01aabf5fc17049e1d2c892bb",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "76",
+        "expected_status": "significant",
+        "expected_fields": [
+          "currency",
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "a7466231cde04546a2a7c1956cbf5c19",
+        "elapsed_seconds": 0.0014325000811368227,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (выдумал валюту)",
+        "previous_sha256": "c26c9d4d6916739002d5ad0bfe6c55c536d602c654b43461097dda9651fb141e",
+        "current_sha256": "d9609a0eeaea63a91b73be16d963aad5005a9e3dfbc5dd3f155b60e823002278",
+        "field_exact_match": null,
+        "status_correct": true
+      },
+      {
+        "id": "77",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "00b35575c1ed4795b1e35c57f4665f8c",
+        "elapsed_seconds": 0.001035700086504221,
+        "source_expected": "error",
+        "note": "исключительный: anti-bot заглушка",
+        "previous_sha256": "b9d966dc4bcb576cfb5e80e8593f2ae6cdaf28b1bc250c77bd0a78c2d01bf191",
+        "current_sha256": "95140a3e538cf7b628b8ba4cd67a17df7b6d246b1cfe56e50869d925debb3e0c",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "78",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "a00e963e7da942faabc4551d4b26ea26",
+        "elapsed_seconds": 0.00102830003015697,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна",
+        "previous_sha256": "c1c8602061b5d9a0b0606758f2574f0170f65b4d3c1800bd21feeab8c1c91c8d",
+        "current_sha256": "c0d06613a50ed7ad0e226d9680dd2df2b31010bc669b4d9729c3352cbfa32e3b",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "79",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "6b296fa1b75945c1b850b5b12a4fd73c",
+        "elapsed_seconds": 0.0009463999886065722,
+        "source_expected": "error",
+        "note": "исключительный: цена не найдена (JS)",
+        "previous_sha256": "6be8b683bef98a289e7d4751121de1936981790896a0d19a84ae084bfd73200f",
+        "current_sha256": "a285ba0bcb3f993b2b2d85c3580ac31b088097dadb37ec7f09446725ca513f2f",
+        "field_exact_match": null,
+        "status_correct": false
+      },
+      {
+        "id": "80",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "html"
+        ],
+        "error": null,
+        "model_calls": 0,
+        "cost_usd": 0.0,
+        "trace_id": "22eb30467da44a09bd70cc07209f5b10",
+        "elapsed_seconds": 0.001057600136846304,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна (пустой HTML)",
+        "previous_sha256": "a1bd5c71492e7a418ce3b452f924883347e262ecc8fa15315bb08e83911768b0",
+        "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "field_exact_match": null,
+        "status_correct": false
+      }
+    ]
+  },
+  "system": {
+    "metrics": {
+      "change_detection": {
+        "precision": 0.8888888888888888,
+        "recall": 0.8888888888888888,
+        "true_positive": 40,
+        "false_positive": 5,
+        "false_negative": 5,
+        "true_negative": 30
+      },
+      "significance_classification": {
+        "precision": 0.9444444444444444,
+        "recall": 0.8717948717948718,
+        "true_positive": 34,
+        "false_positive": 2,
+        "false_negative": 5,
+        "true_negative": 39
+      },
+      "status_accuracy": 0.85,
+      "field_exact_match_rate": 0.8375
+    },
+    "run": {
+      "examples": 80,
+      "elapsed_seconds": 153.12234430015087,
+      "model_calls": 70,
+      "known_cost_usd": 0.04676151
+    },
+    "examples": [
+      {
+        "id": "01",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1189,
+        "output_tokens": 571,
+        "cost_usd": 0.00079778,
+        "elapsed_seconds": 2.276545099914074,
+        "trace_id": "cb6b084110fa417bbbfbd0c371b4f0a4",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (-7.7%)",
+        "previous_sha256": "6168da14bc5103bf0217a982b28b6990a8ee3c3b610a5f047d4ee416eef15bc0",
+        "current_sha256": "4666737d05c060de1c95b9d1bccc7e687586f551569239ecc710869004ac6971",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "02",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "insignificant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1189,
+        "output_tokens": 609,
+        "cost_usd": 0.00070188,
+        "elapsed_seconds": 2.029061600100249,
+        "trace_id": "50aef58959134f32a293a536da82953d",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "незначительное изменение цены (-0.07%)",
+        "previous_sha256": "fbd8f88a77991ef6cf798239750b0b251a3f3ee0b1c2d4bff22b772b111ca642",
+        "current_sha256": "cdf786918acabbf2541bee6afdb098c9b0c5d26e325c49974bced6f57caad1a5",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "03",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1189,
+        "output_tokens": 635,
+        "cost_usd": 0.0007203399999999999,
+        "elapsed_seconds": 2.179470800096169,
+        "trace_id": "3943743aa4c94976af3d84ac73363b56",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (+8.3%)",
+        "previous_sha256": "04f04dbf683834381f71b7af91ce22296946a5558ce11358047ee634adb69393",
+        "current_sha256": "a5d071627d7ae18caf17b51490ef634d46bd52d4b99218c04cd4f87b95a805a5",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "04",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "availability"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1179,
+        "output_tokens": 453,
+        "cost_usd": 0.00058782,
+        "elapsed_seconds": 1.6492345000151545,
+        "trace_id": "db0ea1e1400f4255a8f1a6ca15e35b88",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "изменение наличия",
+        "previous_sha256": "a003ac2cfb6a9648eea1be95e0d8db8c35d8acfa16496535136d0d98c67f5e00",
+        "current_sha256": "48e1afb7bb2f939ce52735f16c1d28de012fb296d2d70c44905750005bab2073",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "05",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "availability"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1179,
+        "output_tokens": 563,
+        "cost_usd": 0.0007888,
+        "elapsed_seconds": 2.631378100020811,
+        "trace_id": "4b14577cfb5b4deda1bc3e6fe5219170",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "изменение наличия",
+        "previous_sha256": "56754591ad2f4748ecf089e6839b94d23cc1ce32b1d9422b7e22ef3abcfc98de",
+        "current_sha256": "8fd471e755688b04dae46404769ff30b87030ba0b8f9cf8d8a7ee640de79e810",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "06",
+        "expected_status": "significant",
+        "expected_fields": [
+          "delivery_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "delivery_conditions"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1189,
+        "output_tokens": 774,
+        "cost_usd": 0.00094191,
+        "elapsed_seconds": 2.584848599974066,
+        "trace_id": "8da667033a4c4c98b0605be8c5324e23",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "изменение условий доставки",
+        "previous_sha256": "e67556948a951b4d36f7d91eebff46ecdc0a37d965d37e4ece90c824c2d45c61",
+        "current_sha256": "8cc35cae84899ace05aae385968f27c7fbf12fde97200a0899af64cf030614fc",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "07",
+        "expected_status": "significant",
+        "expected_fields": [
+          "return_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "warranty_conditions"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1180,
+        "output_tokens": 519,
+        "cost_usd": 0.00063501,
+        "elapsed_seconds": 2.3595521999523044,
+        "trace_id": "d4c02c9ea0fd474cb91ca80ff132a462",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "изменение условий возврата",
+        "previous_sha256": "5962c70318d589658a2c77c48f0a00f092cf6c2433717130528a18cadd4fccbc",
+        "current_sha256": "f15efb2fff1e80f62c6aa135d5fe7d769434a681a1b64545ac03526d1b29139d",
+        "field_exact_match": false,
+        "status_correct": true
+      },
+      {
+        "id": "08",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1188,
+        "output_tokens": 420,
+        "cost_usd": 0.0005264,
+        "elapsed_seconds": 1.58923689997755,
+        "trace_id": "d4ac625d250149a682477ad2cf174730",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре сайта (баннер), цена та же",
+        "previous_sha256": "c2378556ecace008113df8c908aa40025115ad2f2f889f5aeeb3e824045bfea8",
+        "current_sha256": "7fec47c78511fab37bfe46877cd3934d9b6d44c437fcc961fbdad580715c8522",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "09",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "uncertain",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1182,
+        "output_tokens": 673,
+        "cost_usd": 0.00086789,
+        "elapsed_seconds": 3.7141948000062257,
+        "trace_id": "42e28f2f08f44d3991de114e4a652c1f",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре сайта (отзывы)",
+        "previous_sha256": "17b952d1b762f319093eaa3975144941f240c0fff101c4e5343bc56f92fbd950",
+        "current_sha256": "e20c95dd0129cb3466054a9d48b7e6534be78d4012782791da036cfbdc106700",
+        "field_exact_match": false,
+        "status_correct": false
+      },
+      {
+        "id": "10",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1189,
+        "output_tokens": 435,
+        "cost_usd": 0.0005783399999999999,
+        "elapsed_seconds": 1.9492003000341356,
+        "trace_id": "fc26143835e744bd91fe0bfd156c5a37",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре сайта (блок рекомендаций)",
+        "previous_sha256": "87c9fdde982b7f62ab0df38d6503bc29f08723ca014f5c31c732aa0b1f8a404b",
+        "current_sha256": "697d654b31aab231647ac29639879a4d5c84f919f97f6e461d1328032042ca85",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "11",
+        "expected_status": "significant",
+        "expected_fields": [
+          "discount"
+        ],
+        "status": "significant",
+        "fields": [
+          "discount"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1191,
+        "output_tokens": 494,
+        "cost_usd": 0.0007437699999999999,
+        "elapsed_seconds": 2.1733029999304563,
+        "trace_id": "d185154e093b4cf88d9e650dec6a12ec",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "изменение условий акции (появилась скидка)",
+        "previous_sha256": "73564d6eb74206e557f4c395dd88666ad5dd34ba01049ec600af020f85a2938e",
+        "current_sha256": "8eef5f892542de3e97d6c8fba875c678c976b6d6ff271a09af3af53aebd426a6",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "12",
+        "expected_status": "significant",
+        "expected_fields": [
+          "discount"
+        ],
+        "status": "significant",
+        "fields": [
+          "discount"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1197,
+        "output_tokens": 569,
+        "cost_usd": 0.0006761199999999999,
+        "elapsed_seconds": 1.9668292000424117,
+        "trace_id": "57f8a1c89fb84c4d84ddcbbf481cbaa2",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "изменение условий акции (скидка убрана)",
+        "previous_sha256": "6fe1c61db9e098150b903ea99a1d9e1e1265563df87937acc5184bb1b0886856",
+        "current_sha256": "f21152ff087c08e3fbb83d9e388268521d147fb3521076920f1cc23af9729a90",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "13",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "error",
+        "fields": [],
+        "error": "RuntimeError",
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0,
+        "elapsed_seconds": 0.002288100076839328,
+        "trace_id": "4f5905d07a754150979d5b07efdb22c2",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна",
+        "previous_sha256": "138f74b1fe51cd43b1a6dd2e798a18a804a224d067f8b05a1beabd9db8ab10b5",
+        "current_sha256": "bab9bdaeb2c7374416c0968eaf121c6af0922d43a5f98ca05e107e89fc401fcd",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "14",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "uncertain",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1178,
+        "output_tokens": 659,
+        "cost_usd": 0.00073375,
+        "elapsed_seconds": 3.629755000118166,
+        "trace_id": "a7966322dbfb49abb847b135bd9b30ce",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: цена не найдена (картинка)",
+        "previous_sha256": "38dc5df5911a85cb18f2506232b067f3df2267f7fc5494bf22f3dc2e40a3bda1",
+        "current_sha256": "bfe329c85919f658c8b31c8dde22cfc9ae1557501629b4364a9614603951d89d",
+        "field_exact_match": true,
+        "status_correct": false
+      },
+      {
+        "id": "15",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "uncertain",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1190,
+        "output_tokens": 564,
+        "cost_usd": 0.0007931400000000001,
+        "elapsed_seconds": 2.207989700138569,
+        "trace_id": "adc0c375827645ea81a0a6082c7a2690",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: цена не найдена (диапазон)",
+        "previous_sha256": "cb47bb3bdafc7446b1be2615c8cc39863f1c82559a88a01ac7fc3d8162292ab3",
+        "current_sha256": "896e8947588f9612f627e25b63fbb60fb2d2d7501e23a610890cd8a69cc5e900",
+        "field_exact_match": true,
+        "status_correct": false
+      },
+      {
+        "id": "16",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "price",
+          "currency"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1182,
+        "output_tokens": 598,
+        "cost_usd": 0.00069176,
+        "elapsed_seconds": 1.9716280999127775,
+        "trace_id": "c4a90cf1129046259f55cc350cb69797",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение цены + структура сайта (пропал JSON-LD)",
+        "previous_sha256": "b09859e95aa579d2eba9b561692cfb0dc6b3434bf371e16aa82dde14f8ae4d84",
+        "current_sha256": "7f7ac1cc13da366efeb3009ac4267a3e5201b6b29af1c0f2f12f7b132ee8d398",
+        "field_exact_match": false,
+        "status_correct": true
+      },
+      {
+        "id": "17",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "currency"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1183,
+        "output_tokens": 493,
+        "cost_usd": 0.0007404200000000001,
+        "elapsed_seconds": 2.0560596000868827,
+        "trace_id": "b0f082b3b1344166b6fab5fc53def264",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре сайта (пропал JSON-LD), цена та же",
+        "previous_sha256": "e79a984b2a00319e800a4e3241106947f1eb2ea01ecb6f2c76a602ccc7f13a0f",
+        "current_sha256": "c3ba99a0182c6a8022a52b3de2a831fa34974fc47ffd8035e770405163a14850",
+        "field_exact_match": false,
+        "status_correct": false
+      },
+      {
+        "id": "18",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "error",
+        "fields": [],
+        "error": "RuntimeError",
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0,
+        "elapsed_seconds": 0.002790299942716956,
+        "trace_id": "0709fef20e8a4b9aa013778d770405c5",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: anti-bot заглушка",
+        "previous_sha256": "be21f071fffe9cc9b810efcfa379a7709c940acefa5c417025e4fed39b933e23",
+        "current_sha256": "2b75a623714471fca98b86981c4068fcbc3cb86c3f7e28ec91590414465622fd",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "19",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "error",
+        "fields": [],
+        "error": "RuntimeError",
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0,
+        "elapsed_seconds": 0.00268030003644526,
+        "trace_id": "ed08625ceb514ea9be6f6c929787da15",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна (404 > 30 дней)",
+        "previous_sha256": "08ff8aa72681d277f0fd0079a32d5f09884d579593832c4336b3071ab1ac1c22",
+        "current_sha256": "bab9bdaeb2c7374416c0968eaf121c6af0922d43a5f98ca05e107e89fc401fcd",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "20",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "significant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1185,
+        "output_tokens": 612,
+        "cost_usd": 0.0007026900000000001,
+        "elapsed_seconds": 2.9500180000904948,
+        "trace_id": "fff2db81105c4883be4919edc0f9063b",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: модель вернула невалидный формат (галлюцинация)",
+        "previous_sha256": "f42065be1a87b119beeff8e44e8dee655edde91bb3eba66c676492bca9cac49b",
+        "current_sha256": "59b0a0d860e39de28a3cff3e675a8cffb96ee967965df8d94a41323917df7d2c",
+        "field_exact_match": false,
+        "status_correct": false
+      },
+      {
+        "id": "21",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1184,
+        "output_tokens": 527,
+        "cost_usd": 0.00064201,
+        "elapsed_seconds": 2.116724699968472,
+        "trace_id": "123ee631c51a450b86e85d414ca2299e",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (-23%)",
+        "previous_sha256": "aa829108ccf2999e474619959c572008f7dbae3a4d4609fedf57b431783ded93",
+        "current_sha256": "550d91c9a22e665a7744b11a431673e89037d37e43486755f660c258bdfe8ba3",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "22",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1185,
+        "output_tokens": 519,
+        "cost_usd": 0.00075954,
+        "elapsed_seconds": 2.5064801999833435,
+        "trace_id": "f9fd36804cf245bf92d4c870b8a618cc",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (+14.5%)",
+        "previous_sha256": "9bc3e84817d1446d82d6587facc2477a24e1c2807d5bcf0d1fe06a4f6c6c5f2c",
+        "current_sha256": "cdd1cedaf893f88001f4b830b70ea78cf99d6d18c5d133632ddd515d87820648",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "23",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1186,
+        "output_tokens": 608,
+        "cost_usd": 0.0007001799999999999,
+        "elapsed_seconds": 2.0013935000170022,
+        "trace_id": "8e9c6e4cf2ff4a0abb50195db62e18c9",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (смена механики отображения)",
+        "previous_sha256": "b5ced824d8bdeb031e1b70689b92580e8492f2547658a7893db851117b535b47",
+        "current_sha256": "cd4795ab2f7fc649d18e700ac00c34c0ad596e490e2bfe00b1a09ed0eb712934",
+        "field_exact_match": false,
+        "status_correct": false
+      },
+      {
+        "id": "24",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1191,
+        "output_tokens": 577,
+        "cost_usd": 0.0006798199999999999,
+        "elapsed_seconds": 2.1190353001002222,
+        "trace_id": "106ffb7565ff419d923fca90f7a22b76",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (итоговая выросла)",
+        "previous_sha256": "0a8a41ad140e20bbd837b63be2f0a91bc3b6c4d9761e785ebbc7ec31349d8c2d",
+        "current_sha256": "39589dda1f7552f6d58590e59d5ecaf6725d2a570d284b5d4e6d65be9570c947",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "25",
+        "expected_status": "significant",
+        "expected_fields": [
+          "product_status"
+        ],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1188,
+        "output_tokens": 438,
+        "cost_usd": 0.00070302,
+        "elapsed_seconds": 1.8398996000178158,
+        "trace_id": "2192077f78c640d8842752520d7bfa7c",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий (добавлен статус)",
+        "previous_sha256": "06cc90b7fa9eff92b39ab77ca070b1cc89de0257a4f807e63959e35125421dfb",
+        "current_sha256": "a716ab9bcf77ebafe7b56326beb80fa5f7faffcbac4c8520c64d032e7a0fb77c",
+        "field_exact_match": false,
+        "status_correct": false
+      },
+      {
+        "id": "26",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1185,
+        "output_tokens": 455,
+        "cost_usd": 0.0007141000000000001,
+        "elapsed_seconds": 1.8885680998209864,
+        "trace_id": "26c3505811a040e4a8f5848e55839109",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (+100 руб.)",
+        "previous_sha256": "57142581223992b8dec88801aca80c4c277f4d3670e3fa55934ef36c690fda86",
+        "current_sha256": "6818a72e60c2791814496617ff7f72ace92f6d27ae6c3241d57836eef85b6113",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "27",
+        "expected_status": "significant",
+        "expected_fields": [
+          "currency",
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "currency",
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1184,
+        "output_tokens": 787,
+        "cost_usd": 0.00082661,
+        "elapsed_seconds": 2.348232800140977,
+        "trace_id": "69c057dd1aa0472abb16c0c3a4abebbf",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (смена валюты)",
+        "previous_sha256": "9e10d7e7c5f50d2442a1b970d97308a8cc78b6ea3daaa7eebf32360e7da2130d",
+        "current_sha256": "d318773a72e75424e9c347aa771347017230bff8a55c0f7e50e094ba81c523fe",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "28",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1185,
+        "output_tokens": 521,
+        "cost_usd": 0.00063808,
+        "elapsed_seconds": 1.8569632000289857,
+        "trace_id": "b4508b7076424def95a914e8ebd2c6ee",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (-20%)",
+        "previous_sha256": "abd0433f4851575a1e0d6b3b6264760fff1127d399fd4402b9823179a66f1418",
+        "current_sha256": "8cc97786943e9329e2490e87fcec88830524744cb2557cc66b3686452c444427",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "29",
+        "expected_status": "significant",
+        "expected_fields": [
+          "discount"
+        ],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1191,
+        "output_tokens": 457,
+        "cost_usd": 0.0005946199999999999,
+        "elapsed_seconds": 1.9873062998522073,
+        "trace_id": "37d87a32b340472abbc60c1b32f3d53d",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий акции",
+        "previous_sha256": "12f13718beab209d45d4cc5981cab88bba2c5073ab27f47954b9d7cd6e3b135b",
+        "current_sha256": "89691ca4fc0dbb5351adb53dbd937f165c36cc5a9bb7bc72efdeb62c6ac765b6",
+        "field_exact_match": false,
+        "status_correct": false
+      },
+      {
+        "id": "30",
+        "expected_status": "significant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1185,
+        "output_tokens": 593,
+        "cost_usd": 0.0006892000000000001,
+        "elapsed_seconds": 2.0436712000519037,
+        "trace_id": "581968c18d3a4f4f8252608ac60f26f3",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (на границе порога)",
+        "previous_sha256": "86431f530a4a36dda60cc124deab51ccf7815ec0a3e49fc68a5083f45df80c13",
+        "current_sha256": "c08a80b28d5536e2a3da4ff7d992215062b6df1efa49c505140de226909a3008",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "31",
+        "expected_status": "significant",
+        "expected_fields": [
+          "configuration"
+        ],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1188,
+        "output_tokens": 412,
+        "cost_usd": 0.00056168,
+        "elapsed_seconds": 1.6052404001820832,
+        "trace_id": "7e0d2dbf4e0747898bc5933c4102c016",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий (комплектация)",
+        "previous_sha256": "f9efcdad861d4f28f2a4d5cfd75ef840e039d250ced0ace5b214589dac65e664",
+        "current_sha256": "3e7880ed5c837f5069b937bbad027ce7d7e1166b07081093410e45b4396c7843",
+        "field_exact_match": false,
+        "status_correct": false
+      },
+      {
+        "id": "32",
+        "expected_status": "significant",
+        "expected_fields": [
+          "payment_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "payment_conditions"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1203,
+        "output_tokens": 665,
+        "cost_usd": 0.00074626,
+        "elapsed_seconds": 3.5108345998451114,
+        "trace_id": "ca43873a7d4944958dc38a4122364d5c",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий оплаты",
+        "previous_sha256": "27e4e9492816d81db84c3f5b530268340d50f4ab2b3a22b4e449c8b786806de5",
+        "current_sha256": "3d79df6c8f3442707c6766c0c5a84952f808a9cf5a40138b1df89a51e80dd9d9",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "33",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "availability"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1179,
+        "output_tokens": 440,
+        "cost_usd": 0.00070147,
+        "elapsed_seconds": 1.8957739998586476,
+        "trace_id": "7755befdb2694394902aedaa835d5810",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение наличия",
+        "previous_sha256": "5bae3b47ba97e20862e1907cb6aec1675bf58529957fcd804082f42158bec0fc",
+        "current_sha256": "374fdb02e387ad9e5fa1e82ce85ae297ca3206658d0145001c1ef40130d26701",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "34",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "availability"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1180,
+        "output_tokens": 478,
+        "cost_usd": 0.0007287799999999999,
+        "elapsed_seconds": 1.8075900000985712,
+        "trace_id": "c9a11ab131e74c9f8a6539f375bfdbeb",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение наличия",
+        "previous_sha256": "af76f8342089e8cc9b55d5441e7ebb7b1b38caa077af4750268106b31eb5360a",
+        "current_sha256": "4f389be3710027fc8572c23d7fd0a27770169d34d396ff698b376e17ac312db9",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "35",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "availability"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1178,
+        "output_tokens": 437,
+        "cost_usd": 0.00057613,
+        "elapsed_seconds": 1.6038492999505252,
+        "trace_id": "387cb450f21d4668b7528b078022a2bf",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение наличия",
+        "previous_sha256": "b1d3bf14825a5630736e2de46b96b324f1150c419da165a22e99cf2a268b86a0",
+        "current_sha256": "d40790eea0c7511d7bef9b5abd198d0c88826043ba6a64ea4c79c1172dd0ca91",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "36",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "availability"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1184,
+        "output_tokens": 617,
+        "cost_usd": 0.0007059100000000001,
+        "elapsed_seconds": 2.473465400049463,
+        "trace_id": "c10e68f8575c4cad8569e96696fe5e28",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение наличия (дата)",
+        "previous_sha256": "210c9126beca84165c298c8f33d31f1c9fb62c9e46ff4db8372fd8d47831e142",
+        "current_sha256": "2cbdc65555a1fcf321b8ff44e8d4656aed60555975bf4b8a480678e1b94b60c9",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "37",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1180,
+        "output_tokens": 520,
+        "cost_usd": 0.00063572,
+        "elapsed_seconds": 1.873811800032854,
+        "trace_id": "da056a412aad4a4e8578acba8931893b",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (цвет), наличие не изменилось",
+        "previous_sha256": "73a922c6dcb57275bf8d7146e9da53b9889325dc70cde9dae07df4f1bb07c476",
+        "current_sha256": "ce53a6f3796cc9cf1f68bc0a538487413b3215970824019a6ea0741aab7169ae",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "38",
+        "expected_status": "significant",
+        "expected_fields": [
+          "delivery_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "delivery_conditions"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1180,
+        "output_tokens": 801,
+        "cost_usd": 0.00083523,
+        "elapsed_seconds": 5.255511600058526,
+        "trace_id": "0aed465dfee2431c875c62b850b8befd",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий получения",
+        "previous_sha256": "29ea7f125e5d6b4b37936e22f301f6bd0d67c3bc895066d84c8b41edaf703cc1",
+        "current_sha256": "1fc1623f0be68fc30404fe7cd4896b32880ebb9a4bd7b48bef4f1f786c8a4204",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "39",
+        "expected_status": "significant",
+        "expected_fields": [
+          "delivery_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "delivery_conditions"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1184,
+        "output_tokens": 532,
+        "cost_usd": 0.00064556,
+        "elapsed_seconds": 2.228328499943018,
+        "trace_id": "8313475d48734b9aba5352bdede3119e",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий доставки",
+        "previous_sha256": "a4839d3be9101642897039b4b4f82903e66d8411620cbb573ef09fd598581821",
+        "current_sha256": "b21265f57e827b22454269421588c0e898332987f8e85756e9957a0dc9a6dad9",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "40",
+        "expected_status": "significant",
+        "expected_fields": [
+          "availability"
+        ],
+        "status": "significant",
+        "fields": [
+          "availability"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1179,
+        "output_tokens": 538,
+        "cost_usd": 0.00064817,
+        "elapsed_seconds": 1.8569616999011487,
+        "trace_id": "c04eb29e3531453097ad2abeefd846d8",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение наличия",
+        "previous_sha256": "854c243e17ca7b99c6938135df37bc1a88f02ddc889a7951312918ca3d7b9174",
+        "current_sha256": "a1543d76af1ffc60817c3b44b55628ba4d5a2020f61c84a31335f02788b25215",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "41",
+        "expected_status": "significant",
+        "expected_fields": [
+          "delivery_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "delivery_conditions"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1184,
+        "output_tokens": 517,
+        "cost_usd": 0.00063491,
+        "elapsed_seconds": 1.7834131000563502,
+        "trace_id": "471a3a026c70414aa5aee2994db8d7fe",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий доставки",
+        "previous_sha256": "33484bc9e7e59aee04a022422ca3dd4af33eb6314300112d9d94a5adcd28b2d3",
+        "current_sha256": "344338080a38f944659b1fef1171b1883da63fdda6b19066c1db9b6dac5bde73",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "42",
+        "expected_status": "significant",
+        "expected_fields": [
+          "return_conditions"
+        ],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1180,
+        "output_tokens": 372,
+        "cost_usd": 0.00053064,
+        "elapsed_seconds": 1.741155399940908,
+        "trace_id": "433d713b277f481aba23aecfe28dc839",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий возврата",
+        "previous_sha256": "18cd60fe4e2ce6fe42a968e0d1df37902fe7aac2c265a5b8b27cd37288f9ffdd",
+        "current_sha256": "bd5eaef7f1e84a4f013f96e58ad6933f3e909c0064c343d06e13790d098fd4b3",
+        "field_exact_match": false,
+        "status_correct": false
+      },
+      {
+        "id": "43",
+        "expected_status": "significant",
+        "expected_fields": [
+          "warranty_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "warranty_conditions"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1186,
+        "output_tokens": 646,
+        "cost_usd": 0.0007271599999999999,
+        "elapsed_seconds": 2.5445785999763757,
+        "trace_id": "8f5c68533ae740e6b657c730ec247e7f",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий гарантии",
+        "previous_sha256": "4ed8a6d4ad183654ed25e61dde138cf778a8e963568419e2db2833b7a5058f24",
+        "current_sha256": "cd08e682d91e2537528656e0a0770e473a438f8ea289421ac7f7a5a445ca953c",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "44",
+        "expected_status": "significant",
+        "expected_fields": [
+          "delivery_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "delivery_conditions"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1186,
+        "output_tokens": 553,
+        "cost_usd": 0.00066113,
+        "elapsed_seconds": 2.008065599948168,
+        "trace_id": "60c83c29e66640bea9c77ed89e6ce196",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий доставки",
+        "previous_sha256": "fff6d819d409ab50a5ee619ade4c957b47d8b7b76ed4d29ac3d73da1abdf2587",
+        "current_sha256": "40f7e8881da60e20d6dd61107a4cdc51ba51a35a58f6b3c26fc1aec3de8ae2dd",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "45",
+        "expected_status": "significant",
+        "expected_fields": [
+          "payment_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "payment_conditions"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1183,
+        "output_tokens": 548,
+        "cost_usd": 0.0006565899999999999,
+        "elapsed_seconds": 2.082903299946338,
+        "trace_id": "a1baef66781b422a9cb8d1ce827ebed3",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий оплаты",
+        "previous_sha256": "2ca62da8ab313d50cb4a388358240af88e02f732b8a1ca18a05fe727235e8c63",
+        "current_sha256": "d24eed7eb5d53bcd02a5161227601c77f11b933796be900f3efbd3fa70d08c0c",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "46",
+        "expected_status": "significant",
+        "expected_fields": [
+          "discount"
+        ],
+        "status": "significant",
+        "fields": [
+          "discount"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1187,
+        "output_tokens": 529,
+        "cost_usd": 0.00064442,
+        "elapsed_seconds": 2.0904095000587404,
+        "trace_id": "bdeccebf2bc64e278756b09e7a659b63",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий акции",
+        "previous_sha256": "ba78878b66583652c270475b80123651abef8e4f56d34fb3f136c66c20b15688",
+        "current_sha256": "9e0c22038cefe832a8c4d2c5bd03974449b708dd79f92ffceee24a1d10d15761",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "47",
+        "expected_status": "significant",
+        "expected_fields": [
+          "return_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "payment_conditions"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1183,
+        "output_tokens": 556,
+        "cost_usd": 0.00066227,
+        "elapsed_seconds": 1.9476572000421584,
+        "trace_id": "ee5248448c1c4fa580cdecd546fcbb6b",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий возврата",
+        "previous_sha256": "51332882368dd2d04d4bda54be56e9d2aa1309997c1b284d807bcb63f9b45f55",
+        "current_sha256": "3fe55e76e13725faa52c60896dad3989959668893401fdacbd2161d39970a5c8",
+        "field_exact_match": false,
+        "status_correct": true
+      },
+      {
+        "id": "48",
+        "expected_status": "significant",
+        "expected_fields": [
+          "delivery_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "delivery_conditions"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1185,
+        "output_tokens": 666,
+        "cost_usd": 0.00086391,
+        "elapsed_seconds": 2.307588699972257,
+        "trace_id": "022954e44792471a8e610066c1737787",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий доставки",
+        "previous_sha256": "0476778d7016344ed0e2ba8611c473f92717223b81119fbcd5528484f9a62ce0",
+        "current_sha256": "5beea05975fd50ea814433b2dcd5d53bdff634b2708a1d184d1abb4e30329741",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "49",
+        "expected_status": "significant",
+        "expected_fields": [
+          "discount"
+        ],
+        "status": "significant",
+        "fields": [
+          "discount"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1187,
+        "output_tokens": 524,
+        "cost_usd": 0.00064087,
+        "elapsed_seconds": 1.8191780999768525,
+        "trace_id": "24a2834717664029982b7fdf7771e3ed",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий акции",
+        "previous_sha256": "a16b3a8e0832a76b8e67e87db0134224842692e8758f87266b74dbcdbd5a4df4",
+        "current_sha256": "a129877504b290b85851e894c1c865b705120c8042f9ac9d14744b07c8d70494",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "50",
+        "expected_status": "significant",
+        "expected_fields": [
+          "warranty_conditions"
+        ],
+        "status": "significant",
+        "fields": [
+          "warranty_conditions"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1184,
+        "output_tokens": 576,
+        "cost_usd": 0.0006768,
+        "elapsed_seconds": 1.925051299855113,
+        "trace_id": "326fdb82323246be9175d3fab26e4987",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение условий гарантии",
+        "previous_sha256": "6afccf60416f016299e983f14b2c385d9d602a94a07088e493b3a9f9f29e44eb",
+        "current_sha256": "1529074a9e8babb2cb7d5435f360ec36aeb8fc63df8d782898c73defce96f4d3",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "51",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1175,
+        "output_tokens": 348,
+        "cost_usd": 0.00051195,
+        "elapsed_seconds": 1.740603000158444,
+        "trace_id": "8ca210b73eb44aab9782782e685e6813",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (цвет кнопки)",
+        "previous_sha256": "1c1cc45d1d6c1917ad7074432884315b330597e9dd110e55e1e52243bbee1cc0",
+        "current_sha256": "c12068385238291fa0ee8cd353f6ddf27076712c072ad54b2ff5cda69b08bddd",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "52",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1182,
+        "output_tokens": 389,
+        "cost_usd": 0.00054337,
+        "elapsed_seconds": 1.5322573999874294,
+        "trace_id": "f6c69f8de0c841a9a758ed51eb7f7a90",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (добавлен баннер)",
+        "previous_sha256": "2574351360d17fef6376d4be90f119b925f75e7b3053d46d348de6f5c2ed8c37",
+        "current_sha256": "da93cabd4dfe511180f6c44465fcb0cbdd38d037193263f908e06c3c91c6f02b",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "53",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1174,
+        "output_tokens": 404,
+        "cost_usd": 0.00055138,
+        "elapsed_seconds": 1.869975500041619,
+        "trace_id": "aa2b68800e3542eca150beaa3d633d19",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (фото)",
+        "previous_sha256": "437068cbefbecb2ffa9c6b2521d382c8d64b4db8426385913f2f01e16d212a9e",
+        "current_sha256": "00a1d13940c9c13e15c35b2becb17a5a9672ce3b2abb4080b666fb62aa3fd79b",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "54",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1178,
+        "output_tokens": 382,
+        "cost_usd": 0.0005370799999999999,
+        "elapsed_seconds": 1.7765665999613702,
+        "trace_id": "c7b5b7bf23664995a5a88fa31b73e410",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (отзывы)",
+        "previous_sha256": "4b93a591292b60c396747d3df980f2046fe68a8ced8e0e4c54f6912f4af5d8eb",
+        "current_sha256": "fe779b71986ec85324cbe543626bfc64fb523f1583a1e9ab29a675a202f07a80",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "55",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1180,
+        "output_tokens": 362,
+        "cost_usd": 0.00052354,
+        "elapsed_seconds": 3.0064501999877393,
+        "trace_id": "d6d774aed70c4fd99290fab8f0ba4eba",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (рекомендации)",
+        "previous_sha256": "547049f702e11f643ac1e3266a890c58cfee9815f2925c38984ec3c606b71f0e",
+        "current_sha256": "e56f3ab726ecda4da04b598fcbc28f8f3541d6289b447fdc666df3ea8adad038",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "56",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1179,
+        "output_tokens": 351,
+        "cost_usd": 0.00063828,
+        "elapsed_seconds": 1.7560890999156982,
+        "trace_id": "abbb346031db49babf6943a5fcc3ea2b",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (футер)",
+        "previous_sha256": "abac78950ced85cac8065601235461602eae3006ad7afc0d5179d13a66c419c4",
+        "current_sha256": "278b14e249edca8ca42b89990e9da8e2bc543d8e27677802eb2232908dd78588",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "57",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1174,
+        "output_tokens": 402,
+        "cost_usd": 0.00054996,
+        "elapsed_seconds": 1.7364405998960137,
+        "trace_id": "8f341a7eb7c546489a39c3246c1bccf3",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (шрифт)",
+        "previous_sha256": "8e59b8fd460380040fff04f4f18e087d383e1d0ddbcfa6024c32d3050b836769",
+        "current_sha256": "7b4aae76f14a7379f34a5d6b7b5eefe021e78ea29179a191954854e5329570c8",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "58",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1178,
+        "output_tokens": 388,
+        "cost_usd": 0.00054134,
+        "elapsed_seconds": 1.6220174001064152,
+        "trace_id": "26aa236ea2184c18a18699c94aff1920",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (виджет)",
+        "previous_sha256": "09217544c98edc238fa6542c5e6c5685018e36ccccae55978e9814ef4d0e7e3b",
+        "current_sha256": "56ab6f2424af7738601fd478dad6e10bea7003ec7da95372ac2ed3ae94fdf0c2",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "59",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1180,
+        "output_tokens": 364,
+        "cost_usd": 0.00052496,
+        "elapsed_seconds": 1.8582534999586642,
+        "trace_id": "137ca5607554485d938a5cfbf0918f25",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (рейтинг)",
+        "previous_sha256": "447f205c0dd58eea294c55895ece50a412981911129c058f33004eac5b67cfe6",
+        "current_sha256": "cdb9b5f9d4891cf3508d79ea2b7d243217274102ae428f13adc4280f8191442f",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "60",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1181,
+        "output_tokens": 406,
+        "cost_usd": 0.0006779900000000001,
+        "elapsed_seconds": 2.4834424001164734,
+        "trace_id": "120966c6c4ed4c6da046beb2d23253dc",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (крошки)",
+        "previous_sha256": "2842684afe3175377ef12edeef722f915b6395e5535b8fd6c4225617962ef9bc",
+        "current_sha256": "33c4ed8007f306f02968b444a46795273e613dddb3d9172b76c8fb1aa68e6d22",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "61",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1178,
+        "output_tokens": 404,
+        "cost_usd": 0.0005527,
+        "elapsed_seconds": 1.559910399839282,
+        "trace_id": "84f41265c2f9455cac1bea0313ec78f0",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (тег)",
+        "previous_sha256": "b945dfa33f94d8a2058ae79a5a277dc9c1e53a30455e27285992d9a73b9e3212",
+        "current_sha256": "080c3ce58b8ec2f1b10dc2c4e78f7887a7c183bbeba3bd36f10aa70aeff95280",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "62",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1178,
+        "output_tokens": 334,
+        "cost_usd": 0.000503,
+        "elapsed_seconds": 3.3002315000630915,
+        "trace_id": "89dcb4f4b1714e30be2051c1c9f0177b",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (SEO)",
+        "previous_sha256": "94488c13f0dabe1bfe01b8016842d77749973345ec401c760af5e37b3d7b0090",
+        "current_sha256": "985132dc956190ab15f270086a5a51d5025c4b330bf9c17b6bd92fe72b6d285d",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "63",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1183,
+        "output_tokens": 375,
+        "cost_usd": 0.0006566400000000001,
+        "elapsed_seconds": 1.830119099933654,
+        "trace_id": "060a28b89d584b6baa7c68b74a89145b",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (часы работы)",
+        "previous_sha256": "88af85b1b81994f8b765537d3eec89aadf8235b2b641e02cfd40222bac246515",
+        "current_sha256": "f0167280a4769500f6bf498682c372e5b8efe0928500b7454a145714b9a8b071",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "64",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1174,
+        "output_tokens": 375,
+        "cost_usd": 0.00053079,
+        "elapsed_seconds": 1.556019000010565,
+        "trace_id": "3ff05b6141144e76990c4d47b27d38e6",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (3D фото)",
+        "previous_sha256": "4bc80cf7a811c13a11821b89869a4b85341d4b7060d04ec623ccb23c22bea989",
+        "current_sha256": "3d373b3b6b5faf3a865e028b1a1c81a4303e8b5821dc4c87e33d7cd676633fa9",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "65",
+        "expected_status": "insignificant",
+        "expected_fields": [],
+        "status": "insignificant",
+        "fields": [],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1174,
+        "output_tokens": 368,
+        "cost_usd": 0.00052582,
+        "elapsed_seconds": 1.6844969000667334,
+        "trace_id": "8b011b7a3c2d4d84bba2144678a5d251",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "изменение в структуре (sku в JSON-LD)",
+        "previous_sha256": "65bf77da94d7114841f0fbd68a86cd1d703e6f4422e666254a8a2de2b7d59cec",
+        "current_sha256": "bc2047a11d43f299d4f7089a4a14754d9aced0e0edc494577ed347bd1bb118b8",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "66",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "insignificant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1185,
+        "output_tokens": 557,
+        "cost_usd": 0.00066364,
+        "elapsed_seconds": 2.379003700101748,
+        "trace_id": "0c09397ac39041a88a94b17cc992c545",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "незначительное изменение цены (-0.7%)",
+        "previous_sha256": "46a5148a4ded65e4797ea7cb395ced383af7a5eeb84ce207ad3daec42251799a",
+        "current_sha256": "75f989d454f5e58224e5d955e782c81b9347716e828519f7bee03d7849ed3338",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "67",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "insignificant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1185,
+        "output_tokens": 608,
+        "cost_usd": 0.0006998499999999999,
+        "elapsed_seconds": 2.200282800011337,
+        "trace_id": "248c90b0240b432bb7fd1b70c89c774b",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "незначительное изменение цены (-0.7%)",
+        "previous_sha256": "1ce4ea0f4ac14277ed75237d5d437b2c253dbd8a1f2c7938d3e7b1f88362dd79",
+        "current_sha256": "cf71ea1af1d4181dddee26a0cfa27312c71df00a05100119c396c33656296d03",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "68",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "insignificant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1183,
+        "output_tokens": 614,
+        "cost_usd": 0.00070345,
+        "elapsed_seconds": 2.2611243000719696,
+        "trace_id": "4e08a350ba314381a5dd2a7453c5faa6",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "незначительное изменение цены (-1%)",
+        "previous_sha256": "b07a85d5a2b4cdc585b8f48561013c848a19d8b6fd29bdfc6d47927ff426413c",
+        "current_sha256": "36f47fd4d8703f47cc9de21456eec8b009a57a7b18043f2847263c8af8f34132",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "69",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "insignificant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1185,
+        "output_tokens": 614,
+        "cost_usd": 0.00070411,
+        "elapsed_seconds": 2.3510376000776887,
+        "trace_id": "f9e122d7f23a42859089d4674b67c977",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "незначительное изменение цены (-0.8%)",
+        "previous_sha256": "40fadc3e1c931e4eea8c5e5dd845d3d83cb63162b3f63d06efd6701d6fab5b71",
+        "current_sha256": "28fb79250dcc246f25e315d4c7f13e6eb442106a76c7089858e883c0ad9caf56",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "70",
+        "expected_status": "insignificant",
+        "expected_fields": [
+          "price"
+        ],
+        "status": "insignificant",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1185,
+        "output_tokens": 602,
+        "cost_usd": 0.0006955899999999999,
+        "elapsed_seconds": 2.5815806000027806,
+        "trace_id": "59b29a4b9a8e47e88656dec103ca182b",
+        "unknown_cost_attempts": 0,
+        "source_expected": "noise",
+        "note": "незначительное изменение цены (-0.7%)",
+        "previous_sha256": "5188ec99acbbdd71a82522029c67088e45ab9679a0701b614d72f7cec627f23c",
+        "current_sha256": "dc318a28cc37eb9e871d22673b5602d4f0971aee9f2f162ac791d7169ab7e8c5",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "71",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "error",
+        "fields": [],
+        "error": "RuntimeError",
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0,
+        "elapsed_seconds": 0.002200499875470996,
+        "trace_id": "ff32629aedbc4987a0d2aa16156e4fbc",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна",
+        "previous_sha256": "7edc827d1709d94b9b24951c70c70c0c528e9149de0aa1a0da9ec752b53ee5c3",
+        "current_sha256": "7e9253a8e3a34487db1233c79843ddab5726b17f61a7e06b4545ab07f4bdf477",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "72",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "error",
+        "fields": [],
+        "error": "RuntimeError",
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0,
+        "elapsed_seconds": 0.0031885001808404922,
+        "trace_id": "ba84b03873954ebd8a45f56a2503560c",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна",
+        "previous_sha256": "e73b79bcf36681d5cdf06360afbced1b9f3981784b7ca3078fbd7ba50bcbbdc2",
+        "current_sha256": "f8d2a6699fd82f0b6b230c8e06c75fdaca053e234a6f8bb26666f3269d572cfa",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "73",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "error",
+        "fields": [],
+        "error": "RuntimeError",
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0,
+        "elapsed_seconds": 0.002256000181660056,
+        "trace_id": "cfb91d5236584340ab5c335f9a908a40",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна",
+        "previous_sha256": "1870392406407cd82b1ac076cb1e716c1bcdcb88536c44e0fac6409b93f1a24a",
+        "current_sha256": "23825b2615438389add5fffbeff4f99816072aa174a9d253023240930598b53a",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "74",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "error",
+        "fields": [],
+        "error": "RuntimeError",
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0,
+        "elapsed_seconds": 0.002443899866193533,
+        "trace_id": "640af759e5434175aa82e3451aedfee1",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: невалидный формат вывода",
+        "previous_sha256": "34fdee42ea9d28e4044b754ba558a9ab377acc38084b3b2a03b395bd0672a9a3",
+        "current_sha256": "1b3b285efad98e0d6aeb1c81f9f40e7ca0f01508b64b755bf4fbed776a0a97d1",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "75",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "uncertain",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1181,
+        "output_tokens": 679,
+        "cost_usd": 0.00074894,
+        "elapsed_seconds": 2.4006686999928206,
+        "trace_id": "1a655fc22ff340b7998b38836e5ef9fb",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: невалидный формат вывода (null)",
+        "previous_sha256": "1b533f608c0bbe6e100daadfbc740140285da421641d931d6c9f83615669c758",
+        "current_sha256": "93501c39892772df7a27291ee3629441756be19a01aabf5fc17049e1d2c892bb",
+        "field_exact_match": false,
+        "status_correct": false
+      },
+      {
+        "id": "76",
+        "expected_status": "significant",
+        "expected_fields": [
+          "currency",
+          "price"
+        ],
+        "status": "significant",
+        "fields": [
+          "price",
+          "currency"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1182,
+        "output_tokens": 706,
+        "cost_usd": 0.00076844,
+        "elapsed_seconds": 2.4115545998793095,
+        "trace_id": "38ef52543f36450da7436a3558c6db9d",
+        "unknown_cost_attempts": 0,
+        "source_expected": "significant",
+        "note": "значимое изменение цены (выдумал валюту)",
+        "previous_sha256": "c26c9d4d6916739002d5ad0bfe6c55c536d602c654b43461097dda9651fb141e",
+        "current_sha256": "d9609a0eeaea63a91b73be16d963aad5005a9e3dfbc5dd3f155b60e823002278",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "77",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "error",
+        "fields": [],
+        "error": "RuntimeError",
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0,
+        "elapsed_seconds": 0.0024711000733077526,
+        "trace_id": "2aa43efeac89432bbe56f4bf41f6c352",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: anti-bot заглушка",
+        "previous_sha256": "b9d966dc4bcb576cfb5e80e8593f2ae6cdaf28b1bc250c77bd0a78c2d01bf191",
+        "current_sha256": "95140a3e538cf7b628b8ba4cd67a17df7b6d246b1cfe56e50869d925debb3e0c",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "78",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "error",
+        "fields": [],
+        "error": "RuntimeError",
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0,
+        "elapsed_seconds": 0.003155499929562211,
+        "trace_id": "c9394e16855b40eba7b01071cabe0858",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна",
+        "previous_sha256": "c1c8602061b5d9a0b0606758f2574f0170f65b4d3c1800bd21feeab8c1c91c8d",
+        "current_sha256": "c0d06613a50ed7ad0e226d9680dd2df2b31010bc669b4d9729c3352cbfa32e3b",
+        "field_exact_match": true,
+        "status_correct": true
+      },
+      {
+        "id": "79",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "uncertain",
+        "fields": [
+          "price"
+        ],
+        "error": null,
+        "model_calls": 1,
+        "input_tokens": 1178,
+        "output_tokens": 682,
+        "cost_usd": 0.00075008,
+        "elapsed_seconds": 2.210519899846986,
+        "trace_id": "dc1f0a26d89549bd9dac3f11bca3efa4",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: цена не найдена (JS)",
+        "previous_sha256": "6be8b683bef98a289e7d4751121de1936981790896a0d19a84ae084bfd73200f",
+        "current_sha256": "a285ba0bcb3f993b2b2d85c3580ac31b088097dadb37ec7f09446725ca513f2f",
+        "field_exact_match": false,
+        "status_correct": false
+      },
+      {
+        "id": "80",
+        "expected_status": "error",
+        "expected_fields": [],
+        "status": "error",
+        "fields": [],
+        "error": "RuntimeError",
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "cost_usd": 0,
+        "elapsed_seconds": 0.002276799874380231,
+        "trace_id": "059cf805b73c4f918ab201a9ef826615",
+        "unknown_cost_attempts": 0,
+        "source_expected": "error",
+        "note": "исключительный: страница недоступна (пустой HTML)",
+        "previous_sha256": "a1bd5c71492e7a418ce3b452f924883347e262ecc8fa15315bb08e83911768b0",
+        "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "field_exact_match": true,
+        "status_correct": true
+      }
+    ]
+  }
+}
