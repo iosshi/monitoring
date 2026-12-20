@@ -1,0 +1,496 @@
+{
+  "input": {
+    "seconds": [
+      609.0,
+      856.6
+    ],
+    "ever_flagged": {
+      "n": 19,
+      "same_action": 13,
+      "agreed_actions": {
+        "Без сигнала": 2,
+        "Повторить сбор": 10,
+        "Сигнал": 1
+      },
+      "action_kappa": 0.3804347826086957,
+      "need": {
+        "n": 18,
+        "missing": 1,
+        "equal": 17,
+        "agreement": 0.9444444444444444,
+        "kappa": 0.0
+      },
+      "both_high": {
+        "n": 4,
+        "same_action": 3,
+        "agreed_actions": {
+          "Без сигнала": 2,
+          "Повторить сбор": 1
+        },
+        "action_kappa": 0.6,
+        "need": {
+          "n": 4,
+          "missing": 0,
+          "equal": 4,
+          "agreement": 1.0,
+          "kappa": null
+        }
+      },
+      "by_repeat": {
+        "1": [
+          {
+            "n": 18,
+            "excluded": 1,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          },
+          {
+            "n": 19,
+            "excluded": 0,
+            "tp": 1,
+            "fp": 18,
+            "fn": 0,
+            "tn": 0,
+            "precision": 0.05263157894736842,
+            "recall": 1.0,
+            "human_count": 1,
+            "human_share": 0.05263157894736842
+          }
+        ],
+        "2": [
+          {
+            "n": 18,
+            "excluded": 1,
+            "tp": 0,
+            "fp": 17,
+            "fn": 0,
+            "tn": 1,
+            "precision": 0.0,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          },
+          {
+            "n": 19,
+            "excluded": 0,
+            "tp": 1,
+            "fp": 17,
+            "fn": 0,
+            "tn": 1,
+            "precision": 0.05555555555555555,
+            "recall": 1.0,
+            "human_count": 1,
+            "human_share": 0.05263157894736842
+          }
+        ],
+        "3": [
+          {
+            "n": 18,
+            "excluded": 1,
+            "tp": 0,
+            "fp": 14,
+            "fn": 0,
+            "tn": 4,
+            "precision": 0.0,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          },
+          {
+            "n": 19,
+            "excluded": 0,
+            "tp": 1,
+            "fp": 14,
+            "fn": 0,
+            "tn": 4,
+            "precision": 0.06666666666666667,
+            "recall": 1.0,
+            "human_count": 1,
+            "human_share": 0.05263157894736842
+          }
+        ]
+      }
+    },
+    "never_flagged": {
+      "n": 35,
+      "same_action": 28,
+      "agreed_actions": {
+        "Без сигнала": 9,
+        "Сигнал": 19
+      },
+      "action_kappa": 0.5882352941176471,
+      "need": {
+        "n": 35,
+        "missing": 0,
+        "equal": 35,
+        "agreement": 1.0,
+        "kappa": null
+      },
+      "both_high": {
+        "n": 20,
+        "same_action": 18,
+        "agreed_actions": {
+          "Без сигнала": 6,
+          "Сигнал": 12
+        },
+        "action_kappa": 0.782608695652174,
+        "need": {
+          "n": 20,
+          "missing": 0,
+          "equal": 20,
+          "agreement": 1.0,
+          "kappa": null
+        }
+      },
+      "by_repeat": {
+        "1": [
+          {
+            "n": 35,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 35,
+            "precision": null,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          },
+          {
+            "n": 35,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 35,
+            "precision": null,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          }
+        ],
+        "2": [
+          {
+            "n": 35,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 35,
+            "precision": null,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          },
+          {
+            "n": 35,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 35,
+            "precision": null,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          }
+        ],
+        "3": [
+          {
+            "n": 35,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 35,
+            "precision": null,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          },
+          {
+            "n": 35,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 35,
+            "precision": null,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          }
+        ]
+      }
+    }
+  },
+  "output": {
+    "seconds": [
+      1063.8,
+      849.8
+    ],
+    "ever_flagged": {
+      "n": 23,
+      "same_action": 18,
+      "agreed_actions": {
+        "Исправить": 3,
+        "Повторить сбор": 14,
+        "Оставить": 1
+      },
+      "action_kappa": 0.5381526104417671,
+      "need": {
+        "n": 23,
+        "missing": 0,
+        "equal": 21,
+        "agreement": 0.9130434782608695,
+        "kappa": 0.0
+      },
+      "both_high": {
+        "n": 1,
+        "same_action": 1,
+        "agreed_actions": {
+          "Оставить": 1
+        },
+        "action_kappa": null,
+        "need": {
+          "n": 1,
+          "missing": 0,
+          "equal": 1,
+          "agreement": 1.0,
+          "kappa": null
+        }
+      },
+      "by_repeat": {
+        "1": [
+          {
+            "n": 19,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 19,
+            "fn": 0,
+            "tn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          },
+          {
+            "n": 19,
+            "excluded": 0,
+            "tp": 2,
+            "fp": 17,
+            "fn": 0,
+            "tn": 0,
+            "precision": 0.10526315789473684,
+            "recall": 1.0,
+            "human_count": 2,
+            "human_share": 0.10526315789473684
+          }
+        ],
+        "2": [
+          {
+            "n": 19,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 18,
+            "fn": 0,
+            "tn": 1,
+            "precision": 0.0,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          },
+          {
+            "n": 19,
+            "excluded": 0,
+            "tp": 2,
+            "fp": 16,
+            "fn": 0,
+            "tn": 1,
+            "precision": 0.1111111111111111,
+            "recall": 1.0,
+            "human_count": 2,
+            "human_share": 0.10526315789473684
+          }
+        ],
+        "3": [
+          {
+            "n": 19,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 15,
+            "fn": 0,
+            "tn": 4,
+            "precision": 0.0,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          },
+          {
+            "n": 19,
+            "excluded": 0,
+            "tp": 2,
+            "fp": 13,
+            "fn": 0,
+            "tn": 4,
+            "precision": 0.13333333333333333,
+            "recall": 1.0,
+            "human_count": 2,
+            "human_share": 0.10526315789473684
+          }
+        ]
+      }
+    },
+    "never_flagged": {
+      "n": 44,
+      "same_action": 40,
+      "agreed_actions": {
+        "Оставить": 37,
+        "Исправить": 3
+      },
+      "action_kappa": 0.5510204081632653,
+      "need": {
+        "n": 44,
+        "missing": 0,
+        "equal": 44,
+        "agreement": 1.0,
+        "kappa": null
+      },
+      "both_high": {
+        "n": 35,
+        "same_action": 35,
+        "agreed_actions": {
+          "Оставить": 34,
+          "Исправить": 1
+        },
+        "action_kappa": 1.0,
+        "need": {
+          "n": 35,
+          "missing": 0,
+          "equal": 35,
+          "agreement": 1.0,
+          "kappa": null
+        }
+      },
+      "by_repeat": {
+        "1": [
+          {
+            "n": 35,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 35,
+            "precision": null,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          },
+          {
+            "n": 35,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 35,
+            "precision": null,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          }
+        ],
+        "2": [
+          {
+            "n": 35,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 35,
+            "precision": null,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          },
+          {
+            "n": 35,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 35,
+            "precision": null,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          }
+        ],
+        "3": [
+          {
+            "n": 35,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 35,
+            "precision": null,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          },
+          {
+            "n": 35,
+            "excluded": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "tn": 35,
+            "precision": null,
+            "recall": null,
+            "human_count": 0,
+            "human_share": 0.0
+          }
+        ]
+      }
+    },
+    "flagged": {
+      "n": 19,
+      "same_action": 15,
+      "agreed_actions": {
+        "Исправить": 2,
+        "Повторить сбор": 13
+      },
+      "action_kappa": 0.46099290780141844,
+      "need": {
+        "n": 19,
+        "missing": 0,
+        "equal": 17,
+        "agreement": 0.8947368421052632,
+        "kappa": 0.0
+      }
+    },
+    "unflagged": {
+      "n": 48,
+      "same_action": 43,
+      "agreed_actions": {
+        "Оставить": 38,
+        "Исправить": 4,
+        "Повторить сбор": 1
+      },
+      "action_kappa": 0.6172248803827751,
+      "need": {
+        "n": 48,
+        "missing": 0,
+        "equal": 48,
+        "agreement": 1.0,
+        "kappa": null
+      }
+    }
+  }
+}

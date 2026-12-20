@@ -1,0 +1,28 @@
+{
+  "mode": "live",
+  "repeats": 4,
+  "channel": "chrome",
+  "model": "openai/gpt-oss-120b",
+  "workers": 1,
+  "timeout_seconds": 60,
+  "steps": 20,
+  "navigation_ms": 30000,
+  "pacing_seconds": 15,
+  "python": "3.12.0",
+  "playwright": "1.64.1",
+  "status": "complete",
+  "files": {
+    "defense_live.py": "abfe4363a7ae15815854c744a3a2484d1abbd96827bf6738819ca3a6ab5d6869",
+    "batch.py": "e2531f83fa3eb983cc6e83845f7a7c69bdc67362d7ea71428f735bdac9d1e8ad",
+    "pipeline.py": "a981ac734c9f08aff50975804f830d3ad8396d648496665933f9dbf226973a0b",
+    "browser_fetcher.py": "39fa3c069791605564bfcbc002ed343a35a37a23b5c856d0b59d923fd85d6b73",
+    "prompts.py": "41db51117f68a956614b6e36340e66320c739172c8a7ad98f7ea37be5b20486d"
+  },
+  "product_hash": "6b9b5557d4c7b2440dbcbb603668a837ff04e14c78c4f4d3ecc30f4697582a5c",
+  "n": 12,
+  "domains": [
+    "books.toscrape.com",
+    "scrapeme.live",
+    "webscraper.io"
+  ]
+}

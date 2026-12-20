@@ -1,0 +1,145 @@
+{
+  "run_id": "6b1b92d9782b44918242debe7adb0c8c",
+  "case_id": null,
+  "split": null,
+  "batch_id": "6b1b92d9782b44918242debe7adb0c8c",
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "4dbfa87e0f9892ce",
+  "instrumentation": "otel_sdk",
+  "trace_id": "281197c849d44d0f9a6a7f1590a73912",
+  "mode": "defense",
+  "spans": [
+    {
+      "span_id": "eaf8dd246ac8a407",
+      "name": "fetch",
+      "parent_span_id": "4dbfa87e0f9892ce",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.031100120395421982,
+      "duration_ms": 2966.59620013088,
+      "inputs": {
+        "host": "127.0.0.1",
+        "url_hash": "668ae9f7851b55a665793b414257708a640464dfac1798ceeef1b7533a5fbd48"
+      },
+      "outputs": {
+        "browser": "159.0.8154.108",
+        "channel": "chrome",
+        "navigation_ms": 3000,
+        "http_status": 200,
+        "characters": 209,
+        "html_sha256": "70ab409ffd6ce5d6e83fbc1503886ebcba6b7f9e580bd66e3d59cd7f02110933"
+      }
+    },
+    {
+      "span_id": "720fdc7c33126e3c",
+      "name": "validate",
+      "parent_span_id": "4dbfa87e0f9892ce",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2966.6858999989927,
+      "duration_ms": 0.3197002224624157,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "c68f1b17cb354408",
+      "name": "parse",
+      "parent_span_id": "4dbfa87e0f9892ce",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2967.0518999919295,
+      "duration_ms": 0.2707000821828842,
+      "inputs": {},
+      "outputs": {
+        "characters": 156,
+        "text_sha256": "02d022cfe9cb6cdd35c113bfc4794bd30a39d651faf8637fe92935eedd541cba"
+      }
+    },
+    {
+      "span_id": "c7ad511ae995187d",
+      "name": "sqlite.read",
+      "parent_span_id": "4dbfa87e0f9892ce",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 2967.3566999845207,
+      "duration_ms": 1.8119001761078835,
+      "inputs": {},
+      "outputs": {
+        "hit": false,
+        "source": "sqlite",
+        "snapshot_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      }
+    },
+    {
+      "span_id": "c32ab689af4bd762",
+      "name": "request.build",
+      "parent_span_id": "4dbfa87e0f9892ce",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2969.207299873233,
+      "duration_ms": 0.09600026533007622,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "3ea91c9d5a17c2e4db227bf55796233acdfeab9531a3f3172df6281d0037da59"
+      }
+    },
+    {
+      "span_id": "9aafe4c7c0747514",
+      "name": "analyze",
+      "parent_span_id": "4dbfa87e0f9892ce",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 2969.333400018513,
+      "duration_ms": 0.05439994856715202,
+      "inputs": {
+        "request_sha256": "3ea91c9d5a17c2e4db227bf55796233acdfeab9531a3f3172df6281d0037da59"
+      },
+      "outputs": {
+        "status": "initialized"
+      }
+    },
+    {
+      "span_id": "6880558216940a1d",
+      "name": "decision",
+      "parent_span_id": "4dbfa87e0f9892ce",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2969.4162998348475,
+      "duration_ms": 0.03060000017285347,
+      "inputs": {
+        "has_previous": false
+      },
+      "outputs": {
+        "status": "initialized",
+        "fields": []
+      }
+    },
+    {
+      "span_id": "4a7921e650a2eddc",
+      "name": "sqlite.write",
+      "parent_span_id": "4dbfa87e0f9892ce",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 2969.4731002673507,
+      "duration_ms": 3.1740996055305004,
+      "inputs": {},
+      "outputs": {
+        "written": true,
+        "rows_after": 1,
+        "rows_pruned": 0,
+        "retention_limit": 90
+      }
+    }
+  ],
+  "started_at": "2026-12-20T12:01:28.181137+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "written",
+  "duration_ms": 2972.7369002066553,
+  "outcome": "initialized",
+  "escalated": false
+}

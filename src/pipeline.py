@@ -12,7 +12,8 @@ from src.observability.trace import ProductTrace, active, digest
 
 def run_pipeline(url, product_description, significance_criteria, previous_snapshot_override=None,
                  *, fetcher=fetch_page, analyzer_factory=GroqClient, persist=True,
-                 trace_context=None, db_path=None, max_steps=20, timeout_seconds=60):
+                 trace_context=None, db_path=None, max_steps=20, timeout_seconds=60,
+                 diagnostics=None):
     """Process one product. Only explicitly designated public fixtures are replayable."""
     trace = ProductTrace(trace_context, max_steps, timeout_seconds)
     token = active.set(trace)
@@ -85,7 +86,7 @@ def run_pipeline(url, product_description, significance_criteria, previous_snaps
         with trace.step("decision", {"has_previous": previous is not None}) as span:
             if result.current_snapshot and result.current_snapshot.source_url != request.source_url:
                 raise ValueError("Model snapshot source URL differs from request")
-            if previous is None and result.status != AnalysisStatus.INITIALIZED:
+            if previous is None and result.status not in (AnalysisStatus.INITIALIZED, AnalysisStatus.UNCERTAIN):
                 raise ValueError("Expected INITIALIZED status for a new product")
             if previous is not None and result.status == AnalysisStatus.INITIALIZED:
                 raise ValueError("Unexpected INITIALIZED status for an existing product")
@@ -115,4 +116,11 @@ def run_pipeline(url, product_description, significance_criteria, previous_snaps
         raise
     finally:
         active.reset(token)
-        trace.finish(outcome, error)
+        try:
+            trace.finish(outcome, error)
+        except Exception as exc:
+            # SQLite may already be committed. Export must not hide a signal or
+            # replace the exception from a failed product operation.
+            trace.report_export_error(exc)
+        if diagnostics is not None and trace.export_error:
+            diagnostics["trace_error"] = trace.export_error

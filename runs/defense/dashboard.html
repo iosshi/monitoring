@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мониторинг конкурентов · Защита</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ee;color:#102f37;font:clamp(16px,1.85vw,36px)/1.36 "Segoe UI",sans-serif}
+body,button{font-family:"Segoe UI",sans-serif}main{max-width:56em;margin:auto;padding:4vh 5vw 12vh}
+header,nav{display:flex;align-items:center;gap:1em;font-size:.72em;font-weight:600}header{border-bottom:2px solid #153941;padding-bottom:1em}
+header span{margin-left:auto}section{padding-top:5vh}section:not(.on){display:none}
+h1{font-size:2.3em;line-height:1.08;letter-spacing:-.04em;max-width:20em;margin:.36em 0 .6em}
+h2{font-size:.73em;text-transform:uppercase;letter-spacing:.12em;margin:0;color:#056e65}
+p{max-width:45em;margin:.75em 0}small{font-size:.76em;color:#405960}b,a,output{color:#006d63}strong{color:#b3391a}
+a{text-underline-offset:.18em}table{border-collapse:collapse;width:100%;font-size:.9em;font-variant-numeric:tabular-nums}
+td,th{padding:.44em .2em;border-bottom:1px solid #becac4;text-align:right}td:first-child,th:first-child{text-align:left}
+th{font-size:.83em;color:#405960}nav{position:fixed;bottom:0;left:0;right:0;background:#102f37;color:white;justify-content:center;padding:.7em}
+button{font-size:1em;border:1px solid #84a09f;background:none;color:inherit;padding:.25em .85em;cursor:pointer}
+button:disabled{opacity:.45}button:hover,button:focus{background:#24565a}input{accent-color:#006d63;width:36%;vertical-align:middle}
+.hero{font-size:3.4em;line-height:1.1;letter-spacing:-.05em;display:block;margin:.32em 0}
+.line{border-top:1px solid #becac4;padding:.6em 0;display:grid;grid-template-columns:27% auto;gap:.7em}
+.bar{background:#d7e5dd;height:.42em;margin:.22em 0 .65em}.bar i{background:#00776a;height:100%;display:block}
+@media print{@page{size:landscape;margin:10mm}nav,header,input{display:none}main{padding:0}section:not(.on),section{display:block;break-after:page;padding:0}section:last-child{break-after:auto}}
+</style>
+<main><header>Инженерия LLM-систем <span>БПМИ244 · 21.12.2026</span></header>
+<section class="on"><h2>01 / Клиент</h2><h1>Мониторинг цен и условий конкурентов</h1>
+<p>Каждое утро категорийный менеджер решает, стоит ли менять цену или условия продажи. Аналитик вручную сверяет предложения конкурентов.</p>
+<b class="hero">200 страниц в день</b>
+<p>При 1–2 минутах на страницу на обход уходит от 3 ч 20 мин до 6 ч 40 мин. Менеджеру нужны изменения с источником и временем проверки.</p>
+<small>Оценка команды · Ростислав Боженов и Артем Трондин</small></section>
+<section><h2>02 / Три повтора на одних и тех же 104 парах</h2><h1>Ложных тревог меньше, но есть пропуски</h1>
+<table><tr><th>Метод</th><th>Сигналы</th><th>Ложные</th><th>Пропуски</th><th>Precision</th><th>Recall</th></tr>
+<tr><td>HTML-diff</td><td>103</td><td>53</td><td>0</td><td>48,5%</td><td>100%</td></tr>
+<tr><td>Groq · R1</td><td>47</td><td>2</td><td>5</td><td>95,7%</td><td>90%</td></tr>
+<tr><td>Groq · R2</td><td>45</td><td>3</td><td>8</td><td>93,3%</td><td><strong>84%</strong></td></tr>
+<tr><td>Groq · R3</td><td>48</td><td>3</td><td>5</td><td>93,8%</td><td>90%</td></tr></table>
+<p>Во втором повторе предотвратили 50 ложных тревог ценой восьми пропусков. При равных прочих расходах порог выгодности равен <b>6,25 цены ложной тревоги за один пропуск</b>.</p>
+<small>50 значимых изменений · 80 пар регрессии и 24 новые синтетические пары · <a href="reference/checks.json">Сверка</a></small></section>
+<section><h2>03 / Сценарная оценка · рубли за страницу</h2><h1>Выгода зависит от частоты изменений</h1>
+<table><tr><th>Поток</th><th>Ручной труд</th><th>HTML-diff</th><th>Система</th></tr>
+<tr><td>Состав КТ 4</td><td>12,50</td><td>5,25</td><td><strong>8,43</strong></td></tr>
+<tr><td>2% значимых, 1% ошибок входа</td><td>12,50</td><td>6,07</td><td><b>1,42</b></td></tr></table>
+<p>При редких событиях система стоит около <b>284 ₽ за 200 страниц</b>. При составе КТ 4 она проигрывает простому сравнению HTML.</p>
+<small>Допущения R2 · 500 ₽/ч, ручной обход 1,5 мин на страницу, 100 ₽/$, базовая потеря 50 ₽ за пропуск. Автоматические методы включают труд и остаточные потери. Ошибки ручного обхода неизвестны. <a href="economics/frozen-v1/sensitivity.csv">Расчёты</a></small></section>
+<section><h2>04 / Рост нагрузки в 100 раз</h2><h1>Сколько времени останется на страницу?</h1>
+<label>Страниц в день <input id="n" type="range" min="200" max="20000" step="200" value="20000"> <output id="pages"></output></label>
+<p><label>Окно обхода <input id="w" type="range" min="20" max="240" step="20" value="240"> <output id="windowM"></output></label></p>
+<b class="hero" id="budget"></b>
+<div id="limits"></div><p>В среднем на живых сайтах обработка заняла <b>8,90 с</b>. Для 20 000 страниц при 10 обработчиках это около 4 ч 57 мин даже без пауз.</p>
+<small>Расчёт при полной занятости и среднем расходе токенов живой серии. Фактические лимиты аккаунта неизвестны.</small></section>
+<section><h2>05 / Граница автоматизации</h2><h1>Флаг проверки не поймал ни одного пропуска</h1>
+<div>42 ошибки входа из 312 обработок<div class="bar"><i style="width:13.46%"></i></div></div>
+<div>10 неопределённых ответов из 312<div class="bar"><i style="width:3.21%"></i></div></div>
+<p>Всего <b>52 флага на 19 разных парах</b>. Все 18 пропусков в трёх повторах получили статус «незначимо».</p>
+<p>Два участника оценили 67 вариантов решений по 54 парам. В 13 из 19 помеченных вариантов оба выбрали повторный сбор. <b>Четыре из шести</b> совместно предложенных исправлений остались без флага.</p>
+<small>Прогноз для редких изменений · 12,8% страниц требуют просмотра, около 25 минут на 200 страниц. <a href="review/summary-54.json">Сводка анкет</a></small></section>
+<section><h2>06 / Техническая часть</h2><h1>Один товар, один трейс</h1>
+<div class="line"><b>Сбор</b><span>Playwright загружает страницу. Валидатор отклоняет заглушки до запроса к модели.</span></div>
+<div class="line"><b>Сравнение</b><span>Видимый текст, критерии и последний снимок из SQLite поступают в GPT-OSS-120B через Groq.</span></div>
+<div class="line"><b>Решение</b><span>Pydantic проверяет формат. При ошибке или неопределённости остаётся прежний снимок.</span></div>
+<div class="line"><b>Контроль</b><span>До трёх попыток LLM в бюджете 20 шагов и 60 с. Загрузка страницы выполняется один раз.</span></div></section>
+<section><h2>07 / Демонстрация</h2><h1>Что произойдёт после сбоя?</h1>
+<div class="line"><b>Первый день</b><span>В SQLite зафиксирована цена 1 000 ₽.</span></div>
+<div class="line"><b>Второй день</b><span>Имитация HTTP 503. Снимок сохранён, вызов модели пропущен.</span></div>
+<div class="line"><b>Третий день</b><span>Страница снова доступна. Система сравнивает 900 ₽ с последней известной ценой и сообщает о снижении на 10%.</span></div>
+<p><a href="demo/6f4d40c3d8ef496b856f4b0845b43fb8/index.html" target="_blank">Открыть отчёт менеджера</a> · <a href="../kt4/dashboard.html" target="_blank">Открыть 644 трейса КТ 4</a></p>
+<small>Демо работает с локальным анализатором. Отдельная запись с Groq на фикстурах показывает изменение с 1 000 до 920 ₽.</small></section>
+<section><h2>08 / Решение команды</h2><h1>Пилот с ручным контролем критичных товаров</h1>
+<p><strong>84% recall</strong> во втором повторе ниже порога отката 85%. Два других повтора достигли 90% при цели выше 90%.</p>
+<p>На трёх сайтах сохранены <b>48 из 48</b> снимков. P95 с браузером, Groq и SQLite составил <b>12,06 с</b> против 3,005 с на файлах. Браузер занял 74% суммарного времени.</p>
+<p>На локальном HTTP-стенде с фиксированным анализатором <b>9 из 9</b> цепочек прошли проверку. После сбоя система сравнила новую цену с последней сохранённой.</p>
+<small><a href="live/20261220T120524Z-live-9f23a052/summary.json">Измерения по этапам</a> · <a href="fallback/20261220T120016Z-fallback-2f8f8125/checks.json">Восстановление</a></small></section>
+</main>
+<nav><button id="prev">← Назад</button><span id="count"></span><button id="next">Далее →</button><button id="full">На весь экран</button></nav>
+<script>
+const el=id=>document.getElementById(id), slides=[...document.querySelectorAll('section')];
+let index=0;
+function show(i){
+ index=Math.min(slides.length-1,Math.max(0,i));
+ slides.forEach((s,k)=>s.classList.toggle('on',k===index));
+ el('count').textContent=(index+1)+' / '+slides.length;
+ el('prev').disabled=index===0;el('next').disabled=index===slides.length-1;scrollTo(0,0)
+}
+el('prev').onclick=()=>show(index-1);el('next').onclick=()=>show(index+1);
+el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.onkeydown=e=>{if(e.target.tagName==='INPUT')return;
+ if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1);
+ if(/^[1-8]$/.test(e.key))show(Number(e.key)-1)};
+const fmt=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:2});
+function calc(){
+ const n=+el('n').value,w=+el('w').value;
+ el('pages').textContent=fmt(n);el('windowM').textContent=w+' мин';
+ el('budget').textContent=fmt(600*w/n)+' с на страницу';
+ el('limits').textContent=fmt(n/w/60)+' стр./с · '+fmt(n/w*48/48)+' попыток/мин · '+fmt(n/w*91644/48)+' токенов/мин'
+}
+el('n').oninput=el('w').oninput=calc;calc();show(0)
+</script></html>

@@ -1,0 +1,179 @@
+{
+  "run_id": "offline-c6d50c7e89724fcc8deea0b74256041b",
+  "case_id": "availability_round_trip-day-3",
+  "split": "development",
+  "batch_id": null,
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "2323ad7f9d4ed9f8",
+  "instrumentation": "otel_sdk",
+  "trace_id": "f2f0c839c0654de08e38f8672f6a028f",
+  "mode": "scenario",
+  "spans": [
+    {
+      "span_id": "fedceb2f63cff46f",
+      "name": "fetch",
+      "parent_span_id": "2323ad7f9d4ed9f8",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.028899870812892914,
+      "duration_ms": 0.04630023613572121,
+      "inputs": {
+        "host": "example.test",
+        "url_hash": "cf6a74d88d6548c16af6c7bb9b773d495a17580c86454125a5ee48b43dcae4a8"
+      },
+      "outputs": {
+        "characters": 260,
+        "html_sha256": "495607816714672efc060088ad49d3057911f986f2fe2b318c7f9f6f93ff1676"
+      }
+    },
+    {
+      "span_id": "57cd35912936299b",
+      "name": "validate",
+      "parent_span_id": "2323ad7f9d4ed9f8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.13360008597373962,
+      "duration_ms": 0.4078000783920288,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "4a9b821a67f03c2f",
+      "name": "parse",
+      "parent_span_id": "2323ad7f9d4ed9f8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.5761999636888504,
+      "duration_ms": 0.3622998483479023,
+      "inputs": {},
+      "outputs": {
+        "characters": 184,
+        "text_sha256": "594b4d2970f30e953d4fb669124f0e28dad72dee7ee923d6d0f74bc0b7021953",
+        "excerpt": "Desk lamp L-24 Desk lamp L-24 Price: 1000 RUB. Availability: in stock. Product description: brass desk lamp with an adjustable arm and a weighted base. Cable and instructions included."
+      }
+    },
+    {
+      "span_id": "8eed8d79a254d16f",
+      "name": "sqlite.read",
+      "parent_span_id": "2323ad7f9d4ed9f8",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.9765001013875008,
+      "duration_ms": 1.6042999923229218,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "sqlite",
+        "snapshot_sha256": "cce9b186da7316c2bf90cf46c482d6fbeb701ad6cfe8a4f68b564716ce5bb5f6",
+        "snapshot": {
+          "source_url": "https://example.test/scenarios/desk-lamp",
+          "product_name": "Desk lamp L-24",
+          "price": "1000",
+          "currency": "RUB",
+          "discount": null,
+          "availability": "out of stock",
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      }
+    },
+    {
+      "span_id": "a78ccbbc6cd11244",
+      "name": "request.build",
+      "parent_span_id": "2323ad7f9d4ed9f8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2.632400020956993,
+      "duration_ms": 0.10749977082014084,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "b80b7889d94a046c8931782390e702db6011a5390c7c754930e9c07af02c2ee7",
+        "criteria": [
+          "Изменение цены минимум на 5% значимо",
+          "Изменение наличия значимо"
+        ]
+      }
+    },
+    {
+      "span_id": "bf936f5aad4276d6",
+      "name": "analyze",
+      "parent_span_id": "2323ad7f9d4ed9f8",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 2.7739000506699085,
+      "duration_ms": 0.07369974628090858,
+      "inputs": {
+        "request_sha256": "b80b7889d94a046c8931782390e702db6011a5390c7c754930e9c07af02c2ee7"
+      },
+      "outputs": {
+        "status": "significant"
+      }
+    },
+    {
+      "span_id": "1a3468250ac9cca0",
+      "name": "decision",
+      "parent_span_id": "2323ad7f9d4ed9f8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2.878699917346239,
+      "duration_ms": 0.040899962186813354,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "availability"
+        ],
+        "changes": [
+          {
+            "field": "availability",
+            "old_value": "out of stock",
+            "new_value": "in stock",
+            "explanation": "Observed in fixture offer."
+          }
+        ],
+        "snapshot": {
+          "source_url": "https://example.test/scenarios/desk-lamp",
+          "product_name": "Desk lamp L-24",
+          "price": "1000",
+          "currency": "RUB",
+          "discount": null,
+          "availability": "in stock",
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      }
+    },
+    {
+      "span_id": "eba67dc63481ff89",
+      "name": "sqlite.write",
+      "parent_span_id": "2323ad7f9d4ed9f8",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 2.9528001323342323,
+      "duration_ms": 2.8953999280929565,
+      "inputs": {},
+      "outputs": {
+        "written": true,
+        "rows_after": 3,
+        "rows_pruned": 0,
+        "retention_limit": 90
+      }
+    }
+  ],
+  "started_at": "2026-12-20T11:00:31.924774+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "written",
+  "duration_ms": 5.971199832856655,
+  "outcome": "significant",
+  "escalated": false,
+  "fixture_sha256": "579f5693b9438ee1cfeb2c48f4db081b5309d3150c52243b4a76e32aeb0cb109"
+}

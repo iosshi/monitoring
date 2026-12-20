@@ -1,0 +1,98 @@
+[
+  {
+    "url": "https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html",
+    "product_description": "Книга A Light in the Attic",
+    "significance_criteria": [
+      "Изменение цены на 5% и более считается значимым",
+      "Изменение наличия считается значимым"
+    ]
+  },
+  {
+    "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/60",
+    "product_description": "Asus VivoBook X441NA-GA190",
+    "significance_criteria": [
+      "Изменение цены на 5% и более считается значимым",
+      "Изменение наличия считается значимым"
+    ]
+  },
+  {
+    "url": "https://scrapeme.live/shop/Bulbasaur/index.html",
+    "product_description": "Bulbasaur",
+    "significance_criteria": [
+      "Изменение цены на 5% и более считается значимым",
+      "Изменение наличия считается значимым"
+    ]
+  },
+  {
+    "url": "https://books.toscrape.com/catalogue/tipping-the-velvet_999/index.html",
+    "product_description": "Книга Tipping the Velvet",
+    "significance_criteria": [
+      "Изменение цены на 5% и более считается значимым",
+      "Изменение наличия считается значимым"
+    ]
+  },
+  {
+    "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/61",
+    "product_description": "Prestigio SmartBook 133S Dark Grey",
+    "significance_criteria": [
+      "Изменение цены на 5% и более считается значимым",
+      "Изменение наличия считается значимым"
+    ]
+  },
+  {
+    "url": "https://scrapeme.live/shop/Ivysaur/index.html",
+    "product_description": "Ivysaur",
+    "significance_criteria": [
+      "Изменение цены на 5% и более считается значимым",
+      "Изменение наличия считается значимым"
+    ]
+  },
+  {
+    "url": "https://books.toscrape.com/catalogue/soumission_998/index.html",
+    "product_description": "Soumission",
+    "significance_criteria": [
+      "Изменение цены на 5% и более считается значимым",
+      "Изменение наличия считается значимым"
+    ]
+  },
+  {
+    "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/62",
+    "product_description": "Prestigio SmartBook 133S Gold",
+    "significance_criteria": [
+      "Изменение цены на 5% и более считается значимым",
+      "Изменение наличия считается значимым"
+    ]
+  },
+  {
+    "url": "https://scrapeme.live/shop/Venusaur/index.html",
+    "product_description": "Venusaur",
+    "significance_criteria": [
+      "Изменение цены на 5% и более считается значимым",
+      "Изменение наличия считается значимым"
+    ]
+  },
+  {
+    "url": "https://books.toscrape.com/catalogue/sharp-objects_997/index.html",
+    "product_description": "Sharp Objects",
+    "significance_criteria": [
+      "Изменение цены на 5% и более считается значимым",
+      "Изменение наличия считается значимым"
+    ]
+  },
+  {
+    "url": "https://webscraper.io/test-sites/e-commerce/allinone/product/32",
+    "product_description": "Aspire E1-510",
+    "significance_criteria": [
+      "Изменение цены на 5% и более считается значимым",
+      "Изменение наличия считается значимым"
+    ]
+  },
+  {
+    "url": "https://scrapeme.live/shop/Charmander/index.html",
+    "product_description": "Charmander",
+    "significance_criteria": [
+      "Изменение цены на 5% и более считается значимым",
+      "Изменение наличия считается значимым"
+    ]
+  }
+]

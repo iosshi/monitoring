@@ -1,0 +1,272 @@
+[
+  {
+    "batch_id": "91aeb46c326c409288746823679c1d26",
+    "repeat": 1,
+    "phase": "initial",
+    "fault": "http503",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 4999.748300295323,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "37a7eabbd22a40f8b132e3ce97da1c68",
+    "repeat": 1,
+    "phase": "failure",
+    "fault": "http503",
+    "n": 2,
+    "failed": 1,
+    "report_ms": 3087.4590002931654,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "91c33cd0af7042f8b565467cc6b7e63b",
+    "repeat": 1,
+    "phase": "recovery",
+    "fault": "http503",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 3069.9383998289704,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "ebcc86b0dbd343a68cf31065c8c6e6c7",
+    "repeat": 2,
+    "phase": "initial",
+    "fault": "http503",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 3380.1449998281896,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "014f8cc08af14c1db8c7e6673fc47833",
+    "repeat": 2,
+    "phase": "failure",
+    "fault": "http503",
+    "n": 2,
+    "failed": 1,
+    "report_ms": 3209.2496999539435,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "80e763097a1448d7897b7a93c0569fdc",
+    "repeat": 2,
+    "phase": "recovery",
+    "fault": "http503",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 3096.466100309044,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "5503b340be204b89a21112c2f8646c14",
+    "repeat": 3,
+    "phase": "initial",
+    "fault": "http503",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 3369.9119999073446,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "fbbe6bfe22414924bdd83dfe312b273d",
+    "repeat": 3,
+    "phase": "failure",
+    "fault": "http503",
+    "n": 2,
+    "failed": 1,
+    "report_ms": 3146.3399999774992,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "05bd7838f53a44adbbdb6a1e1bd79519",
+    "repeat": 3,
+    "phase": "recovery",
+    "fault": "http503",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 3228.3268999308348,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "dfc0578b558d4480bc135e7b59127e36",
+    "repeat": 1,
+    "phase": "initial",
+    "fault": "timeout",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 3203.270699828863,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "1c812f32d9b54243aac473889406c723",
+    "repeat": 1,
+    "phase": "failure",
+    "fault": "timeout",
+    "n": 2,
+    "failed": 1,
+    "report_ms": 4115.897400304675,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "f8269c1f94664dd6abd749371ad9eefe",
+    "repeat": 1,
+    "phase": "recovery",
+    "fault": "timeout",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 3449.94860002771,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "278be2caa46d45d18ba03a89bd4d2b01",
+    "repeat": 2,
+    "phase": "initial",
+    "fault": "timeout",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 3219.1131999716163,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "83579be596204681b7587fd4ba6a673f",
+    "repeat": 2,
+    "phase": "failure",
+    "fault": "timeout",
+    "n": 2,
+    "failed": 1,
+    "report_ms": 3998.9038999192417,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "86b5ba49258d458a8187d4c6f1c2080c",
+    "repeat": 2,
+    "phase": "recovery",
+    "fault": "timeout",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 3145.9026001393795,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "bacc74147dcf43839b6e6f06dbe28d58",
+    "repeat": 3,
+    "phase": "initial",
+    "fault": "timeout",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 2998.312800191343,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "96fa951ead404396ad48ef59a727c960",
+    "repeat": 3,
+    "phase": "failure",
+    "fault": "timeout",
+    "n": 2,
+    "failed": 1,
+    "report_ms": 3919.9995999224484,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "b2cc004ef1e74235839d6e81b272c9f1",
+    "repeat": 3,
+    "phase": "recovery",
+    "fault": "timeout",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 2950.2062001265585,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "43b2160139ce4fdbb449c2311e91ade8",
+    "repeat": 1,
+    "phase": "initial",
+    "fault": "blocked",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 3074.9532002955675,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "7db783979c9941c5bd58d183e4d6217d",
+    "repeat": 1,
+    "phase": "failure",
+    "fault": "blocked",
+    "n": 2,
+    "failed": 1,
+    "report_ms": 2994.1834998317063,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "e87cea36f6b34da88af473b26ad134be",
+    "repeat": 1,
+    "phase": "recovery",
+    "fault": "blocked",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 3013.6232003569603,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "6b1b92d9782b44918242debe7adb0c8c",
+    "repeat": 2,
+    "phase": "initial",
+    "fault": "blocked",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 2974.4686000049114,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "cb4c1b12ec394aaa8c72f1d6d2c50671",
+    "repeat": 2,
+    "phase": "failure",
+    "fault": "blocked",
+    "n": 2,
+    "failed": 1,
+    "report_ms": 3042.9993998259306,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "7bff882f4f2a427590a9a5b310164a58",
+    "repeat": 2,
+    "phase": "recovery",
+    "fault": "blocked",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 3105.8615003712475,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "d0e0808891ba4a10ae4f3c43480f6fe2",
+    "repeat": 3,
+    "phase": "initial",
+    "fault": "blocked",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 3014.6985999308527,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "6113179dcec448d38b2bdf2acb3df6c2",
+    "repeat": 3,
+    "phase": "failure",
+    "fault": "blocked",
+    "n": 2,
+    "failed": 1,
+    "report_ms": 3066.5170000866055,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "49d70045c8dd4f539dbe350d8d711e2d",
+    "repeat": 3,
+    "phase": "recovery",
+    "fault": "blocked",
+    "n": 2,
+    "failed": 0,
+    "report_ms": 3286.3217000849545,
+    "wait_before_ms": 0.0
+  }
+]

@@ -1,0 +1,38 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мониторинг · Desk lamp L-24</title>
+<style>
+body{background:#eff3f6;color:#162f42;font:17px/1.5 system-ui;margin:5vw auto;padding:0 4vw;max-width:1240px}
+main{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));margin:32px 0}
+article{background:white;padding:24px;border-radius:12px;border-top:5px solid #37699e;display:flex;flex-direction:column}
+.error{border-color:#b56412}.significant{border-color:#00805d}
+small{letter-spacing:1px;font-weight:700} h1{margin:5px 0}h2{font-size:23px;margin:20px 0 0}
+article p{flex:1}div{display:flex;justify-content:space-between;border-top:1px solid #e4e8ef;padding:9px 0}
+footer{font-size:14px;color:#475d70;margin-top:15px;overflow-wrap:anywhere}a{color:#125988}
+</style><small>ОТЧЁТ ПО ТОВАРУ · ПОРОГ ИЗМЕНЕНИЯ ЦЕНЫ 5%</small>
+<h1>Desk lamp L-24</h1>Источник · https://example.test/scenarios/desk-lamp
+<main><article class="initialized">
+          <small>ДЕНЬ 1 · initialized</small>
+          <h2>Первая цена · 1000 ₽</h2><p>Снимок принят за точку отсчёта.</p>
+          <div>Последняя цена в базе <b>1000 ₽</b></div>
+          <div>Снимков в SQLite <b>1</b></div>
+          <div>Вызовов анализатора <b>1</b></div>
+          <footer>Старт прогона · 2026-12-20T11:00:50.608211+00:00<br>
+          <a href="traces/217f87b689fb4936a85a9483222c90fd.json">Трейс · 217f87b6</a></footer></article><article class="error">
+          <small>ДЕНЬ 2 · error</small>
+          <h2>Сайт недоступен</h2><p>Проверить источник. Новых данных о цене нет.</p>
+          <div>Последняя цена в базе <b>1000 ₽</b></div>
+          <div>Снимков в SQLite <b>1</b></div>
+          <div>Вызовов анализатора <b>0</b></div>
+          <footer>Старт прогона · 2026-12-20T11:00:50.619166+00:00<br>
+          <a href="traces/59c0b392b6b3443186ac0dbde7264142.json">Трейс · 59c0b392</a></footer></article><article class="significant">
+          <small>ДЕНЬ 3 · significant</small>
+          <h2>1000 → 900 ₽ (-10%)</h2><p>Цена снизилась. Сравнить с собственным предложением.</p>
+          <div>Последняя цена в базе <b>900 ₽</b></div>
+          <div>Снимков в SQLite <b>2</b></div>
+          <div>Вызовов анализатора <b>1</b></div>
+          <footer>Старт прогона · 2026-12-20T11:00:50.622773+00:00<br>
+          <a href="traces/7778267db6c54522a3a9c24f09b85e82.json">Трейс · 7778267d</a></footer></article></main>
+<p>Автономная демонстрация. Три условных дня выполнены подряд.
+HTML и ошибка HTTP 503 заданы сценарием. Анализатор работает по правилам без Groq.
+Время указано в UTC.</p><a href="report.json">Полный отчёт и проверки состояния</a></html>

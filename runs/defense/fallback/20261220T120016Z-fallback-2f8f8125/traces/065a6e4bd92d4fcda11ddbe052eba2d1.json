@@ -1,0 +1,41 @@
+{
+  "run_id": "1c812f32d9b54243aac473889406c723",
+  "case_id": null,
+  "split": null,
+  "batch_id": "1c812f32d9b54243aac473889406c723",
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "ab3bfa29c17ca583",
+  "instrumentation": "otel_sdk",
+  "trace_id": "065a6e4bd92d4fcda11ddbe052eba2d1",
+  "mode": "defense",
+  "spans": [
+    {
+      "span_id": "e085394a5f9abe51",
+      "name": "fetch",
+      "parent_span_id": "ab3bfa29c17ca583",
+      "kind": "tool",
+      "status": "error",
+      "offset_ms": 0.026300083845853806,
+      "duration_ms": 4114.2743001692,
+      "inputs": {
+        "host": "127.0.0.1",
+        "url_hash": "668ae9f7851b55a665793b414257708a640464dfac1798ceeef1b7533a5fbd48"
+      },
+      "outputs": {
+        "browser": "159.0.8154.108",
+        "channel": "chrome",
+        "navigation_ms": 3000,
+        "error_type": "TimeoutError"
+      }
+    }
+  ],
+  "started_at": "2026-12-20T12:00:51.043204+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 4114.359200000763,
+  "outcome": "error",
+  "escalated": true,
+  "error_type": "TimeoutError"
+}

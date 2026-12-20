@@ -1,0 +1,145 @@
+{
+  "run_id": "91aeb46c326c409288746823679c1d26",
+  "case_id": null,
+  "split": null,
+  "batch_id": "91aeb46c326c409288746823679c1d26",
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "fb377f1c420ad139",
+  "instrumentation": "otel_sdk",
+  "trace_id": "5333953ada414c6493304e44ddeb7a83",
+  "mode": "defense",
+  "spans": [
+    {
+      "span_id": "18039126e8b46d7d",
+      "name": "fetch",
+      "parent_span_id": "fb377f1c420ad139",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.05050003528594971,
+      "duration_ms": 4945.03409974277,
+      "inputs": {
+        "host": "127.0.0.1",
+        "url_hash": "668ae9f7851b55a665793b414257708a640464dfac1798ceeef1b7533a5fbd48"
+      },
+      "outputs": {
+        "browser": "159.0.8154.108",
+        "channel": "chrome",
+        "navigation_ms": 3000,
+        "http_status": 200,
+        "characters": 209,
+        "html_sha256": "70ab409ffd6ce5d6e83fbc1503886ebcba6b7f9e580bd66e3d59cd7f02110933"
+      }
+    },
+    {
+      "span_id": "af89b11ce80e3093",
+      "name": "validate",
+      "parent_span_id": "fb377f1c420ad139",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 4945.130500011146,
+      "duration_ms": 0.2667997032403946,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "b78e88281bdd87ff",
+      "name": "parse",
+      "parent_span_id": "fb377f1c420ad139",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 4945.432499982417,
+      "duration_ms": 0.23829983547329903,
+      "inputs": {},
+      "outputs": {
+        "characters": 156,
+        "text_sha256": "02d022cfe9cb6cdd35c113bfc4794bd30a39d651faf8637fe92935eedd541cba"
+      }
+    },
+    {
+      "span_id": "9a99714519887f9b",
+      "name": "sqlite.read",
+      "parent_span_id": "fb377f1c420ad139",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 4945.705099962652,
+      "duration_ms": 1.9160998053848743,
+      "inputs": {},
+      "outputs": {
+        "hit": false,
+        "source": "sqlite",
+        "snapshot_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      }
+    },
+    {
+      "span_id": "11f9128e5520fb7b",
+      "name": "request.build",
+      "parent_span_id": "fb377f1c420ad139",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 4947.678399737924,
+      "duration_ms": 0.07899990305304527,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "3ea91c9d5a17c2e4db227bf55796233acdfeab9531a3f3172df6281d0037da59"
+      }
+    },
+    {
+      "span_id": "5d3bedd839890c74",
+      "name": "analyze",
+      "parent_span_id": "fb377f1c420ad139",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 4947.788499761373,
+      "duration_ms": 0.0513000413775444,
+      "inputs": {
+        "request_sha256": "3ea91c9d5a17c2e4db227bf55796233acdfeab9531a3f3172df6281d0037da59"
+      },
+      "outputs": {
+        "status": "initialized"
+      }
+    },
+    {
+      "span_id": "85818bdb8bbad1d5",
+      "name": "decision",
+      "parent_span_id": "fb377f1c420ad139",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 4947.870600037277,
+      "duration_ms": 0.031099654734134674,
+      "inputs": {
+        "has_previous": false
+      },
+      "outputs": {
+        "status": "initialized",
+        "fields": []
+      }
+    },
+    {
+      "span_id": "c7f2c7a19931b57f",
+      "name": "sqlite.write",
+      "parent_span_id": "fb377f1c420ad139",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 4947.928899899125,
+      "duration_ms": 7.666400168091059,
+      "inputs": {},
+      "outputs": {
+        "written": true,
+        "rows_after": 1,
+        "rows_pruned": 0,
+        "retention_limit": 90
+      }
+    }
+  ],
+  "started_at": "2026-12-20T12:00:17.054991+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "written",
+  "duration_ms": 4955.702799838036,
+  "outcome": "initialized",
+  "escalated": false
+}

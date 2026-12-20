@@ -1,6 +1,7 @@
 import sqlite3
 from contextlib import closing
 from pathlib import Path
+from pydantic import HttpUrl
 
 from src.extraction.schemas import CompetitorOffer
 
@@ -49,9 +50,11 @@ def save_snapshot(snapshot: CompetitorOffer, *, db_path: str | Path | None = Non
 
 
 def get_latest_snapshot(source_url: str, *, db_path: str | Path | None = None) -> CompetitorOffer | None:
+    # The writer stores str(CompetitorOffer.source_url), already parsed as HttpUrl.
+    key = str(HttpUrl(source_url))
     with closing(sqlite3.connect(db_path or DB_PATH)) as connection:
         row = connection.execute("""
             SELECT snapshot_json FROM snapshots
             WHERE source_url = ? ORDER BY id DESC LIMIT 1
-        """, (source_url,)).fetchone()
+        """, (key,)).fetchone()
     return CompetitorOffer.model_validate_json(row[0]) if row else None

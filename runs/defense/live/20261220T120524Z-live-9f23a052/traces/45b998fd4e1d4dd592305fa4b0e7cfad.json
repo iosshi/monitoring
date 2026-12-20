@@ -1,0 +1,202 @@
+{
+  "run_id": "1c27094f7cef4a1dbf0e780d3a5a130f",
+  "case_id": null,
+  "split": null,
+  "batch_id": "1c27094f7cef4a1dbf0e780d3a5a130f",
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "42da88e2e9f92cb8",
+  "instrumentation": "otel_sdk",
+  "trace_id": "45b998fd4e1d4dd592305fa4b0e7cfad",
+  "mode": "defense",
+  "spans": [
+    {
+      "span_id": "e6a6fac846520cb7",
+      "name": "fetch",
+      "parent_span_id": "42da88e2e9f92cb8",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.05439994856715202,
+      "duration_ms": 5409.798000007868,
+      "inputs": {
+        "host": "webscraper.io",
+        "url_hash": "87d274e975996a1ba47ef0718532524afdd0baa30d0848ad27dff0832bc35ab1"
+      },
+      "outputs": {
+        "browser": "159.0.8154.108",
+        "channel": "chrome",
+        "navigation_ms": 30000,
+        "http_status": 200,
+        "characters": 82489,
+        "html_sha256": "f446e9aeeeafecf30b2d70b2d7c5867bb244fc61990d7ca26b995e3a354314b9"
+      }
+    },
+    {
+      "span_id": "023c66d6c341927b",
+      "name": "validate",
+      "parent_span_id": "42da88e2e9f92cb8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 5409.911899827421,
+      "duration_ms": 12.687500100582838,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "fbc1fb6bfa958b6d",
+      "name": "parse",
+      "parent_span_id": "42da88e2e9f92cb8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 5422.653300222009,
+      "duration_ms": 12.066499795764685,
+      "inputs": {},
+      "outputs": {
+        "characters": 1533,
+        "text_sha256": "b253deaa894677f6b8aab2a62ff1f1662c5257222a44729956009296ac587a70"
+      }
+    },
+    {
+      "span_id": "b4ec60e730ca5dd1",
+      "name": "sqlite.read",
+      "parent_span_id": "42da88e2e9f92cb8",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 5434.7652001306415,
+      "duration_ms": 2.2339001297950745,
+      "inputs": {},
+      "outputs": {
+        "hit": false,
+        "source": "sqlite",
+        "snapshot_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      }
+    },
+    {
+      "span_id": "52acaabd9d519049",
+      "name": "request.build",
+      "parent_span_id": "42da88e2e9f92cb8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 5437.066900078207,
+      "duration_ms": 0.21510012447834015,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "9c55e34dab7a080ea8e2c2d00b483e1f3b6a885a6b40dad682c3612cc7a829fa"
+      }
+    },
+    {
+      "span_id": "829dce81728eba70",
+      "name": "context.check",
+      "parent_span_id": "42da88e2e9f92cb8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 5674.803900066763,
+      "duration_ms": 0.057099852710962296,
+      "inputs": {
+        "attempt": 1
+      },
+      "outputs": {
+        "content_tokens": 6249,
+        "counter": "utf8_byte_upper_bound",
+        "framing_allowance": 48,
+        "output_reserve": 4096,
+        "total_reserved": 10393,
+        "context_limit": 131072
+      }
+    },
+    {
+      "span_id": "6ae4c273b15b47ef",
+      "name": "llm.attempt",
+      "parent_span_id": "42da88e2e9f92cb8",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 5677.257400006056,
+      "duration_ms": 1205.1372001878917,
+      "inputs": {
+        "model": "openai/gpt-oss-120b",
+        "messages_sha256": "8e3805d305711bfb69c226ffafd483ef2d840f273543519002e50bcd96d5abb0",
+        "prompt_sha256": "802bb4404060c46b6232fb2ec8673d79e918ec29db060acda9e8265542430167",
+        "schema_sha256": "5aea18e628c9c51c670ded361085a2f5264f5c4d4b7f32528d21f14fdbc2b51f",
+        "attempt": 1,
+        "temperature": 0,
+        "response_format": "json_object",
+        "pricing": {
+          "input": 0.33,
+          "cached_input": 0.17,
+          "output": 0.71,
+          "currency": "USD",
+          "per_tokens": 1000000,
+          "date": "2026-12-11",
+          "source": "https://console.groq.com/docs/model/openai/gpt-oss-120b"
+        }
+      },
+      "outputs": {
+        "prompt_tokens": 1395,
+        "cached_tokens": null,
+        "completion_tokens": 314,
+        "cost_usd": 0.0006832899999999999,
+        "pricing_basis": "uncached_upper_bound",
+        "ttft_ms": 1204.4970002025366,
+        "content_sha256": "17b5f2f6310b0bdd2bb6b056c15950c92ea0d50864d7ccff505eeb90ca09e3f4"
+      }
+    },
+    {
+      "span_id": "b6c7b00318b141e7",
+      "name": "response.validate",
+      "parent_span_id": "42da88e2e9f92cb8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 6882.469899952412,
+      "duration_ms": 0.09030010551214218,
+      "inputs": {
+        "content_sha256": "17b5f2f6310b0bdd2bb6b056c15950c92ea0d50864d7ccff505eeb90ca09e3f4"
+      },
+      "outputs": {
+        "status": "initialized",
+        "fields": []
+      }
+    },
+    {
+      "span_id": "c1ed3aa3c5714dc9",
+      "name": "decision",
+      "parent_span_id": "42da88e2e9f92cb8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 6882.618700154126,
+      "duration_ms": 0.04189973697066307,
+      "inputs": {
+        "has_previous": false
+      },
+      "outputs": {
+        "status": "initialized",
+        "fields": []
+      }
+    },
+    {
+      "span_id": "2c82ee45cd322234",
+      "name": "sqlite.write",
+      "parent_span_id": "42da88e2e9f92cb8",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 6882.68919987604,
+      "duration_ms": 2.8363000601530075,
+      "inputs": {},
+      "outputs": {
+        "written": true,
+        "rows_after": 1,
+        "rows_pruned": 0,
+        "retention_limit": 90
+      }
+    }
+  ],
+  "started_at": "2026-12-20T12:08:08.836271+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "written",
+  "duration_ms": 6885.638500098139,
+  "outcome": "initialized",
+  "escalated": false
+}

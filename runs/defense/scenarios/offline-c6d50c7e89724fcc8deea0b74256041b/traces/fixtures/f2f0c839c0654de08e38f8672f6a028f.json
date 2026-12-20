@@ -1,0 +1,63 @@
+{
+  "trace_id": "f2f0c839c0654de08e38f8672f6a028f",
+  "attempts": [],
+  "url": "https://example.test/scenarios/desk-lamp",
+  "product_description": "Desk lamp L-24",
+  "significance_criteria": [
+    "Изменение цены минимум на 5% значимо",
+    "Изменение наличия значимо"
+  ],
+  "persist": true,
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "previous_snapshot": {
+    "source_url": "https://example.test/scenarios/desk-lamp",
+    "product_name": "Desk lamp L-24",
+    "price": "1000",
+    "currency": "RUB",
+    "discount": null,
+    "availability": "out of stock",
+    "delivery_conditions": null,
+    "payment_conditions": null,
+    "warranty_conditions": null
+  },
+  "html": "<html><title>Desk lamp L-24</title><body><h1>Desk lamp L-24</h1><p>Price: 1000 RUB. Availability: in stock.</p><p>Product description: brass desk lamp with an adjustable arm and a weighted base. Cable and instructions included.</p><aside></aside></body></html>",
+  "request_sha256": "b80b7889d94a046c8931782390e702db6011a5390c7c754930e9c07af02c2ee7",
+  "custom_result": {
+    "status": "significant",
+    "current_snapshot": {
+      "source_url": "https://example.test/scenarios/desk-lamp",
+      "product_name": "Desk lamp L-24",
+      "price": "1000",
+      "currency": "RUB",
+      "discount": null,
+      "availability": "in stock",
+      "delivery_conditions": null,
+      "payment_conditions": null,
+      "warranty_conditions": null
+    },
+    "changes": [
+      {
+        "field": "availability",
+        "old_value": "out of stock",
+        "new_value": "in stock",
+        "explanation": "Observed in fixture offer."
+      }
+    ],
+    "explanation": "Computed from the parsed page and the SQLite snapshot."
+  },
+  "expected_fields": [
+    "availability"
+  ],
+  "final_snapshot": {
+    "source_url": "https://example.test/scenarios/desk-lamp",
+    "product_name": "Desk lamp L-24",
+    "price": "1000",
+    "currency": "RUB",
+    "discount": null,
+    "availability": "in stock",
+    "delivery_conditions": null,
+    "payment_conditions": null,
+    "warranty_conditions": null
+  }
+}

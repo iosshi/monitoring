@@ -1,0 +1,36 @@
+{
+  "source_trace": "fdef539bdd8345caa1187e9f3d070df0",
+  "fixed_responses": true,
+  "steps": [
+    {
+      "day": 1,
+      "trace_id": "c9c618457cda425eb4c80936029db94a",
+      "status": "initialized",
+      "previous_available": null,
+      "previous_exists": false,
+      "stored_available": "in stock",
+      "state": "written",
+      "escalated": false
+    },
+    {
+      "day": 2,
+      "trace_id": "a28ecad7f0ee4926bd559dd142a1f735",
+      "status": "insignificant",
+      "previous_available": "in stock",
+      "previous_exists": true,
+      "stored_available": null,
+      "state": "written",
+      "escalated": false
+    },
+    {
+      "day": 3,
+      "trace_id": "39d5fcd905104607952efea1a2d706b1",
+      "status": "insignificant",
+      "previous_available": null,
+      "previous_exists": true,
+      "stored_available": null,
+      "state": "written",
+      "escalated": false
+    }
+  ]
+}
