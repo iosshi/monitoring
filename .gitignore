@@ -8,3 +8,7 @@ data/*.db
 # Daily product traces remain local. Reviewed public KT4 exports live in runs/kt4/.
 runs/traces/
 .venv-kt4/
+# Independent review exports and private adjudication
+runs/defense/private/
+input-[AB]*.json
+output-[AB]*.json

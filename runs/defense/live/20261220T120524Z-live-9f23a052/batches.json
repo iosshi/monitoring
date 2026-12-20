@@ -1,0 +1,482 @@
+[
+  {
+    "batch_id": "50d5487aa19e45248419cb0c5c87ace9",
+    "repeat": 1,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 9655.020600184798,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "e7d0453efa4140649a3260043cf7942e",
+    "repeat": 1,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 6547.025199979544,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "f101278e9bc54e61b243518bcb4cbf77",
+    "repeat": 1,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 10908.085099887103,
+    "wait_before_ms": 14984.000000171363
+  },
+  {
+    "batch_id": "20201a2f854c409cb1b63c7b7e46c352",
+    "repeat": 1,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 7673.174600116909,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "436bce746da448b9b8cc6de0e1fdf2be",
+    "repeat": 1,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 6755.889699794352,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "a4c5a03bd2e8424fa789ee7a1777aa0a",
+    "repeat": 1,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 10860.935100354254,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "c8ba3c6bfb104d37a90dbe17252a3ca0",
+    "repeat": 1,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 7106.832699850202,
+    "wait_before_ms": 14985.000000335276
+  },
+  {
+    "batch_id": "1c27094f7cef4a1dbf0e780d3a5a130f",
+    "repeat": 1,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 6887.423200067133,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "de3c15b7ed494bfeba7626805b5ace92",
+    "repeat": 1,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 10490.559100173414,
+    "wait_before_ms": 14985.000000335276
+  },
+  {
+    "batch_id": "5e907c268bcb42be9683d0f34e5d6c2f",
+    "repeat": 1,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 10579.546200111508,
+    "wait_before_ms": 14983.999999705702
+  },
+  {
+    "batch_id": "622bcc1310e444d0b921bddba0693fb3",
+    "repeat": 1,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 6908.282500226051,
+    "wait_before_ms": 14984.000000171363
+  },
+  {
+    "batch_id": "69f91f255b2b4f259bd378adf8126f72",
+    "repeat": 1,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 8832.982399966568,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "36258cfb0c144f7fa83f6a8cb83dbf44",
+    "repeat": 2,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 8620.969999581575,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "ea4c51ff607a401ea44bcb2ba8c6581c",
+    "repeat": 2,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 6675.687400158495,
+    "wait_before_ms": 14984.000000171363
+  },
+  {
+    "batch_id": "a2a867ee53bb456fa6ff97bdf61773f3",
+    "repeat": 2,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 9636.800799984485,
+    "wait_before_ms": 14983.999999705702
+  },
+  {
+    "batch_id": "99887f76f0d84d988cb6a7297c9a66c6",
+    "repeat": 2,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 6794.215300120413,
+    "wait_before_ms": 14983.999999705702
+  },
+  {
+    "batch_id": "b8e5245100e74e42967db94e80e63698",
+    "repeat": 2,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 11297.371699940413,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "1a8c7a23c3ea4d3cae3a1e1dd374b118",
+    "repeat": 2,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 11271.463399752975,
+    "wait_before_ms": 14984.999999869615
+  },
+  {
+    "batch_id": "48cf9e887b2647969be4125bfee0509a",
+    "repeat": 2,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 6876.61619996652,
+    "wait_before_ms": 14984.000000171363
+  },
+  {
+    "batch_id": "76f4b45a8b304d828e9589a868c050a4",
+    "repeat": 2,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 6938.719300087541,
+    "wait_before_ms": 14984.000000171363
+  },
+  {
+    "batch_id": "143d132cc25247d2b6983b38f1fcfbcb",
+    "repeat": 2,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 11984.025199897587,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "4f9d8a80fb8444808cc77df65d1934df",
+    "repeat": 2,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 8653.395399916917,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "e97fd042a0174f43b38dbc7f5370c231",
+    "repeat": 2,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 9346.895599737763,
+    "wait_before_ms": 14984.000000171363
+  },
+  {
+    "batch_id": "4c65ed4796bb44e5b4b2ccc7421a65df",
+    "repeat": 2,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 12107.996199745685,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "82971ecb3b724293b1620527237630ba",
+    "repeat": 3,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 7117.8942997939885,
+    "wait_before_ms": 14983.999999705702
+  },
+  {
+    "batch_id": "f59e9960208648239d0767ca61f2178e",
+    "repeat": 3,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 9314.007500186563,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "4791b2a7f1af48388d265e85feaa139d",
+    "repeat": 3,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 11033.654899802059,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "b28d1a07ac584cd69fed6c0846ac14ca",
+    "repeat": 3,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 6786.329100374132,
+    "wait_before_ms": 14985.000000335276
+  },
+  {
+    "batch_id": "1c215f2749394bc4bd6ff5a7ca98e198",
+    "repeat": 3,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 6965.767200104892,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "f491df50f5a24e7a9cb633097cebd435",
+    "repeat": 3,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 10484.860599972308,
+    "wait_before_ms": 14983.999999705702
+  },
+  {
+    "batch_id": "8fd01a1eb2f94f3182e8507621b51409",
+    "repeat": 3,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 6978.277300018817,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "a55e7ba085904c7880de7446d22fab7b",
+    "repeat": 3,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 6777.8723002411425,
+    "wait_before_ms": 14983.999999705702
+  },
+  {
+    "batch_id": "5dd932bd409b4cdebe4edaa9999bf835",
+    "repeat": 3,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 8879.498600028455,
+    "wait_before_ms": 14985.000000335276
+  },
+  {
+    "batch_id": "4df42b576fa14147bba730bd4e140a46",
+    "repeat": 3,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 9754.466099664569,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "dbe7cc7b133f40479c21a83add4187dd",
+    "repeat": 3,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 8299.39499963075,
+    "wait_before_ms": 14984.000000171363
+  },
+  {
+    "batch_id": "7e2f0165fe0540c295391178d6906ad0",
+    "repeat": 3,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 10523.225499782711,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "e3241dedbef643f78b4943cc710a14fa",
+    "repeat": 4,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 8686.960199847817,
+    "wait_before_ms": 14983.999999705702
+  },
+  {
+    "batch_id": "5044849e7bb54bd9ad09610a213a5463",
+    "repeat": 4,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 6870.495600160211,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "c35a22138d4948f49076f2e13202baa3",
+    "repeat": 4,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 12438.907499890774,
+    "wait_before_ms": 14984.999999869615
+  },
+  {
+    "batch_id": "e220bb4937c14de69e5ccb96973c82c9",
+    "repeat": 4,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 8116.750999819487,
+    "wait_before_ms": 14983.999999705702
+  },
+  {
+    "batch_id": "45ca20b4ac1c43a187e8bb1a6965c7b8",
+    "repeat": 4,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 10783.077100291848,
+    "wait_before_ms": 14984.000000171363
+  },
+  {
+    "batch_id": "4a1ebd0fc0e24edda103070abd43b16b",
+    "repeat": 4,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 10587.119200266898,
+    "wait_before_ms": 14985.000000335276
+  },
+  {
+    "batch_id": "f200bec0bfc44d45bca4fe060f2d3e75",
+    "repeat": 4,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 8414.653799962252,
+    "wait_before_ms": 14984.999999869615
+  },
+  {
+    "batch_id": "bfe5bf0a28b5483da050acec3dd02c6f",
+    "repeat": 4,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 7635.714700445533,
+    "wait_before_ms": 15000.0
+  },
+  {
+    "batch_id": "d61a49b5593546bd86597d440da5dd03",
+    "repeat": 4,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 12743.712999857962,
+    "wait_before_ms": 14983.999999705702
+  },
+  {
+    "batch_id": "0702305155574a5abf9ebb82377b2b95",
+    "repeat": 4,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 7778.388699982315,
+    "wait_before_ms": 14985.000000335276
+  },
+  {
+    "batch_id": "5924ca67f2474ce8a6e9be63d5da00fa",
+    "repeat": 4,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 7294.174200389534,
+    "wait_before_ms": 14984.000000171363
+  },
+  {
+    "batch_id": "61924ef77f204dbeb74bc208f9a6aa70",
+    "repeat": 4,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 9765.369900036603,
+    "wait_before_ms": 15000.0
+  }
+]

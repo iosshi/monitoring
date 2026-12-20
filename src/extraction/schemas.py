@@ -1,5 +1,5 @@
 from decimal import Decimal
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, Field, HttpUrl, model_validator
 from enum import Enum
 
 
@@ -36,6 +36,18 @@ class AnalysisResult(BaseModel):
     current_snapshot: CompetitorOffer | None = None
     changes: list[OfferChange] = Field(default_factory=list)
     explanation: str
+
+    @model_validator(mode="after")
+    def check_decision(self):
+        if self.status != AnalysisStatus.UNCERTAIN and self.current_snapshot is None:
+            raise ValueError("A definite decision requires current_snapshot")
+        if self.status == AnalysisStatus.INITIALIZED and self.changes:
+            raise ValueError("An initial snapshot has no previous values to compare")
+        if self.status == AnalysisStatus.SIGNIFICANT and not self.changes:
+            raise ValueError("A significant decision requires at least one change")
+        if any(not change.field.strip() for change in self.changes):
+            raise ValueError("A change must identify the changed field")
+        return self
 
 class AnalysisRequest(BaseModel):
     source_url: HttpUrl

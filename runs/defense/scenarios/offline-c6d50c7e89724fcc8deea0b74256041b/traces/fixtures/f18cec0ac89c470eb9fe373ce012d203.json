@@ -1,0 +1,17 @@
+{
+  "trace_id": "f18cec0ac89c470eb9fe373ce012d203",
+  "attempts": [],
+  "url": "https://example.test/scenarios/desk-lamp",
+  "product_description": "Desk lamp L-24",
+  "significance_criteria": [
+    "Изменение цены минимум на 5% значимо",
+    "Изменение наличия значимо"
+  ],
+  "persist": true,
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "previous_snapshot": null,
+  "fetch_error": "RuntimeError",
+  "error_type": "RuntimeError",
+  "final_snapshot": null
+}

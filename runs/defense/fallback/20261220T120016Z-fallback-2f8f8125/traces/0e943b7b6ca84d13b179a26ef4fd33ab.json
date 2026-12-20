@@ -1,0 +1,42 @@
+{
+  "run_id": "014f8cc08af14c1db8c7e6673fc47833",
+  "case_id": null,
+  "split": null,
+  "batch_id": "014f8cc08af14c1db8c7e6673fc47833",
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "18618e6ef39b7f4a",
+  "instrumentation": "otel_sdk",
+  "trace_id": "0e943b7b6ca84d13b179a26ef4fd33ab",
+  "mode": "defense",
+  "spans": [
+    {
+      "span_id": "2e6f2f32031e906f",
+      "name": "fetch",
+      "parent_span_id": "18618e6ef39b7f4a",
+      "kind": "tool",
+      "status": "error",
+      "offset_ms": 0.04569999873638153,
+      "duration_ms": 1259.3249003402889,
+      "inputs": {
+        "host": "127.0.0.1",
+        "url_hash": "668ae9f7851b55a665793b414257708a640464dfac1798ceeef1b7533a5fbd48"
+      },
+      "outputs": {
+        "browser": "159.0.8154.108",
+        "channel": "chrome",
+        "navigation_ms": 3000,
+        "http_status": 503,
+        "error_type": "RuntimeError"
+      }
+    }
+  ],
+  "started_at": "2026-12-20T12:00:31.644760+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 1259.4739003106952,
+  "outcome": "error",
+  "escalated": true,
+  "error_type": "RuntimeError"
+}

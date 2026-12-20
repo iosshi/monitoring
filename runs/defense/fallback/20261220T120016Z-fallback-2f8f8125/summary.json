@@ -1,0 +1,740 @@
+{
+  "all": {
+    "n": 54,
+    "writes": 45,
+    "write_rate": 0.8333333333333334,
+    "error_rate": 0.16666666666666666,
+    "review_rate": 0.16666666666666666,
+    "errors": 9,
+    "escalations": 9,
+    "over_budget": 0,
+    "timings": {
+      "e2e_ms": {
+        "n": 54,
+        "missing": 0,
+        "p50": 3074.49685013853,
+        "p95": 4038.375044916756,
+        "maximum": 4955.702799838036
+      },
+      "ttft_ms": {
+        "n": 0,
+        "missing": 54,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "fetch_ms": {
+        "n": 54,
+        "missing": 0,
+        "p50": 3067.9565500468016,
+        "p95": 4038.289690157398,
+        "maximum": 4945.03409974277
+      },
+      "validate_ms": {
+        "n": 48,
+        "missing": 6,
+        "p50": 0.33469987101852894,
+        "p95": 0.5392349557951093,
+        "maximum": 0.5947998724877834
+      },
+      "parse_ms": {
+        "n": 45,
+        "missing": 9,
+        "p50": 0.26319967582821846,
+        "p95": 0.43126000091433514,
+        "maximum": 0.462300144135952
+      },
+      "sqlite_read_ms": {
+        "n": 45,
+        "missing": 9,
+        "p50": 1.9129998981952667,
+        "p95": 3.1171002425253382,
+        "maximum": 3.634799737483263
+      },
+      "sqlite_write_ms": {
+        "n": 45,
+        "missing": 9,
+        "p50": 3.373200073838234,
+        "p95": 4.648279864341021,
+        "maximum": 15.166900120675564
+      },
+      "llm_attempt_ms": {
+        "n": 0,
+        "missing": 54,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "analyze_ms": {
+        "n": 45,
+        "missing": 9,
+        "p50": 0.061800237745046616,
+        "p95": 0.12181987985968587,
+        "maximum": 0.1922999508678913
+      },
+      "retry_backoff_ms": {
+        "n": 0,
+        "missing": 54,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      }
+    }
+  },
+  "initial/target/written": {
+    "n": 9,
+    "writes": 9,
+    "write_rate": 1.0,
+    "error_rate": 0.0,
+    "review_rate": 0.0,
+    "errors": 0,
+    "escalations": 0,
+    "over_budget": 0,
+    "timings": {
+      "e2e_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3201.082299929112,
+        "p95": 4320.727479923516,
+        "maximum": 4955.702799838036
+      },
+      "ttft_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "fetch_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3195.387199986726,
+        "p95": 4311.93109974265,
+        "maximum": 4945.03409974277
+      },
+      "validate_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.3270003944635391,
+        "p95": 0.5778399296104908,
+        "maximum": 0.5947998724877834
+      },
+      "parse_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.2707000821828842,
+        "p95": 0.4140601493418216,
+        "maximum": 0.4565003328025341
+      },
+      "sqlite_read_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 1.9160998053848743,
+        "p95": 2.904019877314567,
+        "maximum": 3.3598998561501503
+      },
+      "sqlite_write_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3.6857002414762974,
+        "p95": 12.166700139641758,
+        "maximum": 15.166900120675564
+      },
+      "llm_attempt_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "analyze_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.06360001862049103,
+        "p95": 0.0987200066447258,
+        "maximum": 0.10100007057189941
+      },
+      "retry_backoff_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      }
+    }
+  },
+  "initial/neighbor/written": {
+    "n": 9,
+    "writes": 9,
+    "write_rate": 1.0,
+    "error_rate": 0.0,
+    "review_rate": 0.0,
+    "errors": 0,
+    "escalations": 0,
+    "over_budget": 0,
+    "timings": {
+      "e2e_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3149.551600217819,
+        "p95": 4321.291879750787,
+        "maximum": 4951.062999665737
+      },
+      "ttft_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "fetch_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3140.0551996193826,
+        "p95": 4313.687919825315,
+        "maximum": 4942.843999713659
+      },
+      "validate_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.35640038549900055,
+        "p95": 0.5380399525165558,
+        "maximum": 0.5475999787449837
+      },
+      "parse_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.26849983260035515,
+        "p95": 0.4373401403427124,
+        "maximum": 0.462300144135952
+      },
+      "sqlite_read_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 2.419699914753437,
+        "p95": 3.0707002617418766,
+        "maximum": 3.1635002233088017
+      },
+      "sqlite_write_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3.612400032579899,
+        "p95": 4.588999878615141,
+        "maximum": 4.673599731177092
+      },
+      "llm_attempt_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "analyze_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.06429990753531456,
+        "p95": 0.1564999110996723,
+        "maximum": 0.1922999508678913
+      },
+      "retry_backoff_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      }
+    }
+  },
+  "failure/target/http503": {
+    "n": 3,
+    "writes": 0,
+    "write_rate": 0.0,
+    "error_rate": 1.0,
+    "review_rate": 1.0,
+    "errors": 3,
+    "escalations": 3,
+    "over_budget": 0,
+    "timings": {
+      "e2e_ms": {
+        "n": 3,
+        "missing": 0,
+        "p50": 1140.2791999280453,
+        "p95": 1247.5544302724302,
+        "maximum": 1259.4739003106952
+      },
+      "ttft_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "fetch_ms": {
+        "n": 3,
+        "missing": 0,
+        "p50": 1140.1551002636552,
+        "p95": 1247.4079203326255,
+        "maximum": 1259.3249003402889
+      },
+      "validate_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "parse_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "sqlite_read_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "sqlite_write_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "llm_attempt_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "analyze_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "retry_backoff_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      }
+    }
+  },
+  "failure/neighbor/written": {
+    "n": 9,
+    "writes": 9,
+    "write_rate": 1.0,
+    "error_rate": 0.0,
+    "review_rate": 0.0,
+    "errors": 0,
+    "escalations": 0,
+    "over_budget": 0,
+    "timings": {
+      "e2e_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3059.853999875486,
+        "p95": 3199.2532598786056,
+        "maximum": 3206.9024997763336
+      },
+      "ttft_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "fetch_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3052.7526000514627,
+        "p95": 3193.7911801971495,
+        "maximum": 3201.7255001701415
+      },
+      "validate_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.3341999836266041,
+        "p95": 0.4576201550662517,
+        "maximum": 0.5025002174079418
+      },
+      "parse_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.25300029665231705,
+        "p95": 0.39934013038873667,
+        "maximum": 0.4390999674797058
+      },
+      "sqlite_read_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 1.3558999635279179,
+        "p95": 1.5885397791862488,
+        "maximum": 1.683499664068222
+      },
+      "sqlite_write_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3.1934999860823154,
+        "p95": 3.782979678362608,
+        "maximum": 3.9338995702564716
+      },
+      "llm_attempt_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "analyze_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.05349982529878616,
+        "p95": 0.07589990273118018,
+        "maximum": 0.08489983156323433
+      },
+      "retry_backoff_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      }
+    }
+  },
+  "recovery/target/written": {
+    "n": 9,
+    "writes": 9,
+    "write_rate": 1.0,
+    "error_rate": 0.0,
+    "review_rate": 0.0,
+    "errors": 0,
+    "escalations": 0,
+    "over_budget": 0,
+    "timings": {
+      "e2e_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3099.9759999103844,
+        "p95": 3282.792139798403,
+        "maximum": 3284.721899777651
+      },
+      "ttft_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "fetch_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3094.4669996388257,
+        "p95": 3276.874499861151,
+        "maximum": 3278.238299768418
+      },
+      "validate_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.3414996899664402,
+        "p95": 0.48785991966724396,
+        "maximum": 0.5120998248457909
+      },
+      "parse_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.2617998979985714,
+        "p95": 0.36279987543821335,
+        "maximum": 0.36559998989105225
+      },
+      "sqlite_read_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 1.9780001603066921,
+        "p95": 3.2156799919903274,
+        "maximum": 3.634799737483263
+      },
+      "sqlite_write_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3.373200073838234,
+        "p95": 4.249759949743748,
+        "maximum": 4.462799988687038
+      },
+      "llm_attempt_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "analyze_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.06620027124881744,
+        "p95": 0.13735992833971977,
+        "maximum": 0.14659995213150978
+      },
+      "retry_backoff_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      }
+    }
+  },
+  "recovery/neighbor/written": {
+    "n": 9,
+    "writes": 9,
+    "write_rate": 1.0,
+    "error_rate": 0.0,
+    "review_rate": 0.0,
+    "errors": 0,
+    "escalations": 0,
+    "over_budget": 0,
+    "timings": {
+      "e2e_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3076.0571002028883,
+        "p95": 3344.300039857626,
+        "maximum": 3448.1199998408556
+      },
+      "ttft_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "fetch_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3068.613300099969,
+        "p95": 3338.016840070486,
+        "maximum": 3442.10600014776
+      },
+      "validate_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.3379001282155514,
+        "p95": 0.4385600797832012,
+        "maximum": 0.47079985961318016
+      },
+      "parse_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.26169978082180023,
+        "p95": 0.3659402020275593,
+        "maximum": 0.37450017407536507
+      },
+      "sqlite_read_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 1.9469000399112701,
+        "p95": 2.1881000138819218,
+        "maximum": 2.288099844008684
+      },
+      "sqlite_write_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 3.2826000824570656,
+        "p95": 4.2738002724945545,
+        "maximum": 4.5470003969967365
+      },
+      "llm_attempt_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "analyze_ms": {
+        "n": 9,
+        "missing": 0,
+        "p50": 0.060599762946367264,
+        "p95": 0.11425996199250221,
+        "maximum": 0.11509982869029045
+      },
+      "retry_backoff_ms": {
+        "n": 0,
+        "missing": 9,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      }
+    }
+  },
+  "failure/target/timeout": {
+    "n": 3,
+    "writes": 0,
+    "write_rate": 0.0,
+    "error_rate": 1.0,
+    "review_rate": 1.0,
+    "errors": 3,
+    "escalations": 3,
+    "over_budget": 0,
+    "timings": {
+      "e2e_ms": {
+        "n": 3,
+        "missing": 0,
+        "p50": 3997.460499871522,
+        "p95": 4102.669329987839,
+        "maximum": 4114.359200000763
+      },
+      "ttft_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "fetch_ms": {
+        "n": 3,
+        "missing": 0,
+        "p50": 3997.374900151044,
+        "p95": 4102.584360167384,
+        "maximum": 4114.2743001692
+      },
+      "validate_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "parse_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "sqlite_read_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "sqlite_write_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "llm_attempt_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "analyze_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "retry_backoff_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      }
+    }
+  },
+  "failure/target/blocked": {
+    "n": 3,
+    "writes": 0,
+    "write_rate": 0.0,
+    "error_rate": 1.0,
+    "review_rate": 1.0,
+    "errors": 3,
+    "escalations": 3,
+    "over_budget": 0,
+    "timings": {
+      "e2e_ms": {
+        "n": 3,
+        "missing": 0,
+        "p50": 3041.536900214851,
+        "p95": 3062.6481101382524,
+        "maximum": 3064.9938001297414
+      },
+      "ttft_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "fetch_ms": {
+        "n": 3,
+        "missing": 0,
+        "p50": 3041.107499971986,
+        "p95": 3062.2143898624927,
+        "maximum": 3064.559599850327
+      },
+      "validate_ms": {
+        "n": 3,
+        "missing": 0,
+        "p50": 0.31139981001615524,
+        "p95": 0.3114899154752493,
+        "maximum": 0.3114999271929264
+      },
+      "parse_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "sqlite_read_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "sqlite_write_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "llm_attempt_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "analyze_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      },
+      "retry_backoff_ms": {
+        "n": 0,
+        "missing": 3,
+        "p50": null,
+        "p95": null,
+        "maximum": null
+      }
+    }
+  }
+}

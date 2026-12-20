@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import logging
 import os
 import re
 import time
@@ -52,6 +53,20 @@ class ProductTrace:
         self.start = time.perf_counter()
         self.deadline = self.start + timeout
         self.max_steps = max_steps
+        self.export_error = None
+
+    def report_export_error(self, exc):
+        # Keep the original business outcome. Never log raw exception text or URLs.
+        if self.export_error is None:
+            self.export_error = type(exc).__name__
+            logging.getLogger(__name__).warning("Trace export failed trace_id=%s type=%s",
+                                                self.data["trace_id"], self.export_error)
+
+    def _finish_span(self, span, status, attributes):
+        try:
+            self.otel.finish_span(span, status, attributes)
+        except Exception as exc:
+            self.report_export_error(exc)
 
     def remaining(self):
         remaining = self.deadline - time.perf_counter()
@@ -80,13 +95,15 @@ class ProductTrace:
             raise
         finally:
             span["duration_ms"] = (time.perf_counter()-started)*1000
-            self.otel.finish_span(native, span["status"], {"step.inputs": span["inputs"], "step.outputs": span["outputs"]})
+            self._finish_span(native, span["status"], {"step.inputs": span["inputs"], "step.outputs": span["outputs"]})
 
     def finish(self, outcome, error=None):
         self.data.update(duration_ms=(time.perf_counter()-self.start)*1000, outcome=outcome,
                          escalated=outcome in {"uncertain", "error"})
-        self.otel.finish_span(self.root, outcome, {"outcome": outcome, "mode": self.data["mode"],
+        self._finish_span(self.root, outcome, {"outcome": outcome, "mode": self.data["mode"],
                                                    "run_id": self.data.get("run_id")})
+        if self.export_error:
+            self.data["export_error"] = self.export_error
         if error:
             self.data["error_type"] = type(error).__name__
             if isinstance(error, BudgetError):

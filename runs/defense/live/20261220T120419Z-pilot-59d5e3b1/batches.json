@@ -1,0 +1,22 @@
+[
+  {
+    "batch_id": "6a5964a501ab4236b0816da1fc611348",
+    "repeat": 1,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 6955.17610013485,
+    "wait_before_ms": 0.0
+  },
+  {
+    "batch_id": "161994aabc3a4a7db1408ffbe2b767d7",
+    "repeat": 1,
+    "phase": "public",
+    "fault": null,
+    "n": 1,
+    "failed": 0,
+    "report_ms": 9051.671899855137,
+    "wait_before_ms": 14984.999999869615
+  }
+]

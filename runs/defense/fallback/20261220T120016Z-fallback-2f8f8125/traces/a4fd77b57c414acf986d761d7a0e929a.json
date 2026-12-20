@@ -1,0 +1,147 @@
+{
+  "run_id": "7bff882f4f2a427590a9a5b310164a58",
+  "case_id": null,
+  "split": null,
+  "batch_id": "7bff882f4f2a427590a9a5b310164a58",
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "44d8a13fca8de1c8",
+  "instrumentation": "otel_sdk",
+  "trace_id": "a4fd77b57c414acf986d761d7a0e929a",
+  "mode": "defense",
+  "spans": [
+    {
+      "span_id": "31d3230508ce69f7",
+      "name": "fetch",
+      "parent_span_id": "44d8a13fca8de1c8",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.025599729269742966,
+      "duration_ms": 3097.5884003564715,
+      "inputs": {
+        "host": "127.0.0.1",
+        "url_hash": "668ae9f7851b55a665793b414257708a640464dfac1798ceeef1b7533a5fbd48"
+      },
+      "outputs": {
+        "browser": "159.0.8154.108",
+        "channel": "chrome",
+        "navigation_ms": 3000,
+        "http_status": 200,
+        "characters": 208,
+        "html_sha256": "6ef6636a869773ad98b17440b1c1061172a3eafe9c0ce61391bd8383fc454b43"
+      }
+    },
+    {
+      "span_id": "c5715fc11ad16f56",
+      "name": "validate",
+      "parent_span_id": "44d8a13fca8de1c8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 3097.6746999658644,
+      "duration_ms": 0.34399982541799545,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "33721fcca9760cc9",
+      "name": "parse",
+      "parent_span_id": "44d8a13fca8de1c8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 3098.0581999756396,
+      "duration_ms": 0.2617998979985714,
+      "inputs": {},
+      "outputs": {
+        "characters": 155,
+        "text_sha256": "f0fcdd1fccb600a2a4523cdef2a64ad5a8a2c3917580ef1736b355e162154874"
+      }
+    },
+    {
+      "span_id": "aee534c3790712bc",
+      "name": "sqlite.read",
+      "parent_span_id": "44d8a13fca8de1c8",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 3098.3557999134064,
+      "duration_ms": 1.9780001603066921,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "sqlite",
+        "snapshot_sha256": "bebfe12d3b6970ff1c70a467d25779b618639bc21a2454324181a98a0ca45b5a"
+      }
+    },
+    {
+      "span_id": "03790d1648044756",
+      "name": "request.build",
+      "parent_span_id": "44d8a13fca8de1c8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 3100.376999936998,
+      "duration_ms": 0.09870016947388649,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "551655d1d306ba20da95104d7ff05b570c402c6deeb9bb1fa7b8355406d5ebc0"
+      }
+    },
+    {
+      "span_id": "816632ead4ca3873",
+      "name": "analyze",
+      "parent_span_id": "44d8a13fca8de1c8",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 3100.505900103599,
+      "duration_ms": 0.06069988012313843,
+      "inputs": {
+        "request_sha256": "551655d1d306ba20da95104d7ff05b570c402c6deeb9bb1fa7b8355406d5ebc0"
+      },
+      "outputs": {
+        "status": "significant"
+      }
+    },
+    {
+      "span_id": "9de81bdcd2ba352f",
+      "name": "decision",
+      "parent_span_id": "44d8a13fca8de1c8",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 3100.5946998484433,
+      "duration_ms": 0.03169989213347435,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "significant",
+        "fields": [
+          "price"
+        ]
+      }
+    },
+    {
+      "span_id": "6a725fb893aab626",
+      "name": "sqlite.write",
+      "parent_span_id": "44d8a13fca8de1c8",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 3100.6517997011542,
+      "duration_ms": 3.5370001569390297,
+      "inputs": {},
+      "outputs": {
+        "written": true,
+        "rows_after": 2,
+        "rows_pruned": 0,
+        "retention_limit": 90
+      }
+    }
+  ],
+  "started_at": "2026-12-20T12:01:34.237110+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "written",
+  "duration_ms": 3104.2609000578523,
+  "outcome": "significant",
+  "escalated": false
+}

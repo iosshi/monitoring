@@ -1,0 +1,145 @@
+{
+  "run_id": "96fa951ead404396ad48ef59a727c960",
+  "case_id": null,
+  "split": null,
+  "batch_id": "96fa951ead404396ad48ef59a727c960",
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "c032cd7208ebaf30",
+  "instrumentation": "otel_sdk",
+  "trace_id": "3ad4a3f4f8124164ac36c769805d978f",
+  "mode": "defense",
+  "spans": [
+    {
+      "span_id": "7f2bc07fb88d0936",
+      "name": "fetch",
+      "parent_span_id": "c032cd7208ebaf30",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.019600149244070053,
+      "duration_ms": 2975.744300056249,
+      "inputs": {
+        "host": "127.0.0.1",
+        "url_hash": "ff78e5d33ba5cfb1d0dbb0b8b702639e5032b7a614584bf7196bf6a88724edd7"
+      },
+      "outputs": {
+        "browser": "159.0.8154.108",
+        "channel": "chrome",
+        "navigation_ms": 3000,
+        "http_status": 200,
+        "characters": 209,
+        "html_sha256": "70ab409ffd6ce5d6e83fbc1503886ebcba6b7f9e580bd66e3d59cd7f02110933"
+      }
+    },
+    {
+      "span_id": "84575d408f68fe63",
+      "name": "validate",
+      "parent_span_id": "c032cd7208ebaf30",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2975.8231001906097,
+      "duration_ms": 0.3312001936137676,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "1b914b250476973c",
+      "name": "parse",
+      "parent_span_id": "c032cd7208ebaf30",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2976.1912003159523,
+      "duration_ms": 0.24979980662465096,
+      "inputs": {},
+      "outputs": {
+        "characters": 156,
+        "text_sha256": "02d022cfe9cb6cdd35c113bfc4794bd30a39d651faf8637fe92935eedd541cba"
+      }
+    },
+    {
+      "span_id": "7c290b365c661dbf",
+      "name": "sqlite.read",
+      "parent_span_id": "c032cd7208ebaf30",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 2976.474800147116,
+      "duration_ms": 1.2499000877141953,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "sqlite",
+        "snapshot_sha256": "8f6373075aaefead558c7ac35953ae2211dabb730a22f2f0b5997b16b95e184a"
+      }
+    },
+    {
+      "span_id": "ded39ba430d56395",
+      "name": "request.build",
+      "parent_span_id": "c032cd7208ebaf30",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2977.761600166559,
+      "duration_ms": 0.09110011160373688,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "beec71bc74ec1839974ecfabeb4452905198f7b89a4347f9f311c54ac7dec412"
+      }
+    },
+    {
+      "span_id": "e9f30c77823a282f",
+      "name": "analyze",
+      "parent_span_id": "c032cd7208ebaf30",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 2977.883200161159,
+      "duration_ms": 0.05079992115497589,
+      "inputs": {
+        "request_sha256": "beec71bc74ec1839974ecfabeb4452905198f7b89a4347f9f311c54ac7dec412"
+      },
+      "outputs": {
+        "status": "insignificant"
+      }
+    },
+    {
+      "span_id": "4542c8a43e54bf7b",
+      "name": "decision",
+      "parent_span_id": "c032cd7208ebaf30",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2977.962600067258,
+      "duration_ms": 0.030199997127056122,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": []
+      }
+    },
+    {
+      "span_id": "cb29066cedd20c1b",
+      "name": "sqlite.write",
+      "parent_span_id": "c032cd7208ebaf30",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 2978.018300142139,
+      "duration_ms": 2.803400158882141,
+      "inputs": {},
+      "outputs": {
+        "written": true,
+        "rows_after": 2,
+        "rows_pruned": 0,
+        "retention_limit": 90
+      }
+    }
+  ],
+  "started_at": "2026-12-20T12:01:12.107833+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "written",
+  "duration_ms": 2980.8880002237856,
+  "outcome": "insignificant",
+  "escalated": false
+}

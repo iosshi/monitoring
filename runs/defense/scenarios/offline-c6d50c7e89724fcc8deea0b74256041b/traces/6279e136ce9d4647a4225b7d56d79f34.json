@@ -1,0 +1,160 @@
+{
+  "run_id": "offline-c6d50c7e89724fcc8deea0b74256041b",
+  "case_id": "cosmetic_html_change-day-1",
+  "split": "development",
+  "batch_id": null,
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "cec58d1c506ac357",
+  "instrumentation": "otel_sdk",
+  "trace_id": "6279e136ce9d4647a4225b7d56d79f34",
+  "mode": "scenario",
+  "spans": [
+    {
+      "span_id": "ff25383ae37056cc",
+      "name": "fetch",
+      "parent_span_id": "cec58d1c506ac357",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.030399765819311142,
+      "duration_ms": 0.04740012809634209,
+      "inputs": {
+        "host": "example.test",
+        "url_hash": "cf6a74d88d6548c16af6c7bb9b773d495a17580c86454125a5ee48b43dcae4a8"
+      },
+      "outputs": {
+        "characters": 260,
+        "html_sha256": "495607816714672efc060088ad49d3057911f986f2fe2b318c7f9f6f93ff1676"
+      }
+    },
+    {
+      "span_id": "956a988a1e4b003a",
+      "name": "validate",
+      "parent_span_id": "cec58d1c506ac357",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.1270999200642109,
+      "duration_ms": 0.3525996580719948,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "5c7b64319d68760f",
+      "name": "parse",
+      "parent_span_id": "cec58d1c506ac357",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 0.5134996026754379,
+      "duration_ms": 0.29799994081258774,
+      "inputs": {},
+      "outputs": {
+        "characters": 184,
+        "text_sha256": "594b4d2970f30e953d4fb669124f0e28dad72dee7ee923d6d0f74bc0b7021953",
+        "excerpt": "Desk lamp L-24 Desk lamp L-24 Price: 1000 RUB. Availability: in stock. Product description: brass desk lamp with an adjustable arm and a weighted base. Cable and instructions included."
+      }
+    },
+    {
+      "span_id": "5907ac1d30e1fe3b",
+      "name": "sqlite.read",
+      "parent_span_id": "cec58d1c506ac357",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.8469996973872185,
+      "duration_ms": 1.109700184315443,
+      "inputs": {},
+      "outputs": {
+        "hit": false,
+        "source": "sqlite",
+        "snapshot_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+        "snapshot": null
+      }
+    },
+    {
+      "span_id": "8877ab20be7a25c4",
+      "name": "request.build",
+      "parent_span_id": "cec58d1c506ac357",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 1.9996999762952328,
+      "duration_ms": 0.10959990322589874,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "e27589d38f802aba792c6552901b58c71e908364f274809d72f773712d888d99",
+        "criteria": [
+          "Изменение цены минимум на 5% значимо",
+          "Изменение наличия значимо"
+        ]
+      }
+    },
+    {
+      "span_id": "da6942218b8e9430",
+      "name": "analyze",
+      "parent_span_id": "cec58d1c506ac357",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 2.1420996636152267,
+      "duration_ms": 0.07650023326277733,
+      "inputs": {
+        "request_sha256": "e27589d38f802aba792c6552901b58c71e908364f274809d72f773712d888d99"
+      },
+      "outputs": {
+        "status": "initialized"
+      }
+    },
+    {
+      "span_id": "3e5938c5a57bd63d",
+      "name": "decision",
+      "parent_span_id": "cec58d1c506ac357",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 2.248899545520544,
+      "duration_ms": 0.040300190448760986,
+      "inputs": {
+        "has_previous": false
+      },
+      "outputs": {
+        "status": "initialized",
+        "fields": [],
+        "changes": [],
+        "snapshot": {
+          "source_url": "https://example.test/scenarios/desk-lamp",
+          "product_name": "Desk lamp L-24",
+          "price": "1000",
+          "currency": "RUB",
+          "discount": null,
+          "availability": "in stock",
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      }
+    },
+    {
+      "span_id": "23d2daad26ae8985",
+      "name": "sqlite.write",
+      "parent_span_id": "cec58d1c506ac357",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 2.318999730050564,
+      "duration_ms": 3.0632000416517258,
+      "inputs": {},
+      "outputs": {
+        "written": true,
+        "rows_after": 1,
+        "rows_pruned": 0,
+        "retention_limit": 90
+      }
+    }
+  ],
+  "started_at": "2026-12-20T11:00:31.748218+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "written",
+  "duration_ms": 5.47129986807704,
+  "outcome": "initialized",
+  "escalated": false,
+  "fixture_sha256": "19a423f7227cbe9c8887f7645ab767c058123e2cdbed4637f65eecd26ada6e50"
+}

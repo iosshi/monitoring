@@ -1,0 +1,145 @@
+{
+  "run_id": "ebcc86b0dbd343a68cf31065c8c6e6c7",
+  "case_id": null,
+  "split": null,
+  "batch_id": "ebcc86b0dbd343a68cf31065c8c6e6c7",
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "5b8af37a12fa327f",
+  "instrumentation": "otel_sdk",
+  "trace_id": "c8c396138009407795d46974d56f37dc",
+  "mode": "defense",
+  "spans": [
+    {
+      "span_id": "b6d96c27c3c6d184",
+      "name": "fetch",
+      "parent_span_id": "5b8af37a12fa327f",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.032499898225069046,
+      "duration_ms": 3369.9537999927998,
+      "inputs": {
+        "host": "127.0.0.1",
+        "url_hash": "ff78e5d33ba5cfb1d0dbb0b8b702639e5032b7a614584bf7196bf6a88724edd7"
+      },
+      "outputs": {
+        "browser": "159.0.8154.108",
+        "channel": "chrome",
+        "navigation_ms": 3000,
+        "http_status": 200,
+        "characters": 209,
+        "html_sha256": "70ab409ffd6ce5d6e83fbc1503886ebcba6b7f9e580bd66e3d59cd7f02110933"
+      }
+    },
+    {
+      "span_id": "a15347eba8b956f0",
+      "name": "validate",
+      "parent_span_id": "5b8af37a12fa327f",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 3370.0517998076975,
+      "duration_ms": 0.35640038549900055,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "9f22766f7fc0cf88",
+      "name": "parse",
+      "parent_span_id": "5b8af37a12fa327f",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 3370.4475997947156,
+      "duration_ms": 0.27010031044483185,
+      "inputs": {},
+      "outputs": {
+        "characters": 156,
+        "text_sha256": "02d022cfe9cb6cdd35c113bfc4794bd30a39d651faf8637fe92935eedd541cba"
+      }
+    },
+    {
+      "span_id": "41543f928d23218d",
+      "name": "sqlite.read",
+      "parent_span_id": "5b8af37a12fa327f",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 3370.7518000155687,
+      "duration_ms": 1.9506001845002174,
+      "inputs": {},
+      "outputs": {
+        "hit": false,
+        "source": "sqlite",
+        "snapshot_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+      }
+    },
+    {
+      "span_id": "7e8a7a91f0847830",
+      "name": "request.build",
+      "parent_span_id": "5b8af37a12fa327f",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 3372.7465998381376,
+      "duration_ms": 0.10810000821948051,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "ea95b6396abf6a8e19fe1bb9690558d983dfa24fb452046076b4edc174c6d7d1"
+      }
+    },
+    {
+      "span_id": "a5f86ffa7a0e4f76",
+      "name": "analyze",
+      "parent_span_id": "5b8af37a12fa327f",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 3372.886300086975,
+      "duration_ms": 0.059099867939949036,
+      "inputs": {
+        "request_sha256": "ea95b6396abf6a8e19fe1bb9690558d983dfa24fb452046076b4edc174c6d7d1"
+      },
+      "outputs": {
+        "status": "initialized"
+      }
+    },
+    {
+      "span_id": "e8e192c8372d1fb5",
+      "name": "decision",
+      "parent_span_id": "5b8af37a12fa327f",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 3372.975999955088,
+      "duration_ms": 0.03260001540184021,
+      "inputs": {
+        "has_previous": false
+      },
+      "outputs": {
+        "status": "initialized",
+        "fields": []
+      }
+    },
+    {
+      "span_id": "24c11f2f1b4bad5e",
+      "name": "sqlite.write",
+      "parent_span_id": "5b8af37a12fa327f",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 3373.03450005129,
+      "duration_ms": 3.4225997515022755,
+      "inputs": {},
+      "outputs": {
+        "written": true,
+        "rows_after": 1,
+        "rows_pruned": 0,
+        "retention_limit": 90
+      }
+    }
+  ],
+  "started_at": "2026-12-20T12:00:28.236733+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "written",
+  "duration_ms": 3376.635199878365,
+  "outcome": "initialized",
+  "escalated": false
+}

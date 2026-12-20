@@ -1,0 +1,39 @@
+{
+  "run_id": "offline-c6d50c7e89724fcc8deea0b74256041b",
+  "case_id": "fetch_failure_mid_chain-day-2",
+  "split": "development",
+  "batch_id": null,
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "c15481d0b9dfb409",
+  "instrumentation": "otel_sdk",
+  "trace_id": "f18cec0ac89c470eb9fe373ce012d203",
+  "mode": "scenario",
+  "spans": [
+    {
+      "span_id": "9d06b786b2477540",
+      "name": "fetch",
+      "parent_span_id": "c15481d0b9dfb409",
+      "kind": "tool",
+      "status": "error",
+      "offset_ms": 0.032499898225069046,
+      "duration_ms": 0.04950026050209999,
+      "inputs": {
+        "host": "example.test",
+        "url_hash": "cf6a74d88d6548c16af6c7bb9b773d495a17580c86454125a5ee48b43dcae4a8"
+      },
+      "outputs": {
+        "error_type": "RuntimeError"
+      }
+    }
+  ],
+  "started_at": "2026-12-20T11:00:31.785213+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 0.1317998394370079,
+  "outcome": "error",
+  "escalated": true,
+  "error_type": "RuntimeError",
+  "fixture_sha256": "2769283e59c9a772a1117670e75db1af5df3c39e536d14beab78da41c4c76654"
+}

@@ -1,0 +1,7 @@
+﻿repeat,labels,baseline_fp,baseline_fn,system_fp,system_fn,break_even_fn_fp
+1,frozen,53,0,2,5,10.2
+1,alternate,54,0,1,3,17.666666666666668
+2,frozen,53,0,3,8,6.25
+2,alternate,54,0,2,6,8.666666666666666
+3,frozen,53,0,3,5,10.0
+3,alternate,54,0,3,4,12.75

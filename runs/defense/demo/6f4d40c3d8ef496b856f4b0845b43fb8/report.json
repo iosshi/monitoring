@@ -1,0 +1,178 @@
+{
+  "scenario": "fetch_failure_mid_chain",
+  "planned_steps": 3,
+  "attempted_days": 3,
+  "executed_steps": 3,
+  "deferred_steps": 0,
+  "passed": true,
+  "elapsed_seconds": 0.07597849983721972,
+  "outcomes": [
+    {
+      "step": "day-1",
+      "case_id": "fetch_failure_mid_chain-day-1",
+      "trace_id": "217f87b689fb4936a85a9483222c90fd",
+      "expected_status": "initialized",
+      "status": "initialized",
+      "error": null,
+      "max_steps": 20,
+      "model_invocations": 1,
+      "request_previous_sha256": null,
+      "db_before": {
+        "rows": 0,
+        "latest_id": null,
+        "latest": null
+      },
+      "db_after": {
+        "rows": 1,
+        "latest_id": 1,
+        "latest": {
+          "source_url": "https://example.test/scenarios/desk-lamp",
+          "product_name": "Desk lamp L-24",
+          "price": "1000",
+          "currency": "RUB",
+          "discount": null,
+          "availability": "in stock",
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      },
+      "snapshot_retained": false,
+      "changes": [],
+      "checks": {
+        "status": true,
+        "model_invocations": true,
+        "read_snapshot": true,
+        "write_count": true,
+        "snapshot": true,
+        "change_fields": true,
+        "trace_written": true
+      },
+      "passed": true,
+      "started_at": "2026-12-20T11:00:50.608211+00:00",
+      "escalated": false
+    },
+    {
+      "step": "day-2",
+      "case_id": "fetch_failure_mid_chain-day-2",
+      "trace_id": "59c0b392b6b3443186ac0dbde7264142",
+      "expected_status": "error",
+      "status": "error",
+      "error": "RuntimeError: HTTP 503 fixture failure",
+      "max_steps": 20,
+      "model_invocations": 0,
+      "request_previous_sha256": null,
+      "db_before": {
+        "rows": 1,
+        "latest_id": 1,
+        "latest": {
+          "source_url": "https://example.test/scenarios/desk-lamp",
+          "product_name": "Desk lamp L-24",
+          "price": "1000",
+          "currency": "RUB",
+          "discount": null,
+          "availability": "in stock",
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      },
+      "db_after": {
+        "rows": 1,
+        "latest_id": 1,
+        "latest": {
+          "source_url": "https://example.test/scenarios/desk-lamp",
+          "product_name": "Desk lamp L-24",
+          "price": "1000",
+          "currency": "RUB",
+          "discount": null,
+          "availability": "in stock",
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      },
+      "snapshot_retained": true,
+      "changes": [],
+      "checks": {
+        "status": true,
+        "model_invocations": true,
+        "read_snapshot": true,
+        "write_count": true,
+        "snapshot": true,
+        "change_fields": true,
+        "trace_written": true,
+        "failure_cause": true
+      },
+      "passed": true,
+      "started_at": "2026-12-20T11:00:50.619166+00:00",
+      "escalated": true
+    },
+    {
+      "step": "day-3",
+      "case_id": "fetch_failure_mid_chain-day-3",
+      "trace_id": "7778267db6c54522a3a9c24f09b85e82",
+      "expected_status": "significant",
+      "status": "significant",
+      "error": null,
+      "max_steps": 20,
+      "model_invocations": 1,
+      "request_previous_sha256": "2a2be8a9e6f63ecbb6ec32f1b7f8af10935eabb6813900b49be1283b82798956",
+      "db_before": {
+        "rows": 1,
+        "latest_id": 1,
+        "latest": {
+          "source_url": "https://example.test/scenarios/desk-lamp",
+          "product_name": "Desk lamp L-24",
+          "price": "1000",
+          "currency": "RUB",
+          "discount": null,
+          "availability": "in stock",
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      },
+      "db_after": {
+        "rows": 2,
+        "latest_id": 2,
+        "latest": {
+          "source_url": "https://example.test/scenarios/desk-lamp",
+          "product_name": "Desk lamp L-24",
+          "price": "900",
+          "currency": "RUB",
+          "discount": null,
+          "availability": "in stock",
+          "delivery_conditions": null,
+          "payment_conditions": null,
+          "warranty_conditions": null
+        }
+      },
+      "snapshot_retained": false,
+      "changes": [
+        {
+          "field": "price",
+          "old_value": "1000",
+          "new_value": "900",
+          "explanation": "Observed in fixture offer."
+        }
+      ],
+      "checks": {
+        "status": true,
+        "model_invocations": true,
+        "read_snapshot": true,
+        "write_count": true,
+        "snapshot": true,
+        "change_fields": true,
+        "trace_written": true
+      },
+      "passed": true,
+      "started_at": "2026-12-20T11:00:50.622773+00:00",
+      "escalated": false
+    }
+  ],
+  "run_id": "6f4d40c3d8ef496b856f4b0845b43fb8",
+  "source_url": "https://example.test/scenarios/desk-lamp",
+  "product": "Desk lamp L-24",
+  "adapter": "fixture"
+}

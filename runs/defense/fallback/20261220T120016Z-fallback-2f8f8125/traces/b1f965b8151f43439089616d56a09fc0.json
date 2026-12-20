@@ -1,0 +1,58 @@
+{
+  "run_id": "6113179dcec448d38b2bdf2acb3df6c2",
+  "case_id": null,
+  "split": null,
+  "batch_id": "6113179dcec448d38b2bdf2acb3df6c2",
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "5d6e4ad30d7d14e3",
+  "instrumentation": "otel_sdk",
+  "trace_id": "b1f965b8151f43439089616d56a09fc0",
+  "mode": "defense",
+  "spans": [
+    {
+      "span_id": "3de7b775c5065361",
+      "name": "fetch",
+      "parent_span_id": "5d6e4ad30d7d14e3",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.027900096029043198,
+      "duration_ms": 3064.559599850327,
+      "inputs": {
+        "host": "127.0.0.1",
+        "url_hash": "668ae9f7851b55a665793b414257708a640464dfac1798ceeef1b7533a5fbd48"
+      },
+      "outputs": {
+        "browser": "159.0.8154.108",
+        "channel": "chrome",
+        "navigation_ms": 3000,
+        "http_status": 200,
+        "characters": 67,
+        "html_sha256": "94ca55208ddd880a2c0a9177f8ee8a6e06a4d6dda03ffde5bcc80f3e08f8bcd1"
+      }
+    },
+    {
+      "span_id": "95f200a48b3b7175",
+      "name": "validate",
+      "parent_span_id": "5d6e4ad30d7d14e3",
+      "kind": "operation",
+      "status": "error",
+      "offset_ms": 3064.6428000181913,
+      "duration_ms": 0.3114999271929264,
+      "inputs": {},
+      "outputs": {
+        "valid": false,
+        "reason": "Blocked page: access denied",
+        "error_type": "RuntimeError"
+      }
+    }
+  ],
+  "started_at": "2026-12-20T12:01:40.410559+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "no_write",
+  "duration_ms": 3064.9938001297414,
+  "outcome": "error",
+  "escalated": true,
+  "error_type": "RuntimeError"
+}

@@ -90,7 +90,7 @@ class PipelineTests(unittest.TestCase):
 
     def test_status_must_match_snapshot_history(self):
         with self.assertRaisesRegex(ValueError, "Expected INITIALIZED"):
-            self.run_fake(llm_result=result("significant", current=snapshot()))
+            self.run_fake(llm_result=result("insignificant", current=snapshot()))
 
 
 class EvaluationHarnessTests(unittest.TestCase):
@@ -263,7 +263,7 @@ class GroqRetryTests(unittest.TestCase):
         return client, create
 
     def test_transient_connection_error_retries_and_returns_result(self):
-        expected = AnalysisResult(status="initialized", current_snapshot=None,
+        expected = AnalysisResult(status="initialized", current_snapshot=snapshot(),
                                   changes=[], explanation="ok")
         response = SimpleNamespace(
             choices=[SimpleNamespace(message=SimpleNamespace(
@@ -287,7 +287,7 @@ class GroqRetryTests(unittest.TestCase):
 
     def test_blank_change_string_is_dropped_before_schema_validation(self):
         payload = json.loads(AnalysisResult(
-            status="initialized", current_snapshot=None, changes=[],
+            status="initialized", current_snapshot=snapshot(), changes=[],
             explanation="ok",
         ).model_dump_json())
         payload["changes"] = [""]
@@ -309,11 +309,11 @@ class GroqRetryTests(unittest.TestCase):
 
     def test_schema_failure_retries_with_validation_feedback(self):
         malformed = json.loads(AnalysisResult(
-            status="initialized", current_snapshot=None, changes=[],
+            status="initialized", current_snapshot=snapshot(), changes=[],
             explanation="ok",
         ).model_dump_json())
         malformed["changes"] = ["not an object"]
-        valid = AnalysisResult(status="initialized", current_snapshot=None,
+        valid = AnalysisResult(status="initialized", current_snapshot=snapshot(),
                                changes=[], explanation="ok").model_dump_json()
         responses = [
             SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(
@@ -337,7 +337,7 @@ class GroqRetryTests(unittest.TestCase):
         self.assertEqual(retry_messages[-2]["content"], json.dumps(malformed))
 
     def test_timeout_is_retried(self):
-        expected = AnalysisResult(status="initialized", current_snapshot=None,
+        expected = AnalysisResult(status="initialized", current_snapshot=snapshot(),
                                   changes=[], explanation="ok")
         response = SimpleNamespace(
             choices=[SimpleNamespace(message=SimpleNamespace(

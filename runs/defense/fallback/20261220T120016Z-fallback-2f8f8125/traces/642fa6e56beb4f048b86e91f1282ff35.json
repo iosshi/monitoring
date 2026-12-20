@@ -1,0 +1,145 @@
+{
+  "run_id": "49d70045c8dd4f539dbe350d8d711e2d",
+  "case_id": null,
+  "split": null,
+  "batch_id": "49d70045c8dd4f539dbe350d8d711e2d",
+  "repeat": null,
+  "schema_version": 1,
+  "root_span_id": "b7598f70b71e9637",
+  "instrumentation": "otel_sdk",
+  "trace_id": "642fa6e56beb4f048b86e91f1282ff35",
+  "mode": "defense",
+  "spans": [
+    {
+      "span_id": "572ddc107a431cfb",
+      "name": "fetch",
+      "parent_span_id": "b7598f70b71e9637",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 0.02019992098212242,
+      "duration_ms": 3181.8830999545753,
+      "inputs": {
+        "host": "127.0.0.1",
+        "url_hash": "ff78e5d33ba5cfb1d0dbb0b8b702639e5032b7a614584bf7196bf6a88724edd7"
+      },
+      "outputs": {
+        "browser": "159.0.8154.108",
+        "channel": "chrome",
+        "navigation_ms": 3000,
+        "http_status": 200,
+        "characters": 209,
+        "html_sha256": "70ab409ffd6ce5d6e83fbc1503886ebcba6b7f9e580bd66e3d59cd7f02110933"
+      }
+    },
+    {
+      "span_id": "e9833db5179ad44c",
+      "name": "validate",
+      "parent_span_id": "b7598f70b71e9637",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 3181.9678996689618,
+      "duration_ms": 0.3873002715408802,
+      "inputs": {},
+      "outputs": {
+        "valid": true,
+        "reason": null
+      }
+    },
+    {
+      "span_id": "703bb927bb849e3d",
+      "name": "parse",
+      "parent_span_id": "b7598f70b71e9637",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 3182.4312997050583,
+      "duration_ms": 0.3531002439558506,
+      "inputs": {},
+      "outputs": {
+        "characters": 156,
+        "text_sha256": "02d022cfe9cb6cdd35c113bfc4794bd30a39d651faf8637fe92935eedd541cba"
+      }
+    },
+    {
+      "span_id": "4821bfe684ff42e3",
+      "name": "sqlite.read",
+      "parent_span_id": "b7598f70b71e9637",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 3182.8211001120508,
+      "duration_ms": 1.5947995707392693,
+      "inputs": {},
+      "outputs": {
+        "hit": true,
+        "source": "sqlite",
+        "snapshot_sha256": "8f6373075aaefead558c7ac35953ae2211dabb730a22f2f0b5997b16b95e184a"
+      }
+    },
+    {
+      "span_id": "7fa5a9c04738cdd6",
+      "name": "request.build",
+      "parent_span_id": "b7598f70b71e9637",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 3184.4767997972667,
+      "duration_ms": 0.14739995822310448,
+      "inputs": {},
+      "outputs": {
+        "request_sha256": "beec71bc74ec1839974ecfabeb4452905198f7b89a4347f9f311c54ac7dec412"
+      }
+    },
+    {
+      "span_id": "5ef9f063c03d50df",
+      "name": "analyze",
+      "parent_span_id": "b7598f70b71e9637",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 3184.702499769628,
+      "duration_ms": 0.11300016194581985,
+      "inputs": {
+        "request_sha256": "beec71bc74ec1839974ecfabeb4452905198f7b89a4347f9f311c54ac7dec412"
+      },
+      "outputs": {
+        "status": "insignificant"
+      }
+    },
+    {
+      "span_id": "af1735366ba5b38a",
+      "name": "decision",
+      "parent_span_id": "b7598f70b71e9637",
+      "kind": "operation",
+      "status": "ok",
+      "offset_ms": 3184.862299822271,
+      "duration_ms": 0.07810024544596672,
+      "inputs": {
+        "has_previous": true
+      },
+      "outputs": {
+        "status": "insignificant",
+        "fields": []
+      }
+    },
+    {
+      "span_id": "3e1515bc8f39e74b",
+      "name": "sqlite.write",
+      "parent_span_id": "b7598f70b71e9637",
+      "kind": "tool",
+      "status": "ok",
+      "offset_ms": 3185.0036000832915,
+      "duration_ms": 3.4470995888113976,
+      "inputs": {},
+      "outputs": {
+        "written": true,
+        "rows_after": 3,
+        "rows_pruned": 0,
+        "retention_limit": 90
+      }
+    }
+  ],
+  "started_at": "2026-12-20T12:01:43.496705+00:00",
+  "max_steps": 20,
+  "timeout_seconds": 60,
+  "state_action": "written",
+  "duration_ms": 3188.5700998827815,
+  "outcome": "insignificant",
+  "escalated": false
+}
